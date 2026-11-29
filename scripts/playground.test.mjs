@@ -10,7 +10,7 @@ test('Published npm runtime evaluates the playground Values example', () => {
 
 test('Published npm runtime resolves imports and retains interactive declarations', () => {
   const options = {rootDirectory: '/', entryFile: '/main.fss', sources: {'/shared.fss': 'let inc x = x + 1'}};
-  assert.equal(fscript.formatValue(fscript.run('import "shared.fss" as Shared\nexport let answer = Shared.inc 41\nanswer', options)), '42');
+  assert.equal(fscript.formatValue(fscript.run('import "shared.fss" as Shared\n[<export>] let answer = Shared.inc 41\nanswer', options)), '42');
   const session = fscript.createSession(options);
   assert.equal(fscript.submit(session, 'let twice x = x * 2').hasValue, false);
   assert.equal(fscript.submit(session, 'twice 21').text, '42');
@@ -38,4 +38,17 @@ test('The language tour examples evaluate independently, including the two-file 
   }
   const options = {rootDirectory: '/', entryFile: '/main.fss', sources: {'/prices.fss': snippets[6]}};
   assert.equal(fscript.formatValue(fscript.run(snippets[7], options)), '228');
+});
+
+test('The released interpreter inspects static export metadata without execution', () => {
+  const source = `type Flag = Enabled
+[<export([Flag.Enabled])>]
+let run context = context
+raise "inspection must not execute the script"`;
+  const [exported] = fscript.inspectExports(source);
+  assert.equal(exported.name, 'run');
+  assert.equal(exported.metadataType, 'Flag list');
+  assert.deepEqual(exported.signature.parameterNames, ['context']);
+  assert.equal(exported.metadata.kind, 'list');
+  assert.throws(() => fscript.inspectExports('[<export(getFlags ())>]\nlet run x = x'), error => error.phase === 'parse');
 });

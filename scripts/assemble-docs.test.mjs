@@ -12,6 +12,14 @@ const changelog = `# Changelog
 
 - Upcoming Process.exec and FScript.exec.
 
+## [0.96]
+
+### [v0.96.0]
+
+- Support static export metadata and export attributes.
+
+**Full Changelog**: https://github.com/FScriptLang/FScript/compare/v0.95.6...v0.96.0
+
 ## [0.95]
 
 ### [v0.95.6]

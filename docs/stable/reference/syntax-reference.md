@@ -20,10 +20,10 @@ This page indexes the script syntax. Start with the [Language Tour](../learn/lan
 | `let f x y = expr` | Declare a curried function |
 | `let identity<'a> (x: 'a) : 'a = x` | Declare a function with an explicit type parameter |
 | `let rec f x = ... and g y = ...` | Declare mutually recursive functions |
-| `export let name = expr` | Expose a top-level binding to embedding hosts |
+| `[<export>] let name = expr` | Expose a top-level binding to embedding hosts |
 | `expr` | Evaluate a top-level expression |
 
-`export` is contextual: `let export = 42`, parameters named `export`, and `export let export value = value` are valid. Only a top-level `export let` declaration sets export visibility; a recursive group exports all its members. Script attributes are unsupported.
+`[<export>]` marks top-level let declarations. `[<export(staticData)>]` also attaches typed static metadata: literals, unit, lists, tuples, records, options, and union constructors. Metadata cannot contain executable expressions. Recursive groups export every member. `export` remains an ordinary identifier outside attributes.
 
 Imports use explicit aliases. Declare records and unions at the top level. For type parameters and self-recursion, see [Type Declarations](../language/type-declarations).
 

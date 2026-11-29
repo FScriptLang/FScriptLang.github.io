@@ -12,7 +12,7 @@ This is interpreted, in-process execution. The [Interpreter CLI](../interpreter/
 
 | Concern | Host responsibility |
 | --- | --- |
-| Script contract | Supply inputs, inspect exported types, invoke `export let` functions, and handle results and errors. |
+| Script contract | Supply inputs, inspect exported types, invoke `[<export>] let` functions, and handle results and errors. |
 | Available operations | Register typed domain APIs and host-managed values; choose which runtime functions to expose. |
 | Source and imports | Choose trusted source locations and an import resolver; decide how updates are loaded. |
 | Permissions and filesystem | Explicitly grant .NET host capabilities, select a root, and apply denied-path policy. |
@@ -37,7 +37,7 @@ Embedding does not itself guarantee CPU, memory, or time limits. The host owns r
 ## Embedding workflow
 
 1. Reference the Language/Runtime packages for .NET, or install the npm package for a JavaScript host.
-2. Load a script with a small `export let` contract. A pure rule needs no additional APIs or permissions.
+2. Load a script with a small `[<export>] let` contract. A pure rule needs no additional APIs or permissions.
 3. Inspect the exported function's type, supply inputs, and invoke it.
 4. Handle results and failures, and decide how the application validates and activates script updates.
 
@@ -78,3 +78,7 @@ there is no runtime tracking or synchronization overhead.
 
 See [Checking FFI Task Sharing](../learn/task-sharing-analysis.md) for examples,
 provider contracts, and how to interpret the warnings.
+
+## Inspect export metadata
+
+.NET hosts can read `loaded.Exports` after loading, or call `ScriptHost.inspectSourceWithRegistration registration source` to inspect without executing top-level code. Each export includes its name, optional function signature, optional static metadata and inferred type, and source span. Hosts validate metadata against their application protocol; no expected metadata type registration is needed. Resolve imports before passing a parsed program to `inspectProgramWithRegistration`.

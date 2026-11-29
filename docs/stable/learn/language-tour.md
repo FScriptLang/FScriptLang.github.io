@@ -137,7 +137,7 @@ Prices.quote 12
 // 228
 ```
 
-Run `fscript main.fss`. Imports use explicit aliases and paths relative to the importing file. Imported helpers do not need `export`. Separately, `export let` marks bindings an embedding application can call; the host integration comes later. See [Imports and Exports](../language/modules-imports-exports.md).
+Run `fscript main.fss`. Imports use explicit aliases and paths relative to the importing file. Imported helpers do not need `export`. Separately, `[<export>] let` marks bindings an embedding application can call; the host integration comes later. See [Imports and Exports](../language/modules-imports-exports.md).
 
 ## The remaining language tools
 
