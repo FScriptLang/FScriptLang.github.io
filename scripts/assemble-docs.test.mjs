@@ -162,6 +162,8 @@ test('Actual manuals assemble the newcomer progression for Stable and Next', asy
   for (const edition of ['next', 'stable']) {
     cpSync(new URL(`sidebars.${edition}.ts`, source), path.join(directory, `sidebars.${edition}.ts`));
   }
+  // Keep release metadata aligned with this test's fixed changelog fixture.
+  writeFileSync(path.join(directory, 'docs/stable.json'), JSON.stringify({tag: 'v0.96.0'}));
   await assembleDocs({directory, changelog, runtimeVersion: '0.94.3'});
   const read = (file) => readFileSync(path.join(directory, file), 'utf8');
   const next = JSON.parse(read('.generated/sidebars.json')).docs;
