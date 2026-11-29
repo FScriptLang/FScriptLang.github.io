@@ -14,6 +14,12 @@ const changelog = `# Changelog
 
 ## [0.95]
 
+### [v0.95.6]
+
+- Send HTTP requests with Network permission and configure manifest result display.
+
+**Full Changelog**: https://github.com/FScriptLang/FScript/compare/v0.95.5...v0.95.6
+
 ### [v0.95.5]
 
 - Download released language servers and offer editor updates.
@@ -199,7 +205,18 @@ test('Actual manuals assemble the newcomer progression for Stable and Next', asy
   const testing = read('versioned_docs/version-stable/interpreter/testing.md');
   assert.match(testing, /fscript test/);
   assert.match(testing, /Run with Profiling/);
+  const library = stable.find(({label}) => label === 'Standard Library');
+  assert.ok(library.items.includes('stdlib/stdlib-http'));
+  const http = read('versioned_docs/version-stable/stdlib/http.md');
+  assert.match(http, /Http\.send/);
+  assert.match(http, /daily fortune/);
+  assert.match(read('versioned_docs/version-stable/embedding/host-permissions.md'), /id="network"/);
+  const configuration = read('versioned_docs/version-stable/reference/environment-configuration.md');
+  assert.match(configuration, /runtime\.no-result/);
+  assert.match(configuration, /compile\.no-result/);
   const stableNotes = read('versioned_docs/version-stable/whats-new.md');
+  assert.match(stableNotes, /^### v0\.95\.6$/m);
+  assert.match(stableNotes, /compare\/v0\.95\.5\.\.\.v0\.95\.6/);
   assert.match(stableNotes, /^### v0\.95\.5$/m);
   assert.match(stableNotes, /^### v0\.95\.3$/m);
   assert.doesNotMatch(stableNotes, /^## Unreleased$/m);
