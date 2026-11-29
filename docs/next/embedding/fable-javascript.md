@@ -55,12 +55,12 @@ FScript `int` values are returned as JavaScript `bigint`. Safe JavaScript intege
 
 ## Load and invoke exports
 
-Use `export let` on top-level bindings that the host should call repeatedly.
+Use `[<export>] let` on top-level bindings that the host should call repeatedly.
 
 ```javascript
 const loaded = load(`
-export let add x y = x + y
-export let answer = 42
+[<export>] let add x y = x + y
+[<export>] let answer = 42
 `);
 
 const sum = invoke(loaded, "add", [1, 2]);
@@ -234,7 +234,7 @@ Browser and Node Fable hosts do not use the .NET file-backed resolver. Imports m
 
 ```javascript
 const loaded = load(
-  'import "shared.fss" as Shared\nexport let value = Shared.inc 41',
+  'import "shared.fss" as Shared\n[<export>] let value = Shared.inc 41',
   {
     rootDirectory: "/",
     entryFile: "/main.fss",
@@ -359,3 +359,20 @@ run('Host.write "hello"', {externs: [write], permissions: ['IO']});
 ```
 
 These declarations rely on truthful host classification; arbitrary JavaScript handlers are trusted code. Granting `Threading` does not add Task implementation support to Fable: task operations remain unsupported. See the [host permissions guide](./host-permissions) for the capability model and .NET host API.
+
+## Inspect static export metadata
+
+Use `inspectExports(source, options)` to inspect declarations without executing the script. Use `listExports(loaded)` after loading. Both return each export's name, optional function signature, tagged metadata value, inferred metadata type, and source span. The host validates the metadata's meaning; no expected type registration is needed.
+
+```javascript
+import {inspectExports} from '@magnusopera/fscript';
+
+const declarations = inspectExports(`
+type Flag = Enabled
+[<export([Flag.Enabled])>]
+let run context = context
+`);
+console.log(declarations[0].metadataType); // Flag list
+```
+
+Attribute arguments contain static data only: literals, lists, tuples, records, options, and union constructors. Function calls, variable references, and control flow cannot occur there.

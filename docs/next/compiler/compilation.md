@@ -59,7 +59,7 @@ A managed assembly needs a compatible .NET runtime. Self-contained publishing in
 
 ## Language and runtime behavior
 
-Records, unions, tuples, lists, options, maps, closures, patterns, and recursive functions retain their FScript semantics. Equality remains structural, collections remain immutable, Boolean operators short-circuit, and top-level effects execute once in source order. An exported binding uses `export let`.
+Records, unions, tuples, lists, options, maps, closures, patterns, and recursive functions retain their FScript semantics. Equality remains structural, collections remain immutable, Boolean operators short-circuit, and top-level effects execute once in source order. An exported binding uses `[<export>] let`.
 
 Script imports are resolved at compile time, so imported `.fss` source files do not need to be deployed. Files executed through `FScript.exec` are loaded and interpreted at runtime: deploy those child scripts and their imports within the configured root, alongside the application's managed dependencies and other input files.
 

@@ -32,7 +32,7 @@ let context =
 let registration = Registry.registration context
 let loaded =
     ScriptHost.loadSourceWithRegistration registration
-        "export let run () = Task.fromResult 42 |> Task.await"
+        "[<export>] let run () = Task.fromResult 42 |> Task.await"
 let result = ScriptHost.invoke loaded "run" [VUnit]
 ```
 

@@ -11,7 +11,7 @@ Run `fscript test` from your project directory. The runner discovers `*_test.fss
 Put this function in `math.fss`:
 
 ```fsharp
-export let double value = 2 * value
+[<export>] let double value = 2 * value
 ```
 
 Then put the tests beside it in `math_test.fss`:

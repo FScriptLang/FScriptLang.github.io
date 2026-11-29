@@ -16,9 +16,9 @@ The example uses an in-memory source resolver so the host controls where importe
 
 ## Export host-callable bindings
 
-Use `export let` on top-level bindings that the host must discover and invoke through embedding APIs such as `ScriptHost`.
+Use `[<export>] let` on top-level bindings that the host must discover and invoke through embedding APIs such as `ScriptHost`.
 
-Bindings are part of the runtime host surface only when they are explicitly declared with `export let`. This makes the host-callable contract intentional: the host can list exported functions, resolve their signatures, read exported values, and invoke exported functions after loading the script.
+Bindings are part of the runtime host surface only when they are explicitly declared with `[<export>] let`. This makes the host-callable contract intentional: the host can list exported functions, resolve their signatures, read exported values, and invoke exported functions after loading the script.
 
 ## End-to-end host example (F#)
 
@@ -36,7 +36,7 @@ let entrySource =
     """
 import "shared/validation.fss" as Validation
 
-export let run (name: string) =
+[<export>] let run (name: string) =
   let normalized = Host.normalizeName name
   Validation.validate normalized
 """
@@ -98,7 +98,7 @@ match result with
 | _ -> failwith "Unexpected result type"
 ```
 
-In that example, `run` is declared with `export let` because the host needs to find it in the loaded script, inspect its signature, and invoke it through `ScriptHost`.
+In that example, `run` is declared with `[<export>] let` because the host needs to find it in the loaded script, inspect its signature, and invoke it through `ScriptHost`.
 
 ## Why this pattern works well in production
 

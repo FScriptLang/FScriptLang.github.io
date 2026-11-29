@@ -38,21 +38,37 @@ The CLI supports imports in file mode. Stdin and REPL submissions do not resolve
 ## Export an application contract
 
 ```fsharp
-export let answer = 42
+[<export>] let answer = 42
 
-export let quote (seats: int) = seats * 29
+[<export>] let quote (seats: int) = seats * 29
 ```
 
-Embedding applications can access explicitly exported top-level bindings. Ordinary helpers remain usable inside the script and through script imports. `export let` is case-sensitive and cannot mark a local binding, type declaration, or destructuring binding.
+Embedding applications can access explicitly exported top-level bindings. Ordinary helpers remain usable inside the script and through script imports. `[<export>]` is case-sensitive and cannot mark a local binding, type declaration, or destructuring binding. An exported recursive group exports every member.
 
-`export` is contextual rather than reserved. These are both valid:
+### Attach static metadata
+
+An embedding application may interpret metadata attached to an export:
+
+```fsharp
+type Cacheability = Never | Remote
+type Flag = Dispatch | Cache of Cacheability
+
+[<export([Dispatch; Cache Never])>]
+let dispatch context = context
+```
+
+Metadata permits literals, unit, lists, tuples, records, options, and union constructors containing static data. FScript resolves constructors and checks types. Variables, function calls, operators, interpolation, and control flow cannot occur in metadata. No metadata code is evaluated, and the host does not have to declare an expected type upfront.
+
+The host validates the metadata's meaning. For example, FScript accepts a static string; an application expecting a list of flags can reject it with a protocol diagnostic. `[<export>]` supplies no metadata; `[<export([])>]` supplies an empty list.
+
+The attribute can appear above `let` or on the same line. `export` remains an ordinary identifier outside attributes:
 
 ```fsharp
 let export = 42
-export let identity export = export
+[<export>] let identity export = export
 ```
 
-Only a top-level `export` immediately followed by `let` changes visibility. The exported name can also be `export`, as in `export let export value = value`. `export let rec ... and ...` exports every function in the recursive group. There is no general script attribute syntax.
+.NET hosts read `loaded.Exports`, or inspect metadata without executing the script with `ScriptHost.inspectSourceWithRegistration`. See [Embedding](../embedding/overview.md).
 
 **Checkpoint:** you can organize a typed, multi-file script. This completes the core language chapters.
 
