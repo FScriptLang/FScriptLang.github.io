@@ -1,5 +1,11 @@
 # Contributor instructions
 
+At task start, read the [FScriptLang Playbook](https://github.com/FScriptLang/Playbook/blob/main/AGENTS.md)
+for organization ownership, dependencies, change impact, and release prerequisites.
+Use the sibling `../Playbook/AGENTS.md` checkout when available, or the linked
+GitHub source otherwise. This file remains the authority for this repository's
+implementation and validation procedures.
+
 This repository contains the FScript website, published under Magnus Opera.
 
 - Run `npm test`, `npm run build`, and `npm run typecheck` before submitting changes.
@@ -20,9 +26,9 @@ This repository contains the FScript website, published under Magnus Opera.
 ## Release coordination
 
 - This repo owns the site, its manuals, and the browser playground. Language,
-  runtime, compiler, CLI/DAP, and language server behavior belong in
-  FScriptLang/FScript. VS Code client and TextMate grammar behavior belong in
-  FScriptLang/vscode-extension. Fix problems in the repository that ships them.
+  runtime, compiler, and CLI/DAP behavior belong in FScriptLang/FScript.
+  Language-server behavior belongs in FScriptLang/LanguageServer. VS Code client
+  and TextMate grammar behavior belong in FScriptLang/vscode-extension. Fix problems in the repository that ships them.
 - Website fixes can deploy independently. For a coordinated release, record the
   agreed version in the private package manifest and lockfile, promote the
   relevant Next content to Stable, and set `docs/stable.json` to the matching
