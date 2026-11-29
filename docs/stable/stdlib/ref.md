@@ -67,3 +67,6 @@ let word = make "hello"
 ## Concurrency
 
 Ref access is not synchronized. A read followed by a write is not an atomic update. Use [Mailbox](./mailbox) to manage state shared by concurrent producers. Refs have no thread-safe guarantee in [task-sharing analysis](../learn/task-sharing-analysis).
+
+For garbage collection, shared aliases, and resource lifetime rules, see
+[Memory Model and Resource Lifetimes](../advanced/memory-model.md).

@@ -73,6 +73,7 @@ const sidebars: SidebarsConfig = {
           link: {type: 'doc', id: 'advanced/permissions-and-safety'},
           items: ['embedding/host-permissions', 'embedding/sandbox-and-safety'],
         },
+        'advanced/memory-model',
         'advanced/debugging',
         'compiler/interpret-ir',
       ],

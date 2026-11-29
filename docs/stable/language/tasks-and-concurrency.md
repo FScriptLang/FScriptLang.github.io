@@ -111,3 +111,6 @@ Task.await total
 ```
 
 `whenAll` and `awaitAll` retain input order and allow empty lists. `whenAny` requires a nonempty list, selects the first completion, and passes that result to its callback. Use a user-defined discriminated union to combine different source result types. Other candidates keep running and are joined by the runtime before execution returns. Await them explicitly when their results are needed. Nested task results require separate awaits to retrieve their values. See the [Task reference](../stdlib/task) for every signature, unit-task examples, failure rules, and lifetime behavior.
+
+For capture lifetimes, shared refs, and .NET resource ownership, see
+[Memory Model and Resource Lifetimes](../advanced/memory-model.md).
