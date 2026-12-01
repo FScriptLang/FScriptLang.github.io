@@ -24,6 +24,7 @@ const config: Config = {
   onBrokenLinks: 'throw',
   staticDirectories: ['static', '.generated/static'],
   customFields: {sources},
+  clientModules: ['./src/client/legacyManualRedirect.ts'],
 
   i18n: {
     defaultLocale: 'en',

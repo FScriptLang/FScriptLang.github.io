@@ -42,6 +42,12 @@ const attributes = (html, name) => [...html.matchAll(new RegExp(`\\b${name}=(?:"
 const canonical = homepage.match(/<link\b[^>]*\brel=(?:"canonical"|'canonical'|canonical)(?=[\s>])[^>]*>/)?.[0] ?? '';
 assert.deepEqual(attributes(canonical, 'href'), [`${siteUrl}${baseUrl}`], 'Homepage canonical URL must match the deployment URL');
 const imageAndScriptSources = attributes(homepage, 'src');
+const notFound = readFileSync(path.join(root, 'build/404.html'), 'utf8');
+const mainScript = attributes(notFound, 'src').find((src) => src.startsWith(`${baseUrl}assets/js/main.`));
+assert.ok(mainScript, 'The Pages 404 must load the main client bundle');
+const mainBundle = readFileSync(path.join(root, 'build', mainScript.slice(baseUrl.length)), 'utf8');
+assert.ok(mainBundle.includes('manual/') && mainBundle.includes('location.replace'),
+  'Legacy manual redirects must ship in the startup bundle, independently of the NotFound chunk');
 assert.ok(attributes(homepage, 'href').includes('https://github.com/FScriptLang/FScript'), 'The language repository link must use its new organization');
 assert.ok(imageAndScriptSources.some((src) => src.startsWith(`${baseUrl}assets/`)), 'JavaScript assets must use the deployment base path');
 assert.ok(imageAndScriptSources.includes(`${baseUrl}img/magnus-opera-logo.svg`), 'Footer logo must use the deployment base path');

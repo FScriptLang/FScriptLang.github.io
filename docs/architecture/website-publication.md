@@ -37,8 +37,9 @@ handover. GitHub Pages settings and Cloudflare DNS remain owner-managed.
 
 Previously published numeric manual URLs such as
 `/manual/0.84.0/compiler/optimizations` redirect to the Stable documentation
-landing page at `/manual/`. The NotFound theme wrapper handles these URLs after
-GitHub Pages serves the generated `404.html`, using a browser redirect that
+landing page at `/manual/`. A client module handles these URLs on startup and
+client-side navigation, including when GitHub Pages serves the generated
+`404.html`, using a browser redirect that
 replaces the broken entry in browser history. Version prefixes with or without
 `v` are accepted, and deployment base paths are respected. This requires
 JavaScript and does not provide an HTTP 301 response. Existing Stable and Next
