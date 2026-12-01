@@ -33,6 +33,17 @@ The initial URL is `https://fscriptlang.github.io/`. Repository
 variables select the URL and base path at build time for a later custom-domain
 handover. GitHub Pages settings and Cloudflare DNS remain owner-managed.
 
+## Retired manual URLs
+
+Previously published numeric manual URLs such as
+`/manual/0.84.0/compiler/optimizations` redirect to the Stable documentation
+landing page at `/manual/`. The NotFound theme wrapper handles these URLs after
+GitHub Pages serves the generated `404.html`, using a browser redirect that
+replaces the broken entry in browser history. Version prefixes with or without
+`v` are accepted, and deployment base paths are respected. This requires
+JavaScript and does not provide an HTTP 301 response. Existing Stable and Next
+routes keep their normal behavior; unrelated missing pages remain 404 pages.
+
 ## Next documentation navigation
 
 Next follows a newcomer progression: Introduction, Quickstart, Language Tour,
