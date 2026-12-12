@@ -12,7 +12,7 @@ synchronous. SDK 3 adds one capability for functions that need asynchronous I/O:
 ExposeAsync : (CancellationToken -> Task<ScriptValue>) -> ScriptValue
 ```
 
-:::info FScript 0.95 uses SDK 3
+:::info FScript 0.97 uses SDK 3
 
 This guide uses `MagnusOpera.FScript.Extensibility` 3.0.0. SDK 3 removes the
 provider spawning/awaiting APIs and old context constructors. Rebuild SDK 2

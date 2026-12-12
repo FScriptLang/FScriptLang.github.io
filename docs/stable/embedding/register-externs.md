@@ -181,7 +181,7 @@ Provider registration executes host code and may have side effects. The CLI trus
 
 ## SDK dependency and lifetime
 
-FScript 0.95 uses `MagnusOpera.FScript.Extensibility` 3.x. Extension projects reference only that SDK and open `FScript.Extensibility`. It targets `netstandard2.1` without an interpreter dependency. Its unsigned assembly identity is `3.0.0.0` for compatible 3.x releases. SDK 2 providers and hosts must rebuild; the previous context constructors and spawning/awaiting APIs are removed. See [Migration from SDK 2](./async-libraries#migration-from-sdk-2).
+FScript 0.97 uses `MagnusOpera.FScript.Extensibility` 3.x. Extension projects reference only that SDK and open `FScript.Extensibility`. It targets `netstandard2.1` without an interpreter dependency. Its unsigned assembly identity is `3.0.0.0` for compatible 3.x releases. SDK 2 providers and hosts must rebuild; the previous context constructors and spawning/awaiting APIs are removed. See [Migration from SDK 2](./async-libraries#migration-from-sdk-2).
 
 Embedders additionally reference Runtime. Convert an SDK registration using `ExtensionBridge.toLanguageRegistrationWithPermissions HostPermissions.Native` before passing it to native `ScriptHost` APIs. The shorter adapter grants none, so its provider functions remain unavailable until the host grants Native. Those APIs still use `FScript.Language.Value`; SDK values and interpreter values are distinct representations. Perform CLR conversion in SDK handlers, or inspect interpreter values explicitly at the embedding boundary.
 

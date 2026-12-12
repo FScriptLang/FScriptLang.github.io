@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Publish the v0.97.0 Stable manual, playground and language release notes.
 - Link agent development guidance to the organization Playbook.
 - Publish the v0.96.1 Stable manual and playground with the latest language release notes.
 - Explain memory management, Ref aliasing, task sharing, and .NET/FFI resource lifetimes in Stable and Next.

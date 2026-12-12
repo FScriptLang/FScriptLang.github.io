@@ -1,6 +1,6 @@
 {
   "name": "@fscriptlang/website",
-  "version": "0.96.1",
+  "version": "0.97.0",
   "private": true,
   "scripts": {
     "prepare:docs": "node scripts/assemble-docs.mjs",
