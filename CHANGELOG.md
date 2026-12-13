@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Publish the v0.97.1 Stable manual, playground and language release notes.
 - Update the .NET runtime requirements and provider examples for Extensibility 3.0.1.
 - Publish the v0.97.0 Stable manual, playground and language release notes.
 - Link agent development guidance to the organization Playbook.
