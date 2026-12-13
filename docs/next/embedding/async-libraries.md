@@ -14,7 +14,8 @@ ExposeAsync : (CancellationToken -> Task<ScriptValue>) -> ScriptValue
 
 :::info Next targets SDK 3
 
-This guide uses `MagnusOpera.FScript.Extensibility` 3.0.0. SDK 3 removes the
+This guide uses `MagnusOpera.FScript.Extensibility` 3.0.1. Build with .NET SDK 11.0.101
+to use the same FSharp.Core version as FScript 0.97.1. SDK 3 removes the
 provider spawning/awaiting APIs and old context constructors. Rebuild SDK 2
 providers and hosts against SDK 3; see [Migration from SDK 2](#migration-from-sdk-2).
 
@@ -50,7 +51,7 @@ no reference to FScript.Language, FScript.Runtime, or the compiler:
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Provider.fs" />
-    <PackageReference Include="MagnusOpera.FScript.Extensibility" Version="3.0.0" />
+    <PackageReference Include="MagnusOpera.FScript.Extensibility" Version="3.0.1" />
   </ItemGroup>
 </Project>
 ```

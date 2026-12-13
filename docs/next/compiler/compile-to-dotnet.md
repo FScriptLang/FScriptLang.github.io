@@ -10,11 +10,11 @@ The .NET backend compiles a typed FScript program into an optimized .NET assembl
 
 | Operation | Requirements |
 | --- | --- |
-| Generate a `.dll` with `--target dotnet` | FScript and a .NET 11 runtime; no SDK required. Roslyn is bundled with FScript and emits the assembly in-process. |
+| Generate a `.dll` with `--target dotnet` | FScript and .NET runtime 11.0.1 or a later 11.0 patch. Roslyn is bundled with FScript and emits the assembly in-process. |
 | Publish with `--single-file` | .NET 11 SDK available through `dotnet` on PATH. |
 | Publish with `--aot` | .NET 11 SDK plus the target platform's native build tools; build on the target OS. |
 
-Running FScript itself from source with `dotnet run` requires the SDK to build FScript. That is separate from the installed compiler's requirements. A generated ordinary DLL needs a .NET 11 runtime to run; published single-file and AOT executables do not require a .NET installation on the destination machine.
+Running FScript itself from source with `dotnet run` requires the SDK to build FScript. That is separate from the installed compiler's requirements. FScript 0.97.1 builds with .NET SDK 11.0.101. Published single-file and AOT executables do not require a .NET installation on the destination machine.
 
 ## Runnable .NET assembly
 
@@ -25,7 +25,7 @@ dotnet out/fibonacci-dotnet/fibonacci.dll
 
 Compiled entry points print the final value by default. Add `--no-result` when compiling to suppress it and allow proven-pure discarded computations to be pruned. Explicit output, failures, and exit-code writes remain observable. Without this flag, library callers can retrieve the typed value through `Run` and format it explicitly with `FormatResult`; in discard mode, `Run` returns unit.
 
-Output includes a `.dll`, runtime configuration, and required external managed dependencies. The minimum runtime is .NET 11. Arguments after the assembly name become `Env.Arguments`.
+Output includes a `.dll`, runtime configuration, and required external managed dependencies. The runtime configuration requests .NET 11.0.1 and accepts later 11.0 patches. Arguments after the assembly name become `Env.Arguments`.
 
 ```sh
 dotnet run --project src/FScript -- compile samples/basic/basic.fss --target dotnet --output out/basic-dotnet
