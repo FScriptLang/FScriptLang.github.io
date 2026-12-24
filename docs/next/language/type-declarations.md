@@ -72,6 +72,26 @@ type BuildStatus =
 
 A case has either no payload or one payload type. Use a tuple to carry several values, such as `Failed of (int * string)`. Construct cases with `Running` or `Failed "timeout"`; consume them with `match`.
 
+### Single-case union parameters
+
+A distance and a duration can both contain a float. Give each its own type so a function that expects a distance cannot accidentally receive a duration.
+
+```fsharp
+type Distance = Distance of float
+type Duration = Duration of float
+
+let speed (Distance metres) (Duration seconds) = metres / seconds
+let inMetres = fun (Distance value) -> value
+
+let trip = Distance 120.0
+let elapsed = Duration 15.0
+(speed trip elapsed, inMetres trip) // (8.0, 120.0)
+```
+
+The parameter `(Distance metres)` accepts a `Distance` and binds its float payload to `metres`. Swapping the arguments in `speed elapsed trip` is a type error.
+
+This form works when the union has exactly one case carrying a value. Bind the whole payload to one name, even for a tuple or record. Use `match` for a union with several cases, such as `BuildStatus`.
+
 ## Generic records and unions
 
 Declare type parameters after the type name and use them in fields or case payloads.

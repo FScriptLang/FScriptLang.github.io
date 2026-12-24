@@ -20,6 +20,7 @@ This page indexes the script syntax. Start with the [Language Tour](../learn/lan
 | `let name: Type = expr` | Check a top-level or local value against its annotation |
 | `let name = expr` | Bind an immutable value |
 | `let f x y = expr` | Declare a curried function |
+| `let inMetres (Distance x) = x` | Bind the payload of a [single-case union](../language/type-declarations#single-case-union-parameters) in a function or lambda |
 | `let identity<'a> (x: 'a) : 'a = x` | Declare a function with an explicit type parameter |
 | `let rec f x = ... and g y = ...` | Declare mutually recursive functions |
 | `[<export>] let name = expr` | Expose a top-level binding to embedding hosts |
