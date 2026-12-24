@@ -1,8 +1,8 @@
 {
-  "tag": "v0.97.1",
+  "tag": "v0.98.0",
   "copiedFrom": {
     "repository": "FScriptLang/FScriptLang.github.io",
     "ref": "main",
-    "commit": "acbcdaa3fe314b2013f5612834eed9ad55bdaaa8"
+    "commit": "614457ad389972e26d443e40a672c0647124f038"
   }
 }

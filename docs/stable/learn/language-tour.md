@@ -117,7 +117,7 @@ let person = {| Name = "Ada"; City = "Paris" |}
 // (Some 42, "Ada")
 ```
 
-Annotations go on function parameters and returns. Repeated type variables such as `'item` express relationships between types. Arithmetic can infer a shared `numeric` type that specializes to integers or floats per call, without mixing the two within a call.
+You can annotate value bindings, function parameters and return types. For example, `let bank: 0..15 = 3` gives the binding a [bounded integer type](../language/type-declarations#bounded-integers). Repeated type variables such as `'item` express relationships between types. Arithmetic can infer a shared `numeric` type that specializes to one concrete type per call.
 
 A named record type documents a domain concept. `{| ... |}` describes a structural record directly; a helper can require only the fields it uses. A `{ ... }` annotation can select an existing declared record by its unambiguous shape. Learn these distinctions in [Type System](../language/type-system.md) and [Structural vs Named Annotations](../language/structural-vs-named-annotations.md).
 

@@ -4,7 +4,53 @@ title: Type Declarations
 slug: /language/type-declarations
 ---
 
-Name a stable data shape with a record, or model a choice between states with a discriminated union. Type declarations appear at the top level.
+Use a bounded integer to limit a value, a record to group fields, or a discriminated union to model a choice between states. Type declarations appear at the top level.
+
+## Bounded integers
+
+A palette has 16 banks with 256 colors each. Give the offset a reusable type and write the bank range directly on the field.
+
+```fsharp
+type byte = 0..255
+type color = { bank: 0..15; offset: byte }
+
+let pixel: color = { bank = 3; offset = 240 }
+let advance (offset: byte) = offset + 10
+let next = { pixel with offset = advance pixel.offset }
+next.offset // 250
+```
+
+Both endpoints are inclusive signed 64-bit integer literals. Negative bounds such as `-128..127` and single-value ranges such as `0..0` are valid. The compiler rejects reversed bounds and computed endpoints. In an expression, `[0..15]` still builds a list.
+
+### When types match
+
+Each named declaration creates a distinct type. Two anonymous ranges match when their endpoints are identical. These rules apply to assignments, arguments, comparisons and arithmetic.
+
+```fsharp
+type byte = 0..255
+type opacity = 0..255
+
+let offset: byte = 42
+let alpha: opacity = Int.convert<opacity> offset
+let raw: 0..255 = Int.convert<0..255> offset
+let copy: 0..255 = raw
+```
+
+Writing `let alpha: opacity = offset` or `let raw: 0..255 = offset` would fail type checking. Only a signed integer literal can take its type directly from context. For example, `let bank: 0..15 = 16` fails at compile time. If you first write `let n = 3`, then `n` has type `int` and you need `Int.convert<0..15> n`.
+
+### Checked arithmetic
+
+Each `+`, `-`, `*`, `/` or `%` preserves the operand type and checks the result at runtime. Even if the final answer would fit, an intermediate result outside the range stops evaluation. To allow a larger intermediate value, convert before the first operation.
+
+```fsharp
+type byte = 0..255
+let offset: byte = 240
+// (offset + 20) / 2 fails when the sum reaches 260.
+let half = (Int.convert<int> offset + 20) / 2
+Int.tryConvert<byte> half // Some 130
+```
+
+See [integer conversions](../stdlib/scalars#int) for handling input that may fall outside the destination range.
 
 ## Record type
 

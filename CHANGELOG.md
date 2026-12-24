@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Publish the v0.98.0 Stable manual and playground with bounded integer examples.
+
 - Publish the v0.97.1 Stable manual, playground and language release notes.
 - Update the .NET runtime requirements and provider examples for Extensibility 3.0.1.
 - Publish the v0.97.0 Stable manual, playground and language release notes.

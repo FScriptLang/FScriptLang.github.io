@@ -44,7 +44,7 @@ let maybeSecond = xs[1]
 
 Type forms: `'v map` for string keys, or `'v map['key]` for explicit key types.
 
-Map keys may be `string`, `int`, `bool`, or a union whose cases all have no payload. Use `value map[key]` for explicit key annotations; `value map` remains the string-keyed shorthand.
+Map keys may be `string`, `int`, a bounded integer type, `bool`, or a union whose cases all have no payload. Use `value map[key]` for explicit key annotations; `value map` remains the string-keyed shorthand.
 
 | Form | Signature | Description |
 | --- | --- | --- |
@@ -123,13 +123,13 @@ These do not use indexers. For parsing and formatting helpers, see [Int, Float, 
 
 ## Numeric meta-type
 
-`numeric` constrains inference to `int` or `float`. It is available in function annotations and inferred editor signatures, with no additional runtime value shape.
+`numeric` constrains inference to `int`, `float` or a [bounded integer](../language/type-declarations#bounded-integers). It is available in function annotations and inferred editor signatures, with no additional runtime value shape.
 
 | Operation | Operand types | Result |
 | --- | --- | --- |
-| `+`, `-`, `*`, `/` | Two `int` values or two `float` values | Same concrete type as the operands |
-| `<`, `>`, `<=`, `>=` | Two `int` values or two `float` values | `bool` |
-| `%` | Two `int` values | `int` |
+| `+`, `-`, `*`, `/` | Two values of the same numeric type | Same concrete type as the operands |
+| `<`, `>`, `<=`, `>=` | Two values of the same numeric type | `bool` |
+| `%` | Two values of the same integer type | Same integer type |
 
 Mixed numeric types and nonnumeric operands are rejected. `+` does not concatenate strings, lists, or maps. Use `String.concat` for strings and `@` for lists.
 

@@ -6,7 +6,7 @@ slug: /stdlib/map
 
 **Hosted interpreter permissions:** Every function and value on this page requires no host permissions. Higher-order functions still enforce the requirements of their callbacks. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
 
-FScript maps support string, int, bool, and unions whose cases all have no payload.
+FScript maps support string, int, bounded integer, bool, and unions whose cases all have no payload.
 
 Use `valueType map[keyType]` for key annotations, such as `string map[int]`. The legacy `valueType map` suffix means string keys. Keys and values can be inferred without annotations.
 

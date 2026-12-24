@@ -52,3 +52,12 @@ raise "inspection must not execute the script"`;
   assert.equal(exported.metadata.kind, 'list');
   assert.throws(() => fscript.inspectExports('[<export(getFlags ())>]\nlet run x = x'), error => error.phase === 'parse');
 });
+
+test('Published npm runtime checks bounded integers in the Stable palette example', () => {
+  const page = readFileSync(new URL('../docs/stable/language/type-declarations.md', import.meta.url), 'utf8');
+  const example = /## Bounded integers\n[\s\S]*?```fsharp\n([\s\S]*?)\n```/.exec(page)?.[1];
+  assert.ok(example, 'The bounded integer section includes the palette example');
+  assert.equal(fscript.formatValue(fscript.run(example)), '250');
+  assert.throws(() => fscript.run(example.replace('bank = 3', 'bank = 16')), /outside 0\.\.15/);
+  assert.throws(() => fscript.run(example.replace('offset = 240', 'offset = 250')), /outside byte/);
+});

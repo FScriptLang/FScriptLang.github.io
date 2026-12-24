@@ -98,12 +98,12 @@ let even = isEven 4
 
 ## Explicit contracts
 
-Annotations belong on function parameters and returns:
+Annotate a parameter inside parentheses and the return type after the last parameter.
 
 ```fsharp
 let label (count: int) : string = $"count={count}"
 ```
 
-A value binding such as `let count : int = 3` is not supported. When a fixed input type matters, annotate a function parameter or receiving function instead. See [Type System](./type-system) for generalization and numeric constraints.
+You can also annotate [value bindings](./values-and-bindings#value-annotations), as in `let count: int = 3`. See [Type System](./type-system) for generalization and numeric constraints.
 
 Next: [Indentation and Layout](./indentation-and-layout).
