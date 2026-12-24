@@ -14,7 +14,7 @@ The .NET backend compiles a typed FScript program into an optimized .NET assembl
 | Publish with `--single-file` | .NET 11 SDK available through `dotnet` on PATH. |
 | Publish with `--aot` | .NET 11 SDK plus the target platform's native build tools; build on the target OS. |
 
-Running FScript itself from source with `dotnet run` requires the SDK to build FScript. That is separate from the installed compiler's requirements. FScript 0.97.1 builds with .NET SDK 11.0.101. Published single-file and AOT executables do not require a .NET installation on the destination machine.
+Running FScript itself from source with `dotnet run` requires the SDK to build FScript. That is separate from the installed compiler's requirements. FScript 0.98.1 builds with .NET SDK 11.0.101. Published single-file and AOT executables do not require a .NET installation on the destination machine.
 
 ## Runnable .NET assembly
 
