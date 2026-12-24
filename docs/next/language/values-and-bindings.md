@@ -4,7 +4,7 @@ title: Values and Bindings
 slug: /language/values-and-bindings
 ---
 
-A script computes values and gives them names with `let`. This chapter introduces the building blocks used by every later example. Use a CLI build that supports Next features for these examples. The browser playground runs the latest published package. Final expression values are enough to explore the language without console I/O.
+A script computes values and gives them names with `let`. This chapter introduces the building blocks used by every later example. Run the examples with FScript 0.98.0 or later, or use the browser playground. Final expression values are enough to explore the language without console I/O.
 
 ## Primitive values
 
