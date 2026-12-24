@@ -147,6 +147,26 @@ let loaded =
 
 Schemes remain authoritative at host-call boundaries. Arguments/results must have their declared interpreter shapes, including nested records, unions, and options. A `VMap` is not a `VRecord`; a visible-field record cannot stand in for a host-managed value. Host adapters should construct the appropriate `ScriptValue` cases or use the opt-in `HostTypes` helpers for [attributed host-managed objects](./host-managed-types).
 
+## Bounded integers at the host boundary
+
+FScript 0.98.1 checks a generic host result against the type inferred for the call, even if the script never uses the value. For example, suppose a provider declares `Host.read` with the signature `unit -> 'a`.
+
+```fsharp
+type byte = 0..255
+let offset: byte = Host.read ()
+```
+
+If the provider returns 256, the interpreter reports the error at `Host.read ()`. The diagnostic names the function and the expected range. The same check applies when a later use of `offset` supplies the type or when a bounded value appears inside a list.
+
+SDK 3 represents ordinary integers. For a provider that reads an integer, declare `Host.read` as `unit -> int` and let the script decide how to handle values outside the range.
+
+```fsharp
+type byte = 0..255
+let offset = Int.tryConvert<byte> (Host.read ())
+```
+
+This returns `Some` for values from 0 through 255 and `None` otherwise. Use [`Int.convert<byte>`](../stdlib/scalars#intconvert) when an out-of-range value should stop the script.
+
 ## Assembly providers for CLI and editor
 
 The existing `[<FScriptExternProvider>]` attribute marks a public static provider method in a compiled .NET assembly:
@@ -181,7 +201,7 @@ Provider registration executes host code and may have side effects. The CLI trus
 
 ## SDK dependency and lifetime
 
-FScript 0.97 uses `MagnusOpera.FScript.Extensibility` 3.x. Extension projects reference only that SDK and open `FScript.Extensibility`. It targets `netstandard2.1` without an interpreter dependency. Its unsigned assembly identity is `3.0.0.0` for compatible 3.x releases. SDK 2 providers and hosts must rebuild; the previous context constructors and spawning/awaiting APIs are removed. See [Migration from SDK 2](./async-libraries#migration-from-sdk-2).
+FScript 0.98 uses `MagnusOpera.FScript.Extensibility` 3.x. Extension projects reference only that SDK and open `FScript.Extensibility`. It targets `netstandard2.1` without an interpreter dependency. Its unsigned assembly identity is `3.0.0.0` for compatible 3.x releases. SDK 2 providers and hosts must rebuild; the previous context constructors and spawning/awaiting APIs are removed. See [Migration from SDK 2](./async-libraries#migration-from-sdk-2).
 
 Embedders additionally reference Runtime. Convert an SDK registration using `ExtensionBridge.toLanguageRegistrationWithPermissions HostPermissions.Native` before passing it to native `ScriptHost` APIs. The shorter adapter grants none, so its provider functions remain unavailable until the host grants Native. Those APIs still use `FScript.Language.Value`; SDK values and interpreter values are distinct representations. Perform CLR conversion in SDK handlers, or inspect interpreter values explicitly at the embedding boundary.
 

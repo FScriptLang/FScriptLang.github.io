@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Publish the v0.98.1 Stable manual and playground with guidance on validating bounded host results.
 - Publish the v0.98.0 Stable manual and playground with bounded integer examples.
 
 - Publish the v0.97.1 Stable manual, playground and language release notes.
