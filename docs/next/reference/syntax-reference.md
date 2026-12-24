@@ -75,13 +75,56 @@ Precedence is listed from highest to lowest. Parentheses override it. Field acce
 | 1 | `\|\|` | Boolean disjunction |
 | 0 | `\|>` | `value \|> f` applies `f value` |
 
-Use `=` for equality; `==`, `!=`, and `<>` are unsupported. Express inequality with `if left = right then false else true`. Boolean operators evaluate **both operands**: use `if` when the second expression must be skipped. There is no built-in `not` function.
+Boolean operators evaluate both operands. Use `if` when you need to skip the second expression. For multiple list prepends, write `first :: (second :: rest)` to make the grouping explicit.
 
-Arithmetic requires two integers or two floats, without implicit conversion. Integer division truncates toward zero. `+` does not join strings; use interpolation or `String.concat`. There is no unary negation form: write `0 - 1` or `0 - value` instead of `-1` or `-value`.
+### Arithmetic
+
+`*`, `/` and `%` bind more tightly than `+` and `-`. For example, `2 + 3 * 4` gives `14`, while `(2 + 3) * 4` gives `20`. Both operands must have the same numeric type. The result keeps that type. Use [`Int.toFloat`](../stdlib/int#inttofloat) to mix values explicitly. Both `1 + 2.0` and `"a" + "b"` are type errors.
+
+| Operator | Operation | Example | Result |
+| --- | --- | --- | --- |
+| `+` | Addition | `4 + 3` | `7` |
+| `-` | Subtraction | `4 - 7` | `-3` |
+| `*` | Multiplication | `4 * 3` | `12` |
+| `/` | Integer division truncates toward zero | `-17 / 5` | `-3` |
+| `/` | Floating-point division | `17.0 / 5.0` | `3.4` |
+| `%` | Integer remainder | `-17 % 5` | `-2` |
+
+A nonzero remainder has the dividend’s sign. Use [`Int.mod`](../stdlib/int#intmod) when you need both results.
+
+```fsharp
+let remainder = 17 % 5    // 2
+let (q, r) = Int.mod 17 5 // q = 3, r = 2
+```
+
+Integer division by zero fails at runtime. See [bounded arithmetic](../language/type-declarations#checked-arithmetic) for range checks.
+
+### Comparisons
+
+Every comparison returns `bool`. Equality (`=`) compares values of the same type. Ordering requires two values of the same numeric type.
+
+| Operator | Meaning | Example | Result |
+| --- | --- | --- | --- |
+| `=` | Equal | `"a" = "b"` | `false` |
+| `<` | Less than | `2 < 3` | `true` |
+| `<=` | Less than or equal | `3.0 <= 3.0` | `true` |
+| `>` | Greater than | `2 > 3` | `false` |
+| `>=` | Greater than or equal | `2 >= 2` | `true` |
+
+`1 = true`, `2 < 3.0` and `"a" >= "b"` are type errors. Express inequality with `if left = right then false else true`. FScript has no built-in `not` function and does not accept `==`, `!=` or `<>`.
 
 Equality recursively compares data values (including lists, tuples, options, records, maps, and union payloads). Host-managed values compare visible fields within the same host type, excluding private payloads. Function and task values do not have useful structural equality. `List.distinct` follows data equality; `List.contains` currently supports scalar membership only.
 
-For multiple list prepends, write `first :: (second :: rest)` to make the grouping explicit.
+## Integer literals
+
+```fsharp
+let mask = $FF_FF      // 65535
+let money = 1_000_000  // 1000000
+```
+
+Write decimal digits or prefix hexadecimal digits with `$`. Hexadecimal letters can use either case. One underscore may separate any two digits, so `12_34_56` and `$ff_ff` are valid. Invalid forms include `1__000`, `1000_` and `$_FFFF`. Floats such as `3.14` cannot contain separators. The prefix `$"` still starts an interpolated string.
+
+Both bases cover `-$8000000000000000` through `$7FFFFFFFFFFFFFFF` inclusive. Negative integers need an explicit minus sign. Both `$8000000000000000` and `$FFFFFFFFFFFFFFFF` overflow. To negate a variable, write `0 - value`.
 
 ## Literals and access
 

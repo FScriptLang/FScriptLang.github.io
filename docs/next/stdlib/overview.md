@@ -29,7 +29,7 @@ Use `--no-default-externs` or set `runtime.default-externs = false` to disable t
 | Handle optional values and defaults | [Option](./option) |
 | Look up and transform keyed values | [Map](./map) |
 | Split, join, replace, or search text | [String](./string) |
-| Parse and format scalar values | [Int, Float, Bool](./scalars) |
+| Parse and format scalar values | [Int](./int), [Float](./float), [Bool](./bool) |
 | Read or write console text | [Console](./console) |
 | Run concurrent work and await results | [Task](./task) |
 | Send HTTP requests with headers and a body | [Http](./http) |

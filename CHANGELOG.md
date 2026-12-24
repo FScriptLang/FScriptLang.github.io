@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Give Int, Float and Bool separate guides and link the signature index to individual functions.
+- Explain integer literals, arithmetic, comparisons and quotient and remainder examples.
+
 - Publish the v0.98.1 Stable manual and playground with guidance on validating bounded host results.
 - Publish the v0.98.0 Stable manual and playground with bounded integer examples.
 

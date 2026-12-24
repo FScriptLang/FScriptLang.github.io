@@ -119,7 +119,7 @@ Primitive built-in types:
 - `string`
 - `unit`
 
-These do not use indexers. For parsing and formatting helpers, see [Int, Float, Bool Modules](../stdlib/scalars) and [String Module](../stdlib/string).
+These do not use indexers. For parsing and formatting helpers, see [Int](../stdlib/int), [Float](../stdlib/float), [Bool](../stdlib/bool) and [String Module](../stdlib/string).
 
 ## Numeric meta-type
 
@@ -132,6 +132,8 @@ These do not use indexers. For parsing and formatting helpers, see [Int, Float, 
 | `%` | Two values of the same integer type | Same integer type |
 
 Mixed numeric types and nonnumeric operands are rejected. `+` does not concatenate strings, lists, or maps. Use `String.concat` for strings and `@` for lists.
+
+See [Arithmetic](./syntax-reference.md#arithmetic) for division and remainder. [Comparisons](./syntax-reference.md#comparisons) also covers equality (`=`), which compares same-type data and returns `bool`.
 
 See [Type System](../language/type-system) for the type hierarchy and specialization examples.
 

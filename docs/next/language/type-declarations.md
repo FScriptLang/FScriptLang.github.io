@@ -50,7 +50,7 @@ let half = (Int.convert<int> offset + 20) / 2
 Int.tryConvert<byte> half // Some 130
 ```
 
-See [integer conversions](../stdlib/scalars#int) for handling input that may fall outside the destination range.
+See [integer conversions](../stdlib/int#conversions) for handling input that may fall outside the destination range.
 
 ## Record type
 

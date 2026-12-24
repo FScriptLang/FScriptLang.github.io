@@ -23,15 +23,41 @@ Embedded environments may expose different modules. See [standard library availa
 
 | Name | Signature | Host permissions |
 | --- | --- | --- |
-| [`Bool.toString`](../stdlib/scalars) | `bool -> string` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Bool.tryParse`](../stdlib/scalars) | `string -> bool option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Bool.toString`](../stdlib/bool#booltostring) | `bool -> string` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Bool.tryParse`](../stdlib/bool#booltryparse) | `string -> bool option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 
 ### Float
 
 | Name | Signature | Host permissions |
 | --- | --- | --- |
-| [`Float.toString`](../stdlib/scalars) | `float -> string` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.tryParse`](../stdlib/scalars) | `string -> float option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.abs`](../stdlib/float#floatabs) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.acos`](../stdlib/float#floatacos) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.asin`](../stdlib/float#floatasin) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.atan2`](../stdlib/float#floatatan) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.atan`](../stdlib/float#floatatan) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.ceil`](../stdlib/float#floatceil) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.clamp`](../stdlib/float#floatclamp) | `float -> float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.cos`](../stdlib/float#floatcos) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.exp`](../stdlib/float#floatexp) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.floor`](../stdlib/float#floatfloor) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.isFinite`](../stdlib/float#floatisfinite) | `float -> bool` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.isInfinity`](../stdlib/float#floatisinfinity) | `float -> bool` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.isNaN`](../stdlib/float#floatisnan) | `float -> bool` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.log10`](../stdlib/float#floatlog) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.log`](../stdlib/float#floatlog) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.max`](../stdlib/float#floatmax) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.min`](../stdlib/float#floatmin) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.pi`](../stdlib/float#floatpi) | `float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.pow`](../stdlib/float#floatpow) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.round`](../stdlib/float#floatround) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.sign`](../stdlib/float#floatsign) | `float -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.sin`](../stdlib/float#floatsin) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.sqrt`](../stdlib/float#floatsqrt) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.tan`](../stdlib/float#floattan) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.toString`](../stdlib/float#floattostring) | `float -> string` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.truncate`](../stdlib/float#floattruncate) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.tryParse`](../stdlib/float#floattryparse) | `string -> float option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.tryToInt`](../stdlib/float#floattrytoint) | `float -> int option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 
 ### Int
 
@@ -39,10 +65,17 @@ For the conversions below, `S` and `T` each stand for `int` or a bounded integer
 
 | Name | Signature | Host permissions |
 | --- | --- | --- |
-| [`Int.convert<T>`](../stdlib/scalars#intconvert) | `S -> T` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Int.tryConvert<T>`](../stdlib/scalars#inttryconvert) | `S -> T option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Int.toString`](../stdlib/scalars) | `int -> string` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Int.tryParse`](../stdlib/scalars) | `string -> int option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.abs`](../stdlib/int#intabs) | `int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.clamp`](../stdlib/int#intclamp) | `int -> int -> int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.convert<T>`](../stdlib/int#intconvert) | `S -> T` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.max`](../stdlib/int#intmax) | `int -> int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.min`](../stdlib/int#intmin) | `int -> int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.mod`](../stdlib/int#intmod) | `int -> int -> (int * int)` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.sign`](../stdlib/int#intsign) | `int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.toFloat`](../stdlib/int#inttofloat) | `int -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.toString`](../stdlib/int#inttostring) | `int -> string` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.tryConvert<T>`](../stdlib/int#inttryconvert) | `S -> T option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.tryParse`](../stdlib/int#inttryparse) | `string -> int option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 
 ### List
 
@@ -201,48 +234,6 @@ Constructors and syntax are separate from function registration: `Some`/`None`, 
 `Env.setExitCode : int -> unit` selects the eventual shell status without stopping evaluation; see [core builtins](../stdlib/builtins#envsetexitcode). It is effectful and accepts codes `0..255`.
 
 ## Expanded pure support library
-
-### Int additions
-
-| Name | Signature | Host permissions |
-| --- | --- | --- |
-| [`Int.abs`](../stdlib/scalars#intabs) | `int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Int.sign`](../stdlib/scalars#intsign) | `int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Int.min`](../stdlib/scalars#intmin) | `int -> int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Int.max`](../stdlib/scalars#intmax) | `int -> int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Int.clamp`](../stdlib/scalars#intclamp) | `int -> int -> int -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Int.toFloat`](../stdlib/scalars#inttofloat) | `int -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-
-### Float additions
-
-| Name | Signature | Host permissions |
-| --- | --- | --- |
-| [`Float.abs`](../stdlib/scalars#floatabs) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.sign`](../stdlib/scalars#floatsign) | `float -> int` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.min`](../stdlib/scalars#floatmin) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.max`](../stdlib/scalars#floatmax) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.clamp`](../stdlib/scalars#floatclamp) | `float -> float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.floor`](../stdlib/scalars#floatfloor) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.ceil`](../stdlib/scalars#floatceil) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.round`](../stdlib/scalars#floatround) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.truncate`](../stdlib/scalars#floattruncate) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.sqrt`](../stdlib/scalars#floatsqrt) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.log`](../stdlib/scalars#floatlog) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.log10`](../stdlib/scalars#floatlog10) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.exp`](../stdlib/scalars#floatexp) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.sin`](../stdlib/scalars#floatsin) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.cos`](../stdlib/scalars#floatcos) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.tan`](../stdlib/scalars#floattan) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.asin`](../stdlib/scalars#floatasin) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.acos`](../stdlib/scalars#floatacos) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.atan`](../stdlib/scalars#floatatan) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.pow`](../stdlib/scalars#floatpow) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.atan2`](../stdlib/scalars#floatatan2) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.isNaN`](../stdlib/scalars#floatisnan) | `float -> bool` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.isInfinity`](../stdlib/scalars#floatisinfinity) | `float -> bool` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.isFinite`](../stdlib/scalars#floatisfinite) | `float -> bool` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.pi`](../stdlib/scalars#floatpi) | `float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.tryToInt`](../stdlib/scalars#floattrytoint) | `float -> int option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 
 ### String additions
 

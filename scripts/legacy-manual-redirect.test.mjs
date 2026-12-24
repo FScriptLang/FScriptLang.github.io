@@ -33,3 +33,13 @@ test('Redirects respect a deployment base path', () => {
   assert.equal(legacyManualRedirect('/manual/0.84.0/compiler/optimizations', '/website/'), null);
   assert.equal(legacyManualRedirect('/website/manual/', '/website/'), null);
 });
+
+test('Scalars bookmarks retain the edition, base path and member', () => {
+  for (const root of ['/manual/', '/manual/next/']) {
+    const path = root + 'stdlib/scalars';
+    assert.equal(legacyManualRedirect(path, '/', '#floatsqrt'), root + 'stdlib/float#floatsqrt');
+    assert.equal(legacyManualRedirect(path + '/', '/', '#int'), root + 'stdlib/int');
+    assert.equal(legacyManualRedirect(path, '/', '#booltryparse--string---bool-option'), root + 'stdlib/bool#booltryparse');
+    assert.equal(legacyManualRedirect('/site' + path, '/site/'), '/site' + root + 'stdlib/overview');
+  }
+});

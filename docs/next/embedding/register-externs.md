@@ -165,7 +165,7 @@ type byte = 0..255
 let offset = Int.tryConvert<byte> (Host.read ())
 ```
 
-This returns `Some` for values from 0 through 255 and `None` otherwise. Use [`Int.convert<byte>`](../stdlib/scalars#intconvert) when an out-of-range value should stop the script.
+This returns `Some` for values from 0 through 255 and `None` otherwise. Use [`Int.convert<byte>`](../stdlib/int#intconvert) when an out-of-range value should stop the script.
 
 ## Assembly providers for CLI and editor
 

@@ -4,7 +4,7 @@ import {legacyManualRedirect} from '../utils/legacyManualRedirect.mjs';
 
 function redirectLegacyManual(): void {
   if (!ExecutionEnvironment.canUseDOM) return;
-  const target = legacyManualRedirect(window.location.pathname, siteConfig.baseUrl);
+  const target = legacyManualRedirect(window.location.pathname, siteConfig.baseUrl, window.location.hash);
   if (target) window.location.replace(target);
 }
 

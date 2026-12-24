@@ -59,4 +59,18 @@ for (const [edition, file] of [['stable', path.join(manual, 'index.html')], ['ne
   assert.ok(readFileSync(file, 'utf8').includes(`https://github.com/FScriptLang/FScriptLang.github.io/edit/main/docs/${edition}/intro.md`),
     `${edition} documentation edit links must target the renamed repository`);
 }
+for (const edition of ['next']) {
+  const page = slug => readFileSync(path.join(manual, edition, slug, 'index.html'), 'utf8');
+  const root = baseUrl + 'manual/' + (edition ? edition + '/' : '');
+  const indexLinks = attributes(page('reference/stdlib'), 'href');
+  for (const [module, member] of [['int', 'intmod'], ['float', 'floatsqrt'], ['bool', 'booltryparse']]) {
+    const url = root + 'stdlib/' + module;
+    const ids = attributes(page('stdlib/' + module), 'id');
+    assert.ok(attributes(page('stdlib/float'), 'href').includes(url), 'Missing sidebar link to ' + url);
+    assert.ok(indexLinks.includes(url + '#' + member), 'Missing index link for ' + member);
+    for (const href of indexLinks.filter(link => link.startsWith(url + '#'))) {
+      assert.ok(ids.includes(href.split('#')[1]), 'Missing target for ' + href);
+    }
+  }
+}
 console.log(`Verified Next and ${versions.length} stable manuals against their recorded sources.`);
