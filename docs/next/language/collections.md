@@ -51,7 +51,7 @@ let scores = { ["math"] = 18; ["science"] = 20 }
 let maybeMath = scores |> Map.tryGet "math"
 ```
 
-Keys may be `string`, `int`, `bool`, or a discriminated union whose cases all have no payload. A map has one key type and one value type, inferred from its entries.
+Keys may be `string`, `int`, a bounded integer type, `bool`, or a discriminated union whose cases all have no payload. A map has one key type and one value type, inferred from its entries.
 
 ```fsharp
 type Priority = | Low | High

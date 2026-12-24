@@ -35,8 +35,12 @@ Embedded environments may expose different modules. See [standard library availa
 
 ### Int
 
+For the conversions below, `S` and `T` each stand for `int` or a bounded integer type. Specify the destination `T` at the call site.
+
 | Name | Signature | Host permissions |
 | --- | --- | --- |
+| [`Int.convert<T>`](../stdlib/scalars#intconvert) | `S -> T` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Int.tryConvert<T>`](../stdlib/scalars#inttryconvert) | `S -> T option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Int.toString`](../stdlib/scalars) | `int -> string` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Int.tryParse`](../stdlib/scalars) | `string -> int option` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 

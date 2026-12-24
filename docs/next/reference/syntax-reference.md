@@ -11,11 +11,13 @@ This page indexes the script syntax. Start with the [Language Tour](../learn/lan
 | Form | Purpose |
 | --- | --- |
 | `import "file.fss" as Alias` | Import before all executable/type code; use `Alias.member` |
+| `type byte = 0..255` | Declare a distinct [bounded integer](../language/type-declarations#bounded-integers) with inclusive bounds |
 | `type Name = { Field: int }` | Declare an ordinary record |
 | `type Choice = \| First \| Second of string` | Declare union cases |
 | `type Box<'a> = { Value: 'a }` | Declare a generic record |
 | `type Outcome<'a, 'err> = \| Found of 'a \| Failed of 'err` | Declare a generic union |
 | `type rec Name = ...` | Permit self-references in a record or union declaration |
+| `let name: Type = expr` | Check a top-level or local value against its annotation |
 | `let name = expr` | Bind an immutable value |
 | `let f x y = expr` | Declare a curried function |
 | `let identity<'a> (x: 'a) : 'a = x` | Declare a function with an explicit type parameter |
@@ -118,7 +120,7 @@ An ordinary `{ Field = value }` literal must match exactly one declared record f
 
 Tuple patterns are also supported in nonrecursive `let` bindings: `let (left, right) = pair`. Record destructuring uses `match`; it is not a `let { ... }` form. See [Pattern Matching](../language/pattern-matching) for guards and [map matching](https://github.com/FScriptLang/FScript/blob/main/docs/specs/map-matching-reference.md) for extraction rules.
 
-Annotate parameters as `(value: Type)` and function returns as `let f x : Type = ...`. Return annotations require at least one parameter. Type forms include scalars, `numeric`, named types, type variables such as `'a`, applied user-defined types such as `Box<int>`, tuples, arrows, and both record annotation forms. Built-in containers use postfix forms such as `int list`, `int option`, `int task`, `int map`, and `string map[int]`. See [Structural vs Named Annotations](../language/structural-vs-named-annotations).
+Annotate parameters as `(value: Type)` and function returns as `let f x : Type = ...`. Annotate a single value as `let bank: 0..15 = 3`. Type forms include scalars, integer ranges, `numeric`, named types, type variables such as `'a`, applied user-defined types such as `Box<int>`, tuples, arrows, and both record annotation forms. Built-in containers use postfix forms such as `int list`, `int option`, `int task`, `int map`, and `string map[int]`. See [Structural vs Named Annotations](../language/structural-vs-named-annotations).
 
 ## Text and layout
 

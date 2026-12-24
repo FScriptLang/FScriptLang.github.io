@@ -4,7 +4,7 @@ title: Values and Bindings
 slug: /language/values-and-bindings
 ---
 
-A script computes values and gives them names with `let`. This chapter introduces the building blocks used by every later example. Run snippets with the CLI or in the browser playground. Final expression values are enough to explore the language without console I/O.
+A script computes values and gives them names with `let`. This chapter introduces the building blocks used by every later example. Use a CLI build that supports Next features for these examples. The browser playground runs the latest published package. Final expression values are enough to explore the language without console I/O.
 
 ## Primitive values
 
@@ -17,6 +17,19 @@ let nothing = () // unit
 ```
 
 The type checker infers each type. Use integer or float operands consistently: `3 + 2` and `3.0 + 2.0` work, while `3 + 2.0` is a type error.
+
+## Value annotations
+
+Write `: Type` after a single name to check the entire expression on the right of `=`. This works at the top level and inside a block.
+
+```fsharp
+let limit: int = 15
+let label =
+  let bank: 0..15 = 3
+  $"Bank {bank} of 0..{limit}"
+```
+
+The annotation gives `3` its [bounded integer type](./type-declarations#bounded-integers). Changing it to `16` produces a compile-time error.
 
 ## Expressions and blocks
 

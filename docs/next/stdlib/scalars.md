@@ -8,6 +8,34 @@ slug: /stdlib/scalars
 
 ## Int
 
+Both conversion functions require an explicit destination type. The source and destination can each be `int`, a named [bounded integer](../language/type-declarations#bounded-integers), or an inline range. You can convert directly between two ranges in one call.
+
+### `Int.convert`
+
+<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
+
+`Int.convert<T> value` returns the value as `T`. An out-of-range value raises a runtime error. Use this function when a failed conversion should stop evaluation. Widening to `int` also requires an explicit conversion.
+
+```fsharp
+type byte = 0..255
+let offset: byte = 42
+let index = Int.convert<int> offset
+let restored = Int.convert<byte> index
+```
+
+### `Int.tryConvert`
+
+<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
+
+`Int.tryConvert<T> value` returns `Some value` when the value fits in `T` and `None` otherwise. Use it to validate input before using it as a bounded integer.
+
+```fsharp
+let selectBank n = Int.tryConvert<0..15> n
+(selectBank 15, selectBank 16) // (Some 15, None)
+```
+
+FScript evaluates the argument first. If `b` is a byte with value 255, `Int.tryConvert<int> (b + 1)` fails during the addition. To compute 256, write `Int.convert<int> b + 1`.
+
 ### `Int.tryParse : string -> int option`
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
