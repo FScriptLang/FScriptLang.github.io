@@ -4,7 +4,7 @@ export function legacyManualRedirect(pathname, baseUrl = '/', hash = '') {
   const relativePath = pathname.slice(baseUrl.length);
   const scalars = relativePath.match(/^(manual\/(?:next\/)?)stdlib\/scalars\/?$/);
   if (scalars) {
-    const member = hash.toLowerCase().split('--')[0].match(/^#(int|float|bool)([a-z]*)$/);
+    const member = hash.toLowerCase().split('--')[0].match(/^#(int|float|bool)([a-z0-9]*)$/);
     const root = baseUrl + scalars[1];
     if (!member) return root + 'stdlib/overview';
     const [, module, name] = member;

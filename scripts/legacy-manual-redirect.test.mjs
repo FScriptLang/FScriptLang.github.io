@@ -37,6 +37,9 @@ test('Redirects respect a deployment base path', () => {
 test('Scalars bookmarks retain the edition, base path and member', () => {
   for (const root of ['/manual/', '/manual/next/']) {
     const path = root + 'stdlib/scalars';
+    for (const member of ['floatatan2', 'floatlog10']) {
+      assert.equal(legacyManualRedirect(path, '/', '#' + member), root + 'stdlib/float#' + member);
+    }
     assert.equal(legacyManualRedirect(path, '/', '#floatsqrt'), root + 'stdlib/float#floatsqrt');
     assert.equal(legacyManualRedirect(path + '/', '/', '#int'), root + 'stdlib/int');
     assert.equal(legacyManualRedirect(path, '/', '#booltryparse--string---bool-option'), root + 'stdlib/bool#booltryparse');

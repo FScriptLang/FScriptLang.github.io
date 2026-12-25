@@ -63,7 +63,7 @@ for (const edition of ['next']) {
   const page = slug => readFileSync(path.join(manual, edition, slug, 'index.html'), 'utf8');
   const root = baseUrl + 'manual/' + (edition ? edition + '/' : '');
   const indexLinks = attributes(page('reference/stdlib'), 'href');
-  for (const [module, member] of [['int', 'intmod'], ['float', 'floatsqrt'], ['bool', 'booltryparse']]) {
+  for (const [module, member] of [['int', 'intmod'], ['float', 'floatsqrt'], ['float', 'floatatan2'], ['float', 'floatlog10'], ['bool', 'booltryparse']]) {
     const url = root + 'stdlib/' + module;
     const ids = attributes(page('stdlib/' + module), 'id');
     assert.ok(attributes(page('stdlib/float'), 'href').includes(url), 'Missing sidebar link to ' + url);

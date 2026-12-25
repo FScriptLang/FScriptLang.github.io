@@ -33,7 +33,7 @@ Embedded environments may expose different modules. See [standard library availa
 | [`Float.abs`](../stdlib/float#floatabs) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.acos`](../stdlib/float#floatacos) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.asin`](../stdlib/float#floatasin) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.atan2`](../stdlib/float#floatatan) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.atan2`](../stdlib/float#floatatan2) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.atan`](../stdlib/float#floatatan) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.ceil`](../stdlib/float#floatceil) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.clamp`](../stdlib/float#floatclamp) | `float -> float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
@@ -43,7 +43,7 @@ Embedded environments may expose different modules. See [standard library availa
 | [`Float.isFinite`](../stdlib/float#floatisfinite) | `float -> bool` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.isInfinity`](../stdlib/float#floatisinfinity) | `float -> bool` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.isNaN`](../stdlib/float#floatisnan) | `float -> bool` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
-| [`Float.log10`](../stdlib/float#floatlog) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
+| [`Float.log10`](../stdlib/float#floatlog10) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.log`](../stdlib/float#floatlog) | `float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.max`](../stdlib/float#floatmax) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
 | [`Float.min`](../stdlib/float#floatmin) | `float -> float -> float` | <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a> |
