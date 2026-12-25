@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Clarify how FScript shares type inference with F# and what to check when porting F# scripts.
+
 - Give Int, Float and Bool separate guides and link the signature index to individual functions.
 - Explain integer literals, arithmetic, comparisons and quotient and remainder examples.
 
