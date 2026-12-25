@@ -4,6 +4,7 @@
 
 - Clarify how FScript shares type inference with F# and what to check when porting F# scripts.
 
+- Keep Stable Scalars bookmarks on the published guide and redirect Next bookmarks to the separate module pages.
 - Link directly to Float.atan2 and Float.log10 from the function index and old Scalars bookmarks.
 - Give Int, Float and Bool separate guides and link the signature index to individual functions.
 - Explain integer literals, arithmetic, comparisons and quotient and remainder examples.
