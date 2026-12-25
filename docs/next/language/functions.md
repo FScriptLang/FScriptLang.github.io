@@ -22,6 +22,26 @@ let ping () = "pong"
 let message = ping ()
 ```
 
+## Extension functions
+
+Use `this` on the first parameter of a top-level function to call it through a value. A single-case union pattern gives you the payload. A typed receiver gives you the whole value.
+
+```fsharp
+type Distance = Distance of float
+let double (this Distance x) = Distance (x * 2.0)
+let scale (this Distance x) factor = Distance (x * factor)
+let triple (this d: Distance) = d.scale 3.0
+
+let d = Distance 1.0
+let result = d.double().triple() // Distance 6.0
+let times = d.scale
+let longer = times 4.0           // Distance 4.0
+```
+
+Call receiver-only extensions with `()`. When more parameters remain, selecting the member gives you an ordinary function with the receiver already supplied. The extension itself is available only through dot notation.
+
+Define extensions before using them. A direct import makes public extensions available under their member names. Use `let private` to keep one in its file. A local extension can override an imported one for later calls. Two imports that supply different extensions of the same name for the same type conflict, as do two such declarations in one file. An ordinary local function cannot hide a member.
+
 ## Generic functions
 
 Use a named type variable such as `'item` in an annotation. Repeating the name within a function means the types must agree.
