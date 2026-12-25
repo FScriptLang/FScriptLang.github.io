@@ -12,6 +12,9 @@ This page indexes the script syntax. Start with the [Language Tour](../learn/lan
 | --- | --- |
 | `import "file.fss" as Alias` | Import before all executable/type code; use `Alias.member` |
 | `type byte = 0..255` | Declare a distinct [bounded integer](../language/type-declarations#bounded-integers) with inclusive bounds |
+| `let private x = 42` | Keep a top-level binding in this file. For recursion use `let rec private`. |
+| `type private State = Active` | Hide the type and all union cases from imports. |
+| `type Person = { Name: string; private Age: int }` | Allow importers to read and update `Name`. Only this file can construct a `Person` or access `Age`. |
 | `type Name = { Field: int }` | Declare an ordinary record |
 | `type Choice = \| First \| Second of string` | Declare union cases |
 | `type Box<'a> = { Value: 'a }` | Declare a generic record |
