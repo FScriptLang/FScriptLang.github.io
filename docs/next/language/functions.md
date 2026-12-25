@@ -42,6 +42,31 @@ Call receiver-only extensions with `()`. When more parameters remain, selecting 
 
 Define extensions before using them. A direct import makes public extensions available under their member names. Use `let private` to keep one in its file. A local extension can override an imported one for later calls. Two imports that supply different extensions of the same name for the same type conflict, as do two such declarations in one file. An ordinary local function cannot hide a member.
 
+### Specializing an extension for a generic type
+
+You can give `Box<int>` its own version of a member shared by all boxes.
+Once both declarations are visible, their order makes no difference.
+
+```fsharp
+type Box<'item> = Box of 'item
+
+let kind (this x: Box<int>) = "int"
+let kind (this x: Box<'a>) = "generic"
+
+let describe (x: Box<'a>) = x.kind()
+let a = Box 42
+let b = Box "hello"
+
+let direct = a.kind()   // "int"
+let other = b.kind()    // "generic"
+let viaBox = describe a // "generic"
+```
+
+The compiler checks the receiver's type at each dot. For `a.kind()`, it finds
+an exact match for `Box<int>`. For `b.kind()`, it falls back to the generic
+member. Inside `describe`, the compiler sees `Box<'a>` and chooses the generic
+member there. Passing `a` later keeps that choice.
+
 ## Generic functions
 
 Use a named type variable such as `'item` in an annotation. Repeating the name within a function means the types must agree.
