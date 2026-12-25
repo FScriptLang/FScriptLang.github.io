@@ -24,6 +24,7 @@ const sidebars: SidebarsConfig = {
         'language/type-system',
         'language/structural-vs-named-annotations',
         'language/modules-imports-exports',
+        'language/visibility',
       ],
     },
     {

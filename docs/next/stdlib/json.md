@@ -10,7 +10,7 @@ Use `Json` to convert between FScript values and JSON text.
 
 ## Private fields
 
-`Json.serialize` omits [private record fields](../language/imports-exports#keep-details-private), including fields inside nested records. `Json.deserialize` returns `None` for a record with any private fields, even in its declaring module and even when the JSON contains every field. To restore such a value, decode a separate record of public input fields and call the module’s factory.
+`Json.serialize` omits [private record fields](../language/visibility#printing-and-serialization), including fields inside nested records. `Json.deserialize` returns `None` for a record with any private fields, even in its declaring module and even when the JSON contains every field. To restore such a value, decode a separate record of public input fields and call the module’s factory.
 
 ## `Json.deserialize<'a> : string -> 'a option`
 

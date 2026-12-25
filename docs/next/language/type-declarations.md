@@ -6,7 +6,7 @@ slug: /language/type-declarations
 
 Use a bounded integer to limit a value, a record to group fields, or a discriminated union to model a choice between states. Type declarations appear at the top level.
 
-Use `type private` to hide a type and its constructors, or put `private` before an individual record field to keep the type public. See [Keep details private](./imports-exports#keep-details-private) for a factory and a copy that preserves a private field.
+Use `type private` to hide a type and its constructors, or put `private` before an individual record field to keep the type public. See [Visibility](./visibility#private-record-fields) for a factory and a copy that preserves a private field.
 
 ## Bounded integers
 

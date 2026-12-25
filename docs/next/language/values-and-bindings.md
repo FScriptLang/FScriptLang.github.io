@@ -6,6 +6,8 @@ slug: /language/values-and-bindings
 
 A script computes values and gives them names with `let`. This chapter introduces the building blocks used by every later example. Run the examples with FScript 0.98.0 or later, or use the browser playground. Final expression values are enough to explore the language without console I/O.
 
+Use `let private` to keep a top-level name inside its file. See [Visibility](./visibility).
+
 ## Primitive values
 
 ```fsharp

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add a Visibility chapter to the Next Language Tour with examples of private bindings, types and record fields.
+
 - Clarify how FScript shares type inference with F# and what to check when porting F# scripts.
 
 - Keep Stable Scalars bookmarks on the published guide and redirect Next bookmarks to the separate module pages.

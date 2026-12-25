@@ -62,6 +62,9 @@ for (const [edition, file] of [['stable', path.join(manual, 'index.html')], ['ne
 for (const edition of ['next']) {
   const page = slug => readFileSync(path.join(manual, edition, slug, 'index.html'), 'utf8');
   const root = baseUrl + 'manual/' + (edition ? edition + '/' : '');
+  const visibility = root + 'language/visibility';
+  assert.ok(attributes(page('language/functions'), 'href').includes(visibility), 'Missing Visibility sidebar link');
+  assert.ok(attributes(page('language/imports-exports'), 'id').includes('keep-details-private'), 'Missing original privacy bookmark');
   const indexLinks = attributes(page('reference/stdlib'), 'href');
   for (const [module, member] of [['int', 'intmod'], ['float', 'floatsqrt'], ['float', 'floatatan2'], ['float', 'floatlog10'], ['bool', 'booltryparse']]) {
     const url = root + 'stdlib/' + module;
