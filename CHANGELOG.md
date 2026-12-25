@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Clarify how FScript shares type inference with F# and what to check when porting F# scripts.
+
 - Publish the v0.98.1 Stable manual and playground with guidance on validating bounded host results.
 - Publish the v0.98.0 Stable manual and playground with bounded integer examples.
 

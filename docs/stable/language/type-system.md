@@ -4,7 +4,7 @@ title: Type System
 slug: /language/type-system
 ---
 
-FScript uses static type inference.
+FScript is statically typed. The type checker infers types from how you define and use values, then reports type errors before execution.
 
 ## Inference first
 

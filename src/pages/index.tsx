@@ -177,7 +177,7 @@ function HomepageHeader() {
             <code>dotnet tool install --global MagnusOpera.FScript</code>
           </div>
           <div className={styles.heroProof}>
-            <span>Static type inference</span>
+            <span>Static typing with inference</span>
             <span>.NET &amp; JavaScript embedding</span>
             <span>Typed host APIs</span>
             <span>Optimized compilation</span>
@@ -216,7 +216,7 @@ export default function Home() {
               <p>
                 Start here to get used to the language. Explore expressions in the REPL, automate
                 everyday tasks, and run <code>fscript program.fss</code> without a build step.
-                Static type inference checks source before execution.
+                FScript infers types and checks your code before it runs.
               </p>
               <p>
                 In Next, execution starts with no permissions. Choose grants, providers, and a
