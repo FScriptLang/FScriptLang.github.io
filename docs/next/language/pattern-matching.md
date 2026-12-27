@@ -53,13 +53,14 @@ let format r =
 Map patterns use bracketed keys with the same types as map literals: string, int, bool, or payload-free union cases.
 
 ```fsharp
-let remove key m =
-  match m with
-  | { [k] = _; ..rest } when k = key -> rest
-  | _ -> m
+let scores = { ["a"] = 1; ["b"] = 2 }
+match scores with
+| { ["b"] = score; ..rest } -> (Some score, rest)
+| _ -> (None, scores)
+// (Some 2, map { "a" => 1 })
 ```
 
-`k` has the map's inferred key type. It can be a string, int, bool, or payload-free union value.
+The literal `"b"` selects that key and `..rest` collects the other entries. A variable in `{ [k] = v; ..rest }` binds an extracted key. A guard checks that binding. For a key supplied at runtime use `Map.tryGet key scores` to look it up or `Map.remove key scores` to remove it.
 
 A pattern can also select a specific union key:
 
@@ -87,7 +88,5 @@ let sizeLabel value =
 ```
 
 Tuple patterns can be used in nonrecursive `let` bindings. Record field destructuring uses `match`, not `let { ... }`.
-
-For map extraction, a dynamic key pattern with a guard searches candidate entries for a match; use a literal key pattern when selecting a known key. Matching permits extra entries and `..rest` captures the entries left after extraction.
 
 Next: [Type System](./type-system).

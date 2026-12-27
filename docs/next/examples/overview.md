@@ -10,6 +10,7 @@ Practice one new idea at a time, then combine it with the skills you already hav
 | --- | --- | --- |
 | Work with inputs and branches | [Hello and FizzBuzz](./guided-examples.md#1-hello-with-script-arguments) | Quickstart and basic pattern matching. Console output needs `IO` in Next. |
 | Transform and model data | [Collections and recursive records](./guided-examples.md#3-collections-and-pattern-matching) | Lists, functions, options, and records. |
+| Price a batch of orders | [Batch pricing](./batch-pricing.md) | Lists and options. No permission grants. |
 | Organize a program | [Imports and exports](./guided-examples.md#5-imports--exports-multi-file) | File execution and source aliases. |
 | Keep everyday code concise | [Common Script Patterns](./common-patterns.md) | Options, maps, and unions. |
 | Put a rule inside an app | [Embedded pricing](./guided-examples.md#6-an-embedded-pricing-rule) | The Embedded overview and Node.js. |

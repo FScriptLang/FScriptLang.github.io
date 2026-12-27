@@ -119,7 +119,7 @@ Primitive built-in types:
 - `string`
 - `unit`
 
-These do not use indexers. For parsing and formatting helpers, see [Int](../stdlib/int), [Float](../stdlib/float), [Bool](../stdlib/bool) and [String Module](../stdlib/string).
+These do not use indexers. For parsing and formatting helpers, see [Int](../stdlib/int), [Float](../stdlib/float), [Bool](../stdlib/bool) and [String](../stdlib/string).
 
 ## Numeric meta-type
 

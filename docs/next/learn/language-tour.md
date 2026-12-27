@@ -4,9 +4,19 @@ title: Language Tour
 slug: /learn/language-tour
 ---
 
-You can already run and debug a script. Now learn the language itself: values, functions, data, types, and source organization. This tour gives you the whole picture, with chapters below it for a closer look at each feature.
+Once you can [run a script](./quickstart.md), try these examples in order. Each section introduces a piece of syntax and links to a chapter with more detail.
 
-Run each code block separately in a scratch `.fss` file. The examples compute final values and need no external providers or permissions. You can also try the single-file examples in the [playground](/sandbox); file imports require file execution.
+Run each block in a scratch `.fss` file, except where two files are named. These calculations need no permission grants. The [playground](/sandbox) uses the published language package.
+
+| When you see | Read it as |
+| --- | --- |
+| `let price = 19` | Give a value a name |
+| `let quote n = n * 19` | Define a function of one argument |
+| `quote 3` | Call it with `3` |
+| `fun n -> n * 19` | Create an anonymous function |
+| `f (g x)` | Evaluate `g x` and pass its result to `f` |
+| `x \|> g \|> f` | Write that same calculation in processing order |
+| `price = 19` | Test equality in an expression |
 
 ## Values, expressions, and layout
 
@@ -22,7 +32,7 @@ message
 
 A binding gives a value a name. The type checker infers types from how values are constructed and used. Strings, integers, floats, booleans, and unit (`()`) are primitive values. Integers and floats are distinct; there are no implicit numeric conversions.
 
-Indentation groups a block; its last expression supplies its value. Bindings are immutable: create a new value to represent a change. Use `//` for comments and `$"...{expression}..."` for interpolation.
+Indentation groups a block; its last expression supplies its value. Bindings are immutable. Use `//` for comments and [`$"...{expression}..."` for string interpolation](../language/string-interpolation.md).
 
 Read [Values and Bindings](../language/values-and-bindings.md) and [Indentation and Layout](../language/indentation-and-layout.md).
 
@@ -57,7 +67,7 @@ match divide 12 3 with
 
 `if` and `match` are expressions; their result branches must have compatible types. Options represent a value that may be absent. Pattern matching inspects the case and binds its contents; the checker requires complete coverage. Guards (`when`) refine cases.
 
-Use `for ... in ... do` to perform effects over a list and `List.map` to build a new list. `raise "message"` stops evaluation; there is no script-level exception handler. Represent recoverable outcomes with options or your own unions. `&&` and `||` evaluate both operands; use `if` when an expression must be skipped.
+Use `for ... in ... do` to perform effects over a list and `List.map` to build a new list. `raise "message"` stops evaluation; there is no script-level exception handler. Represent recoverable outcomes with options or your own unions. `&&` and `||` evaluate from the left and stop when the answer is known.
 
 Read [Control Flow](../language/control-flow.md) and [Pattern Matching](../language/pattern-matching.md).
 
@@ -76,7 +86,9 @@ let maybePrice = prices["team"]
 
 Lists hold ordered elements of one type. Tuples group a fixed set of values, potentially with different types. Maps provide keyed lookup. List indexing and map lookup return options; missing entries produce `None`.
 
-Use `::` to prepend and `@` to concatenate lists. Maps can use string, integer, boolean, or payload-free union keys. Collections are immutable, so transformations produce new values. See [Collections](../language/collections.md) for literals, updates, and key types.
+Use `::` to prepend and `@` to concatenate lists. Maps can use string, integer, boolean, or payload-free union keys. Lists and maps are immutable. See [Collections](../language/collections.md) for literals, updates, and key types.
+
+Try [batch pricing](../examples/batch-pricing.md) to combine parsing, filtering and aggregation.
 
 ## Records and unions
 

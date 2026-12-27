@@ -1,10 +1,12 @@
 ---
 id: stdlib-console
-title: Console Module
+title: Console
 slug: /stdlib/console
 ---
 
-**Hosted interpreter permissions:** `Console.writeLine` requires `IO`. `Console.readLine` requires both `IO` and `Interactive`. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+`Console.writeLine` requires `IO`. `Console.readLine` requires both `IO` and `Interactive`. The CLI interpreter enforces these grants. Compiled programs run with OS permissions. See [Host permissions](../embedding/host-permissions).
 
 Use `Console` to read and write text.
 

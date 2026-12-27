@@ -1,6 +1,6 @@
 ---
 id: stdlib-process
-title: Process Module
+title: Process
 slug: /stdlib/process
 ---
 
@@ -30,14 +30,15 @@ match Task.await pending with
 
 ## API
 
-```fscript
-type ProcessOptions = {
-  workingDirectory: string option
-  environment: string map
-  stdin: string option
-  timeoutMilliseconds: int option
-  maxOutputBytes: int
-}
+These types are supplied by the runtime. Use their existing names in scripts.
+
+```text
+type ProcessOptions =
+  { workingDirectory: string option
+    environment: string map
+    stdin: string option
+    timeoutMilliseconds: int option
+    maxOutputBytes: int }
 type ProcessResult =
   | Exited of { exitCode: int; stdout: string; stderr: string }
   | Failed of { message: string; stdout: string; stderr: string }
@@ -51,12 +52,8 @@ type ProcessResult =
 Runtime supplies the functions and both data types. The types and immutable defaults require no grants. Defaults are no directory override, an empty environment map, no stdin text, no timeout, and **1,048,576 bytes per output stream**.
 
 ```fscript
-let options = {
-  Process.defaults with
-    stdin = Some "hello\n"
-    timeoutMilliseconds = Some 5000
-    maxOutputBytes = 65536
-}
+let options =
+  { Process.defaults with stdin = Some "hello\n"; timeoutMilliseconds = Some 5000; maxOutputBytes = 65536 }
 ```
 
 Executable arguments are passed individually, without shell expansion or shell quoting. Launch a shell explicitly if shell syntax is needed. Bare executable names use platform lookup. Explicit relative executable paths resolve against the effective working directory. The default directory is the interpreter host's `RootDirectory`, or the current directory in compiled programs. Directory overrides may be anywhere; relative overrides resolve against that default directory.

@@ -1,10 +1,12 @@
 ---
 id: stdlib-json
-title: Json Module
+title: Json
 slug: /stdlib/json
 ---
 
-**Hosted interpreter permissions:** Every function and value on this page requires no host permissions. Higher-order functions still enforce the requirements of their callbacks. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+These operations need no grants. Callbacks still require their own permissions in the CLI and embedded interpreters. See [Host permissions](../embedding/host-permissions).
 
 Use `Json` to convert between FScript values and JSON text.
 
@@ -16,7 +18,7 @@ Use `Json` to convert between FScript values and JSON text.
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
 
-Pass the target type in angle brackets. The result is an option of that type. FScript can also infer the target when an expected result type is available.
+Run the first example with `--permissions IO` for its console output. Pass the target type in angle brackets. The result is an option of that type. FScript can also infer the target when an expected result type is available.
 
 ```fsharp
 type Settings = { Port: int; Label: string option }
@@ -54,7 +56,8 @@ Missing record fields are allowed only for option fields, which become `None`. A
 Returns JSON text when the entire value is serializable.
 
 ```fsharp
-let text = Json.serialize { Port = 8080; Label = Some "api" }
+type Settings = { Port: int; Label: string option }
+Json.serialize { Port = 8080; Label = Some "api" }
 // Some "{\"Label\":\"api\",\"Port\":8080}"
 ```
 

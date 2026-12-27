@@ -1,6 +1,6 @@
 ---
 id: stdlib-mailbox
-title: Mailbox Module
+title: Mailbox
 slug: /stdlib/mailbox
 ---
 

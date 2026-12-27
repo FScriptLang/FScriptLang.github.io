@@ -8,6 +8,12 @@ Embed FScript when scripting is part of your application: pricing rules, custome
 
 This is interpreted, in-process execution. The [Interpreter CLI](../interpreter/overview.md) is useful for learning and standalone automation; [Compiler](../compiler/compilation.md) produces optimized standalone programs. Embedding is the choice when the application needs to control the script's environment and lifecycle.
 
+## Choose the boundary
+
+If an application already owns a service, register the functions the script needs directly through the [.NET host](./real-world-embedding.md) or [JavaScript host](./fable-javascript.md). For example, expose a price lookup and let the script decide which discount applies. The application can keep its database connection and credentials private.
+
+For a reusable .NET library shared by several scripts, see [provider registration](./register-externs.md) and [environment configuration](../reference/environment-configuration.md). Review providers before loading them. They execute with the application's privileges.
+
 ## What the host controls
 
 | Concern | Host responsibility |

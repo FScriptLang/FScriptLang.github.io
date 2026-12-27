@@ -171,6 +171,6 @@ Annotate parameters as `(value: Type)` and function returns as `let f x : Type =
 
 ## Text and layout
 
-Use `//` for line comments. Strings support escaped quotes/backslashes and `\n`, `\r`, `\t`. Interpolation placeholders accept expressions, including quoted strings.
+Use `//` for line comments. Strings support escaped quotes/backslashes and `\n`, `\r`, `\t`. [String interpolation](../language/string-interpolation.md) accepts expressions, including quoted strings, inside placeholders.
 
 Indent block bodies consistently. Align multiline parameters and match cases. For nonempty list, record, and map literals, keep the opening delimiter beside the first item and the closing delimiter beside the last item; standalone delimiter lines are invalid. See [Indentation and Layout](../language/indentation-and-layout) for valid and invalid examples.

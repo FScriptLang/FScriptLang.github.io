@@ -1,10 +1,12 @@
 ---
 id: stdlib-glob
-title: Glob Module
+title: Glob
 slug: /stdlib/glob
 ---
 
-**Hosted interpreter permissions:** Every function and value on this page requires no host permissions. Higher-order functions still enforce the requirements of their callbacks. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+These operations need no grants. Callbacks still require their own permissions in the CLI and embedded interpreters. See [Host permissions](../embedding/host-permissions).
 
 These core builtins match supplied strings only. They never enumerate files or directories; `Fs.glob` remains the separate filesystem operation.
 

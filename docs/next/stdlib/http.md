@@ -1,6 +1,6 @@
 ---
 id: stdlib-http
-title: Http Module
+title: Http
 slug: /stdlib/http
 ---
 

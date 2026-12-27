@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Expand the Next language tour with string interpolation and batch pricing, alphabetize the standard library and add practical collection recipes.
+
 - Add a Visibility chapter to the Next Language Tour with examples of private bindings, types and record fields.
 
 - Clarify how FScript shares type inference with F# and what to check when porting F# scripts.

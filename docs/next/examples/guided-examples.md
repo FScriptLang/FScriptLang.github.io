@@ -75,7 +75,7 @@ This example introduces:
 - `List.filter`, `List.map`, `List.fold`,
 - `List.tryHead` and option matching,
 - head/tail list patterns,
-- map-pattern removal with `{ [key] = _; ..rest }`.
+- removing a key with `Map.remove`.
 
 ```fsharp
 let values = [1;2;3;4;5;6]
@@ -98,14 +98,11 @@ match doubled with
 | [] -> Console.writeLine "empty"
 
 let scores = { ["a"] = 1; ["b"] = 2 }
-let remove k m =
-  match m with
-  | { [key] = _; ..rest } when key = k -> rest
-  | _ -> m
-
-let removedB = remove "b" scores
+let removedB = scores |> Map.remove "b"
 Console.writeLine $"scores without b = {removedB}"
 ```
+
+The final line of console output is `scores without b = map { "a" => 1 }`. [`Map.remove`](../stdlib/map.md) returns a new map and leaves `scores` unchanged.
 
 ## 4) Recursive records and traversal
 

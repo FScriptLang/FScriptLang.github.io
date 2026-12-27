@@ -1,10 +1,12 @@
 ---
 id: stdlib-task
-title: Task Module
+title: Task
 slug: /stdlib/task
 ---
 
-**Hosted interpreter permissions:** Every `Task.*` function requires `Threading`, including `fromResult`, delays, awaits, and continuations. Tasks inherit the invocation’s grants. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+Every `Task.*` function requires `Threading`, including `fromResult`, delays, awaits, and continuations. Tasks inherit the invocation’s grants. The CLI interpreter enforces these grants. Compiled programs run with OS permissions. See [Host permissions](../embedding/host-permissions).
 
 The Task module creates and composes concurrent work. The CLI enables these functions by default for script execution and compilation to .NET and C#. Task execution is unavailable in JavaScript and the standalone LIR interpreter. A .NET embedding host can expose selected functions or the full set through `TaskExterns.all`.
 

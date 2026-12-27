@@ -98,7 +98,41 @@ Use a [Mailbox](../stdlib/mailbox.md) to serialize state changes, or a provider 
 that implements and documents suitable locking or atomic operations. See the
 [Ref reference](../stdlib/ref.md) for availability and signatures.
 
+### Capturing a reference in a closure
+
+Each call to `makeCounter` creates a fresh reference. The returned function keeps it alive. In the .NET CLI, run this script without any additional permissions.
+
+```fsharp
+let makeCounter () =
+  let n = Ref.create 0
+  fun () ->
+    Ref.set (Ref.get n + 1) n
+    Ref.get n
+
+let next = makeCounter ()
+let again = next
+let other = makeCounter ()
+let first = next ()
+let second = again ()
+(first, second, other ()) // (1, 2, 1)
+```
+
+`again` and `next` call the same closure. On the same thread a later read observes the latest write to that cell. `other` closes over its own cell.
+
 ## Tasks share values, not copies
+
+When possible, return a result from each worker and combine the results after waiting. Run this example with `fscript --permissions Threading example.fss`.
+
+```fsharp
+let subtotal values = List.fold (fun total n -> total + n) 0 values
+let left = Task.spawn (fun () -> subtotal [1; 2])
+let right = Task.spawn (fun () -> subtotal [3; 4])
+let a = Task.await left
+let b = Task.await right
+a + b // 10
+```
+
+Each worker computes an independent subtotal. The caller adds the two results without sharing a counter.
 
 `Task.spawn` executes a closure concurrently on the .NET thread pool. Captured
 values are not isolated snapshots: captured references and opaque host resources

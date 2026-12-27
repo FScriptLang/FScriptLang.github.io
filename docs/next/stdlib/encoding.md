@@ -1,10 +1,12 @@
 ---
 id: stdlib-encoding
-title: Encoding Module
+title: Encoding
 slug: /stdlib/encoding
 ---
 
-**Hosted interpreter permissions:** Every function and value on this page requires no host permissions. Higher-order functions still enforce the requirements of their callbacks. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+These operations need no grants. Callbacks still require their own permissions in the CLI and embedded interpreters. See [Host permissions](../embedding/host-permissions).
 
 Bytes are represented as `int list`; every element must be in `0..255`. Functions return `Some result` on success and `None` for invalid content. Inputs are never read from files, and no system encoding or current culture is consulted.
 

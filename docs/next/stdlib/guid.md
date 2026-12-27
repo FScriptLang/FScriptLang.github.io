@@ -1,10 +1,12 @@
 ---
 id: stdlib-guid
-title: Guid Module
+title: Guid
 slug: /stdlib/guid
 ---
 
-**Hosted interpreter permissions:** `Guid.new` requires `IO` because it obtains randomness from the host. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+`Guid.new` requires `IO` because it obtains randomness from the host. The CLI interpreter enforces these grants. Compiled programs run with OS permissions. See [Host permissions](../embedding/host-permissions).
 
 ## `Guid.new : 'a -> string option`
 

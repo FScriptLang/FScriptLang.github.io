@@ -4,7 +4,9 @@ title: Built-ins and Execution Metadata
 slug: /stdlib/builtins
 ---
 
-**Hosted interpreter permissions:** Every function and value on this page requires no host permissions. Higher-order functions still enforce the requirements of their callbacks. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+These operations need no grants. Callbacks still require their own permissions in the CLI and embedded interpreters. See [Host permissions](../embedding/host-permissions).
 
 `ignore` belongs to the core language library. `Env` is execution metadata supplied by the CLI/REPL; embedding hosts decide whether to inject it. The `Environment` and `FsKind` type declarations are built into the language. For host console I/O, see the [Console module](./console).
 
@@ -37,7 +39,9 @@ match Env.Arguments with
 
 ## `type FsKind`
 
-```fsharp
+This type is already registered. Its definition is shown for reference.
+
+```text
 type FsKind =
   | File of string
   | Directory of string

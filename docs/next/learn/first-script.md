@@ -39,7 +39,7 @@ The interpreter checks the source's types before running it and prints the final
 
 ## Change an input
 
-Change `quote 12` to `quote 3`, save, and run the same command. The result is `87`: three seats use the price of `29` each. Change it back to `quote 12` for the debugger walkthrough.
+Change `quote 12` to `quote 3`, save, and run the same command. The result is `87` because three seats cost `29` each. Change it back to `quote 12` for the debugger walkthrough.
 
 Try changing the discount threshold from `10` to `20`. Predict the result before running it, then restore the threshold to `10`.
 
@@ -55,4 +55,4 @@ The final value is enough for this first script. Later, a script that calls `Con
 
 **Checkpoint:** you can edit a source file, run it, and recognize a type error.
 
-**Next:** [Debug in VS Code](./debugging.md), using this same file.
+Continue with [debugging in VS Code](./debugging.md) using this file, or go straight to the [Language Tour](./language-tour.md).

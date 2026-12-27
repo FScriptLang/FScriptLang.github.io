@@ -28,7 +28,7 @@ test('The newcomer script runs as documented and catches the suggested type mist
   assert.throws(() => fscript.run(source.replace('quote 12', 'quote "twelve"')));
 });
 
-test('The language tour examples evaluate independently, including the two-file program', () => {
+test('The published runtime evaluates the shared tour examples and the two-file program', () => {
   const tutorial = readFileSync(new URL('../docs/next/learn/language-tour.md', import.meta.url), 'utf8');
   const snippets = [...tutorial.matchAll(/```fsharp\n([\s\S]*?)\n```/g)].map((match) => match[1]);
   const expected = ['"Total: 228"', '[7;9;11]', '"Answer: 4"', '(20, "team", 12, Some 19)', '"Total: 228"', '(Some 42, "Ada")'];
@@ -60,4 +60,33 @@ test('Published npm runtime checks bounded integers in the Stable palette exampl
   assert.equal(fscript.formatValue(fscript.run(example)), '250');
   assert.throws(() => fscript.run(example.replace('bank = 3', 'bank = 16')), /outside 0\.\.15/);
   assert.throws(() => fscript.run(example.replace('offset = 240', 'offset = 250')), /outside byte/);
+});
+
+test('The quickstart runs in the published playground', () => {
+  const page = readFileSync(new URL('../docs/next/learn/quickstart.md', import.meta.url), 'utf8');
+  const source = /```fsharp\n([\s\S]*?)\n```/.exec(page)?.[1];
+  assert.ok(source);
+  assert.equal(fscript.formatValue(fscript.run(source)), '228');
+});
+
+test('String interpolation examples produce the documented messages', () => {
+  const page = readFileSync(new URL('../docs/next/language/string-interpolation.md', import.meta.url), 'utf8');
+  const examples = [...page.matchAll(/```fsharp\n([\s\S]*?)\n```/g)];
+  const messages = examples.map(([, source]) => fscript.run(source).value);
+  assert.deepEqual(messages, [
+    '12 seats at 19 each cost 228.',
+    'Plan: team. Total: 228.',
+    'Replace {name} with "Ada".',
+    'Guests (3): Ada, Lin, Sam',
+  ]);
+});
+
+test('Batch pricing handles valid orders, empty input and the price boundary', () => {
+  const page = readFileSync(new URL('../docs/next/examples/batch-pricing.md', import.meta.url), 'utf8');
+  const source = /```fsharp\n([\s\S]*?)\n```/.exec(page)?.[1];
+  assert.ok(source);
+  const evaluate = script => fscript.formatValue(fscript.run(script));
+  assert.equal(evaluate(source), '([12;3;10], [228;87;190], 505)');
+  assert.equal(evaluate(source.replace(/^let orders = .*$/m, 'let orders = ["bad"; "0"]')), '([], [], 0)');
+  assert.equal(evaluate(source.replace(/^let orders = .*$/m, 'let orders = ["9"; "10"]')), '([9;10], [261;190], 451)');
 });

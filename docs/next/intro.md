@@ -6,9 +6,13 @@ slug: /
 
 FScript is a functional scripting language for automation, standalone programs, and application rules. It is statically typed and supports type inference. You can usually omit type annotations, and FScript checks your code before it runs.
 
+**Reading Next?** This manual includes changes under development. The CLI you install and the [playground](/sandbox) can lag behind it. Use the version selector for the released manual.
+
+For a first session, [run a script](./learn/quickstart.md), [learn the syntax](./learn/language-tour.md), then [choose a library function](./stdlib/overview.md).
+
 ## A small language for useful programs
 
-FScript programs are built from expressions, immutable values, and functions. Records describe data, unions model alternatives, and pattern matching makes each case explicit. Lists, maps, and options help you transform collections and handle missing values.
+FScript programs are built from expressions and functions. Bindings are immutable. Records describe data, unions model alternatives, and pattern matching makes each case explicit. Lists, maps, and options help you transform collections and handle missing values.
 
 ```fsharp
 let quote seats =
