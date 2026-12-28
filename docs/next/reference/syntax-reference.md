@@ -10,6 +10,8 @@ This page indexes the script syntax. Start with the [Language Tour](../learn/lan
 
 | Form | Purpose |
 | --- | --- |
+| `import dotnet::System as Bcl` | Import a [.NET namespace](../interop/overview.md) |
+| `import nuget::NodaTime as Time` | Import from a [NuGet library](../interop/packages.md) |
 | `import "file.fss" as Alias` | Import before all executable/type code; use `Alias.member` |
 | `type byte = 0..255` | Declare a distinct [bounded integer](../language/type-declarations#bounded-integers) with inclusive bounds |
 | `let private x = 42` | Limit [visibility](../language/visibility) to this file. For recursion use `let rec private`. |
@@ -21,6 +23,9 @@ This page indexes the script syntax. Start with the [Language Tour](../learn/lan
 | `type Outcome<'a, 'err> = \| Found of 'a \| Failed of 'err` | Declare a generic union |
 | `type rec Name = ...` | Permit self-references in a record or union declaration |
 | `let name: Type = expr` | Check a top-level or local value against its annotation |
+| `use reader = IO.StringReader text` | [Dispose the resource](../language/resources.md) at normal scope exit |
+| `let add x (step: int = 1) = x + step` | Declare an optional parameter |
+| `add 2 (step => 3)` | Supply [named arguments](../language/functions.md#named-and-optional-arguments) in a single final group |
 | `let name = expr` | Bind an immutable value |
 | `let f x y = expr` | Declare a curried function |
 | `let inMetres (Distance x) = x` | Bind the payload of a [single-case union](../language/type-declarations#single-case-union-parameters) in a function or lambda |
@@ -70,8 +75,12 @@ Precedence is listed from highest to lowest. Parentheses override it. Field acce
 
 | Precedence | Operators | Operands and result |
 | --- | --- | --- |
-| 7 | `*`, `/`, `%` | Numeric multiplication/division; `%` requires integers |
-| 6 | `+`, `-` | Numeric addition/subtraction |
+| 11 | `~` | Bitwise complement |
+| 10 | `*`, `/`, `%` | Numeric multiplication/division; `%` requires integers |
+| 9 | `+`, `-` | Numeric addition/subtraction |
+| 8 | `&&&` | Bitwise AND |
+| 7 | `^^^` | Bitwise XOR |
+| 6 | `\|\|\|` | Bitwise OR |
 | 5 | `@` | Concatenate two lists of the same element type |
 | 4 | `::` | Prepend one element to a list |
 | 3 | `=`, `<`, `>`, `<=`, `>=` | Equality; ordered comparisons require matching numeric types |
@@ -79,7 +88,19 @@ Precedence is listed from highest to lowest. Parentheses override it. Field acce
 | 1 | `\|\|` | Boolean disjunction |
 | 0 | `\|>` | `value \|> f` applies `f value` |
 
-Boolean operators evaluate both operands. Use `if` when you need to skip the second expression. For multiple list prepends, write `first :: (second :: rest)` to make the grouping explicit.
+Boolean `&&` and `||` short-circuit. Binary bitwise operators evaluate both operands from left to right. For multiple list prepends, write `first :: (second :: rest)` to make the grouping explicit.
+
+### Bitwise operations
+
+```fsharp
+let clear (value: bitwise) mask = value &&& ~mask
+let read = 1
+let write = 2
+let both = read ||| write
+(both &&& write = write, clear both write, both ^^^ read)
+```
+
+This returns `(true, 1, 2)`. Both inputs must share one type, either `int` or the same [.NET flags enum](../interop/types.md#enums-and-flags). The `bitwise` constraint excludes bounded integers, ordinary enums, floats and Booleans. Combining `numeric` and `bitwise` on a variable selects `int`. Prefix `~` includes member and index access. Write `~(f x)` to complement a function result.
 
 ### Arithmetic
 
@@ -140,11 +161,13 @@ Both bases cover `-$8000000000000000` through `$7FFFFFFFFFFFFFFF` inclusive. Neg
 | `Some value`, `None` | Option cases |
 | `{ Field = value }` | Ordinary record literal |
 | `{\| Field = value \|}` | Structural record literal |
+| `{ person with Address.City = "Paris" }` | [Copy a nested record path](../language/type-declarations.md#nested-record-updates) |
+| `{ builder with Port = 8080 }` | [Update a CLR property](../interop/objects.md#what-with-changes) on a class instance or struct copy |
 | `{ record with Field = value }` | Replace existing fields with compatible values |
 | `{\| record with Field = value; Added = other \|}` | Update/add structural fields; existing field types must agree |
 | `{ [key] = value; ..baseMap }`, `{}` | Map literal/spread; empty braces mean an empty map |
 | `value.Field` | Read a visible record field |
-| `values[indexOrKey]` | Optional list/map lookup |
+| `values[indexOrKey]` | Optional list/map lookup or [CLR indexer](../interop/objects.md#reading-an-indexer) with its declared result |
 | `Case`, `Case payload` | Declared union constructors |
 
 An ordinary `{ Field = value }` literal must match exactly one declared record field set. Use `{| Field = value |}` for an ad-hoc record without a declaration. Host-managed opaque types must come from the host and reject both update forms. See [Host-Provided Types](../embedding/host-managed-types).
@@ -155,6 +178,8 @@ An ordinary `{ Field = value }` literal must match exactly one declared record f
 | --- | --- |
 | `_`, `name` | Ignore or bind a value |
 | Literal | Match the same literal |
+| `21 + 21`, `Some (6 * 7)` | Match a [constant expression](../language/pattern-matching.md#constant-expressions-in-patterns) folded to a literal |
+| `Rx.RegexOptions.IgnoreCase \|\|\| Rx.RegexOptions.Multiline` | Match [exactly these flags](../interop/types.md#matching-combined-flags) |
 | `()`, `(a, b)` | Match unit or destructure a tuple |
 | `[]`, `[a; b]`, `head :: tail` | Match list shape |
 | `Some item`, `None` | Match an option |
@@ -163,7 +188,9 @@ An ordinary `{ Field = value }` literal must match exactly one declared record f
 | `{ ["key"] = value; ..rest }` | Match map entries and optionally bind the remaining map |
 | `{ [key] = value; ..rest }` | Extract an entry with bound key/value; guards can select it |
 | `{\| Field: int \|}` | Structural record-shape pattern |
-| `{ Field: int }` | Pattern resolving a declared record type by shape |
+| `{ Field: int }` | Pattern resolving a declared record type by shape. [Dotted fields](../language/structural-vs-named-annotations.md#nested-declared-shapes) require a unique declaration at each level. |
+
+See [dotted field paths](../language/nested-records.md) for `{ Address.City = city }` in a match and `{| Address.City: string |}` in a structural annotation or type pattern.
 
 Tuple patterns are also supported in nonrecursive `let` bindings: `let (left, right) = pair`. Record destructuring uses `match`; it is not a `let { ... }` form. See [Pattern Matching](../language/pattern-matching) for guards and [map matching](https://github.com/FScriptLang/FScript/blob/main/docs/specs/map-matching-reference.md) for extraction rules.
 

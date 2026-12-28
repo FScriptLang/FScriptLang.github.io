@@ -10,7 +10,8 @@ Choose a topic for the problem you have; these are not prerequisites for ordinar
 
 | Goal | Start here | What you should know first |
 | --- | --- | --- |
-| Call .NET libraries or expose domain APIs | [Extend FScript](./extending-fscript.md) | Functions, records, and your chosen execution mode. |
+| Call .NET APIs directly | [.NET Interop](../interop/overview.md) | A trusted script, namespace aliases and [package settings](../interop/packages.md) for NuGet. |
+| Expose domain APIs | [Extend FScript](./extending-fscript.md) | Functions, records, and your chosen execution mode. |
 | Coordinate work and wait for results | [Tasks and Concurrency](../language/tasks-and-concurrency.md) | Functions, closures, and interpreter configuration. |
 | Understand shared state and resource lifetimes | [Memory Model and Resource Lifetimes](./memory-model.md) | Bindings, closures, and the APIs you pass values to. |
 | Set an access policy | [Permissions and Safety](./permissions-and-safety.md) | Whether code runs through the CLI, a compiled program, or an application host. |

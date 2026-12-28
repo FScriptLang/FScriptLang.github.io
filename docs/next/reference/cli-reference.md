@@ -92,7 +92,7 @@ Explicit flag paths and the positional script resolve from the working directory
 | Input | Behavior |
 | --- | --- |
 | `fscript script.fss` | Parse, type-check, and execute the file, resolving imports |
-| `cat script.fss \| fscript` | Execute redirected source; imports are unsupported |
+| `cat script.fss \| fscript` | Execute redirected source with support for CLR imports. File imports require file mode. |
 | `fscript` with terminal stdin | Start a persistent REPL |
 | `fscript version` | Print the application version |
 | `fscript test` | Discover and run project tests |
@@ -100,6 +100,8 @@ Explicit flag paths and the positional script resolve from the working directory
 File/stdin execution prints the final value after any console output. Failures return nonzero with parse/type/evaluation diagnostics, including source locations when available.
 
 ## REPL
+
+[Direct .NET imports](../interop/tools.md#repl) and live objects persist between successful submissions. Start a new session to change the package environment.
 
 `>` starts a submission; `.` indicates pending multiline input. Bindings and type declarations persist after successful submissions. Expression results are printed; functions display an inferred signature. Complete input may run after each line; two blank lines force a pending submission. Type/evaluation errors clear pending input. EOF exits, attempting pending input first; Ctrl+C exits immediately.
 

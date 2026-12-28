@@ -17,6 +17,20 @@ let formatAddress (address: {| City: string; Zip: int |}) =
 
 This means: any value with compatible fields can be used.
 
+### Nested fields
+
+A dotted path describes the fields you need at each level. The following helper accepts extra fields on both the person and the address.
+
+```fsharp
+let city (p: {| Address.City: string |}) = p.Address.City
+let person = {| Name = "Ada"; Address = {| City = "Paris"; Zip = 75000 |} |}
+city person
+```
+
+The result is `"Paris"`. Writing `{| Address.City: string |}` means the same as `{| Address: {| City: string |} |}`. Siblings such as `{| Address.City: string; Name: string; Address.Zip: int |}` share one nested shape, even when another field comes between them.
+
+A path can be as deep as needed. Each path must be unique. Specify either `Address` or its children in one annotation. Use [declared shapes](#nested-declared-shapes) when you need the full record type. See [matching nested fields](./pattern-matching.md#matching-nested-fields) and [nested updates](./type-declarations.md#nested-record-updates).
+
 ## 2) Named annotation
 
 Use a declared record type name when you want an explicit domain type.
@@ -43,6 +57,24 @@ let describeProject (p: { Name: string; Version: int }) =
 
 This form resolves only when exactly one declared record type matches the shape.
 
+### Nested declared shapes
+
+Dotted fields also work in `{ ... }` annotations and type patterns. FScript resolves the innermost record first. Each level must match exactly one declared record type.
+
+```fsharp
+type Address = { City: string; Zip: int }
+type Person = { Name: string; Address: Address }
+let person: Person = { Name = "Ada"; Address = { City = "Paris"; Zip = 75000 } }
+let city (p: { Address.City: string; Name: string; Address.Zip: int }) = p.Address.City
+match person with
+| { Address.City: string; Name: string; Address.Zip: int } -> city person
+| _ -> "missing"
+```
+
+This returns `"Paris"`. The pair `City` and `Zip` identifies `Address`. Together with `Name`, that identifies `Person`. You can also write `{ Name: string; Address: Address }` or use `Person` directly.
+
+If you omit `Address.Zip`, no declared type in this example has just `City`. If two declarations have exactly the same fields, the nested shape is ambiguous. Use the type name to select one. When you need only the city, use `{| Address.City: string |}`.
+
 ## Which one should you use?
 
 - Prefer **named annotation** (`Project`) for public APIs and shared domain types.
@@ -63,4 +95,4 @@ let tagged = {| moved with Label = "office" |}
 
 Both forms create new values. `{ record with ... }` replaces existing fields; `{| record with ... |}` can add fields. Existing field types must remain compatible.
 
-Next: [Imports and Exports](./modules-imports-exports.md).
+Next, [reroute an order with nested records](./nested-records.md).

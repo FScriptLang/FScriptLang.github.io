@@ -43,6 +43,7 @@ Start with the interpreter. Later, choose compilation when performance or distri
 | [Quickstart](./learn/quickstart.md) | Install FScript and VS Code, run a script, set a breakpoint, and inspect values. |
 | [Language Tour](./learn/language-tour.md) | Write functions, model data, transform collections, and organize source files. |
 | [Interpreter](./interpreter/overview.md), [Compiler](./compiler/compilation.md), [Embedded](./embedding/overview.md) | Choose an execution mode and configure it for your project. |
+| [.NET Interop](./interop/overview.md) | Call framework and NuGet APIs, resolve overloads and manage disposable objects. |
 | [Advanced](./advanced/overview.md) | Extend FScript with typed APIs, coordinate concurrent work, and control permissions. |
 | [Samples](./examples/overview.md) | Practice with complete programs and progressively richer integrations. |
 

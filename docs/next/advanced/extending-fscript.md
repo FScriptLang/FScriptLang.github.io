@@ -4,6 +4,8 @@ title: Extend FScript with Host APIs
 slug: /advanced/extending-fscript
 ---
 
+For a trusted script that needs a framework or NuGet library, first check [direct .NET imports](../interop/overview.md). To call a package without a provider, use [library mode](../interop/packages.md). Choose an SDK provider for a curated API or custom conversions.
+
 Extend FScript when a script needs an operation the language and standard library do not provide: a database query, a numerical library, an application service, or a graphics resource. The script calls a typed function; trusted host code implements it. This boundary is often called FFI (foreign-function interface).
 
 You do not need a provider to write functions, records, unions, or multi-file FScript programs. Those are language features. An extension adds operations and types to an execution environment.

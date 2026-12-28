@@ -5,7 +5,7 @@ slug: /advanced/memory-model
 ---
 
 FScript bindings and ordinary data are immutable, but a program can still share
-mutable state through `Ref` and foreign-function interfaces (FFI). This page
+mutable state through `Ref`, imported .NET objects and foreign-function interfaces (FFI). This page
 explains what stays alive, what is shared, and what to expect when tasks or .NET
 libraries use the same values.
 
@@ -177,6 +177,12 @@ operations; it does not certify thread safety. Optional
 [task-sharing analysis](../learn/task-sharing-analysis.md) warns about potentially
 shared host state, including refs, but adds no locks and is not a proof of safety.
 
+## Imported .NET objects and disposal
+
+An immutable binding can point to a mutable object. If two names refer to the same CLR class instance, both observe property changes made with `with`. Struct updates copy the value, but references inside the copy still point to the same objects. [Nested record updates](../language/type-declarations.md#nested-record-updates) rebuild the record path and leave unrelated fields shared. A record copy does not isolate a mutable class stored inside it.
+
+[Projected lists and maps](../interop/types.md) are snapshots. A snapshot of object references still shares the objects. FScript adds no synchronization to a shared CLR instance. Finish any tasks using it before leaving its [`use` scope](../language/resources.md). Disposal releases resources independently of garbage collection. Other aliases can still refer to the disposed instance.
+
 ## FFI values and their .NET payloads
 
 FFI is an explicit typed bridge, not unrestricted access to arbitrary CLR objects
@@ -200,10 +206,9 @@ test for whether two handles own the same external resource. See
 A .NET object remaining reachable does not guarantee that its file, socket,
 window, or native buffer is still usable. The provider must document ownership,
 explicit close/dispose operations, behavior after closing, and whether handles
-may be shared across tasks or used only on a particular thread. FScript does not
-automatically call `IDisposable.Dispose` when a binding leaves scope and has no
-general script-level disposal protocol. For timely cleanup, use the provider's
-API or keep resource ownership in the host, with cleanup that also runs on errors.
+may be shared across tasks or used only on a particular thread. Ordinary `let` bindings schedule no disposal. For opaque handles, call the
+provider's cleanup API or keep ownership in the host. Scoped [`use`](../language/resources.md)
+requires a directly imported disposable CLR object.
 The .NET guidance on [unmanaged resource cleanup](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/unmanaged)
 explains why garbage collection alone is insufficient. Native allocation,
 pinning, and pointer validity remain the provider's responsibility.

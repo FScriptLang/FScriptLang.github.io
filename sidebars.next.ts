@@ -15,6 +15,7 @@ const sidebars: SidebarsConfig = {
       link: {type: 'doc', id: 'learn/language-tour'},
       items: [
         'language/values-and-bindings',
+        'language/resources',
         'language/string-interpolation',
         'language/functions',
         'language/indentation-and-layout',
@@ -24,6 +25,7 @@ const sidebars: SidebarsConfig = {
         'language/pattern-matching',
         'language/type-system',
         'language/structural-vs-named-annotations',
+        'language/nested-records',
         'language/modules-imports-exports',
         'language/visibility',
       ],
@@ -45,6 +47,20 @@ const sidebars: SidebarsConfig = {
       label: 'Embedded',
       link: {type: 'doc', id: 'embedding/embedding-overview'},
       items: ['embedding/real-world-embedding', 'embedding/fable-javascript'],
+    },
+    {
+      type: 'category',
+      label: '.NET Interop',
+      link: {type: 'doc', id: 'interop/overview'},
+      items: [
+        'interop/packages',
+        'interop/calls',
+        'interop/types',
+        'interop/objects',
+        'interop/async',
+        'interop/tools',
+        'interop/limitations',
+      ],
     },
     {
       type: 'category',

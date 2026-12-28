@@ -18,7 +18,7 @@ fscript pricing.fss -- acme scale
 
 Start `fscript` with terminal stdin to enter the REPL. Successful bindings and type declarations persist between submissions. Expressions print their values; functions show their inferred signatures.
 
-The `>` prompt starts a submission and `.` indicates pending multiline input. Two blank lines force a pending submission. A type or evaluation error clears pending input. EOF exits after attempting pending input; Ctrl+C exits immediately. Use a source file when you need imports.
+The `>` prompt starts a submission and `.` indicates pending multiline input. Two blank lines force a pending submission. A type or evaluation error clears pending input. EOF exits after attempting pending input; Ctrl+C exits immediately. Use a source file for file imports. The [REPL](../interop/tools.md#repl) accepts `dotnet::` and `nuget::` imports. Wrap a multiline submission in `#begin` and `#end` on separate lines.
 
 ## Piped source
 

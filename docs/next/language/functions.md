@@ -22,6 +22,28 @@ let ping () = "pong"
 let message = ping ()
 ```
 
+## Named and optional arguments
+
+Keep required arguments first. Give each optional parameter a type and a constant default on a named `let` function.
+
+```fsharp
+let scale x y (factor: int = 2) (offset: int = 0) = x * y * factor + offset
+let timesThree = scale 3
+let standard = timesThree 4
+let adjusted = scale 3 4 (offset => 10, factor => 5)
+let answer (value: int = 42) = value
+(standard, adjusted, answer(), answer (value => 7))
+```
+
+The result is `(24, 70, 42, 7)`. Only required parameters participate in currying. Once supplied, omitted defaults take effect. When all parameters are optional, `()` uses their defaults. An optional `int` parameter is still an `int` inside the function. Use `int option` when absence is part of the data.
+
+- Put positional arguments before one final parenthesized group. Each entry uses `name => expression`. You can also name required arguments, as in `scale (y => 4, x => 3)`. Supply every required argument exactly once.
+- Names are case-sensitive. Values run once in written order. Optional overrides must be named. A second group or trailing positional argument is an error.
+- Names belong to a declaration. A function value passed through another function, or a partial application like `timesThree`, has only its ordinary arrow type.
+- Defaults are checked at declaration. Supported constants include numeric, Boolean and string literals, unit, `None` and imported enum constants.
+
+`f (x, y)` passes one tuple. `f (x = 42)` passes the result of a comparison. The ambiguous `f(x = 42)` is rejected. Write `f (x => 42)` for a named argument. See [CLR overload resolution](../interop/calls.md) for imported calls.
+
 ## Extension functions
 
 Use `this` on the first parameter of a top-level function to call it through a value. A single-case union pattern gives you the payload. A typed receiver gives you the whole value.
@@ -41,6 +63,19 @@ let longer = times 4.0           // Distance 4.0
 Call receiver-only extensions with `()`. When more parameters remain, selecting the member gives you an ordinary function with the receiver already supplied. The extension itself is available only through dot notation.
 
 Define extensions before using them. A direct import makes public extensions available under their member names. Use `let private` to keep one in its file. A local extension can override an imported one for later calls. Two imports that supply different extensions of the same name for the same type conflict, as do two such declarations in one file. An ordinary local function cannot hide a member.
+
+A visible FScript extension also takes priority over an imported CLR member of the same name. The inferred receiver type matters. Add an annotation if the compiler cannot identify that type. See [primitive receivers](../interop/objects.md#primitive-receivers).
+
+### How functions and members are resolved
+
+| Expression | Where FScript looks |
+| --- | --- |
+| `f x` | The ordinary binding named `f` in scope. Extensions are available only after a dot. |
+| `Tools.f x` | A public function in the script imported as `Tools`. |
+| `value.f x` | Members of the inferred receiver type. If a record field and an extension share that name, the selection is ambiguous. |
+| `Bcl.Math.Abs x` | Public static overloads of `System.Math.Abs` when `System` was imported as `Bcl`. |
+
+For an FScript extension, the receiver type and name select the function. Later arguments cannot disambiguate it. For [imported .NET overloads](../interop/calls.md), both the argument types and the expected result can guide the choice. See [an extension overriding `Trim`](../interop/calls.md#when-an-extension-shares-a-clr-name).
 
 ### Specializing an extension for a generic type
 

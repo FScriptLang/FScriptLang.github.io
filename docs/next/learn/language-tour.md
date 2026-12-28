@@ -52,6 +52,8 @@ Arguments follow the function name without commas. Functions are values: you can
 
 Use `fun` for anonymous functions, `()` for a unit argument, `let rec` for recursion, and `and` for mutually recursive groups. The [Functions chapter](../language/functions.md) covers each form and explicit generic parameters.
 
+A function can also declare [named arguments and defaults](../language/functions.md#named-and-optional-arguments). Supply overrides in a single final group such as `greet "Ada" (prefix => "Hi")`.
+
 ## Branching and expected failures
 
 ```fsharp
@@ -115,6 +117,8 @@ Records give fields names. Updates create a new record; `original` still has thr
 
 Generic records and unions reuse a shape with different element types. Recursive declarations use `type rec`. The [Type Declarations chapter](../language/type-declarations.md) shows both.
 
+For deeper changes, [nested record updates](../language/type-declarations.md#nested-record-updates) let you write `{ person with Address.City = "Paris" }`. The original record keeps its address.
+
 ## Type inference, generics, and record shapes
 
 ```fsharp
@@ -133,6 +137,12 @@ You can annotate value bindings, function parameters and return types. For examp
 
 A named record type documents a domain concept. `{| ... |}` describes a structural record directly; a helper can require only the fields it uses. A `{ ... }` annotation can select an existing declared record by its unambiguous shape. Learn these distinctions in [Type System](../language/type-system.md) and [Structural vs Named Annotations](../language/structural-vs-named-annotations.md).
 
+## Nested records
+
+A helper can describe just the field it uses, even several levels deep. In `let city (order: {| Buyer.Address.City: string |}) = order.Buyer.Address.City`, the order can have any other fields. Use `{ order with Buyer.Address.City = "Paris" }` to reroute a copy.
+
+Follow [Nested Records](../language/nested-records.md) to use the same path in a match, bind a value for a guard and choose between structural and declared shapes. The examples require a Next build of FScript.
+
 ## Split source into files
 
 Save `prices.fss`:
@@ -150,6 +160,10 @@ Prices.quote 12
 ```
 
 Run `fscript main.fss`. Imports use explicit aliases and paths relative to the importing file. Public helpers do not need `export`. See [Visibility](../language/visibility) to keep helpers, types or record fields private. Separately, `[<export>] let` marks bindings an embedding application can call; the host integration comes later. See [Imports and Exports](../language/modules-imports-exports.md).
+
+## Calling .NET from trusted scripts
+
+A [namespace import](../interop/overview.md) makes supported public APIs available through an alias. [Bind a disposable resource with `use`](../language/resources.md) to close it on normal block completion. If you need a package, start with the [NuGet walkthrough](../interop/packages.md).
 
 ## The remaining language tools
 

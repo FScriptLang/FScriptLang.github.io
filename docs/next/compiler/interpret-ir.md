@@ -57,7 +57,7 @@ Deserialization checks the artifact format and version, required metadata, DTO s
 - `FSL2xxx`: invalid LIR;
 - `FSI3xxx`: execution failures.
 
-Reachable target imports, Tasks, and arbitrary host externs are rejected explicitly. Pure core-language programs, portable builtins, console input/output, and read-only `Fs.readText` execute directly from LIR.
+The CLI rejects reachable target imports, Tasks and arbitrary host externs. An embedded interpreter can execute CLR imports with [matching bindings and permissions](../interop/tools.md#build-the-first-example). Pure core-language programs, portable builtins, console input/output, and read-only `Fs.readText` execute directly from LIR.
 
 Version-1 `.fsir` is internal and does not promise backward compatibility. Use matching compiler and interpreter builds.
 

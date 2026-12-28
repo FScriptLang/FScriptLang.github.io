@@ -223,6 +223,37 @@ The assembly backend carries a consistent internal record element representation
 Public returns, escaping/captured collection bindings, imported records, and unknown callbacks retain conversion boundaries. Callback evaluations and stage order are unchanged. This pass does not require callbacks to be pure because it changes representations rather than interleaving their execution. The C# source target and serialized IR retain their existing representations.
 
 
+## Read-only LINQ and reversal
+
+```fsharp
+import dotnet::System.Linq as Linq
+
+let values = [1..1024]
+let total = Linq.Enumerable.Sum values
+let backwards: int = values |> Linq.Enumerable.Reverse |> Linq.Enumerable.Sum
+let digits = [1;2;3] |> List.rev |> List.fold (fun acc x -> 10 * acc + x) 0
+(total, backwards, digits)
+```
+
+This returns `(524800, 524800, 321)`. Both compiled targets can read an
+existing list when calling the one-argument LINQ overloads of `Sum`,
+`Average`, `Min`, `Max`, `Count`, `LongCount`, `Any`, `First`, `Last` and
+`Single`. This requires matching `int`, `float` or `bool` elements and a
+supported overload. Custom methods, callbacks and element conversions
+retain the ordinary copy.
+
+An immediate `List.rev` or matching LINQ `Reverse` before `Count`, `LongCount`,
+`Any`, `First` or `Last` can skip the reversed container. For example, the
+first element of the reversed list is the last element of the original.
+Integer `Sum` can also traverse backwards directly. Values outside the signed
+32-bit range trigger a fallback to LINQ on a reversed copy to preserve overflow
+behavior. Floating-point sums keep the requested order and LINQ implementation.
+
+In .NET assembly output, a known `List.fold` callback can traverse the input
+backwards in place of building a reversed list. The source evaluates once,
+and the callback sees elements in reverse order. A reversal whose result
+is needed as a list copies the requested range and reverses the copy.
+
 ## Pure collection pipeline fusion
 
 Both compiled targets can read the original list's size for `List.length` and `List.isEmpty` after `List.rev`, `List.indexed`, or a proven pure and total `List.map` or `List.mapi`. A total callback always returns a value without failing. The compiler keeps the original source evaluation.

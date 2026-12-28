@@ -12,7 +12,7 @@ Hosted interpreter execution starts with **no permissions**. The host selects a 
 | <span id="io" className="permission-definition"><code>IO</code></span> | Built-in filesystem operations, console output, and host entropy through `Guid.new`. |
 | <span id="interactive" className="permission-definition"><code>Interactive</code></span> | Terminal input; `Console.readLine` additionally requires `IO`. |
 | <span id="threading" className="permission-definition"><code>Threading</code></span> | Every `Task.*` and `Mailbox.*` operation, plus `FScript.exec`. |
-| <span id="native" className="permission-definition"><code>Native</code></span> | External provider loading, calls to SDK/FFI functions, and launching child programs through the built-in `Process.exec` function. This grants trust in code with host OS access. |
+| <span id="native" className="permission-definition"><code>Native</code></span> | External provider loading, direct .NET calls in an [opted-in host](../interop/tools.md#embedded-net-hosts), SDK/FFI calls and launching child programs through the built-in `Process.exec` function. This grants trust in code with host OS access. |
 | <span id="network" className="permission-definition"><code>Network</code></span> | Outbound HTTP and HTTPS through [Http](../stdlib/http), including loopback and private destinations reachable by the host. |
 
 `All` sets every permission bit, including future capabilities. Existing explicit `All` grants include `Network`.
