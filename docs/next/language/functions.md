@@ -30,17 +30,25 @@ Keep required arguments first. Give each optional parameter a type and a constan
 let scale x y (factor: int = 2) (offset: int = 0) = x * y * factor + offset
 let timesThree = scale 3
 let standard = timesThree 4
-let custom = scale 3 4 (factor: 5, offset: 10)
+let custom = scale 3 4 (factor: 5) (offset: 10)
 let answer (value: int = 42) = value
 (standard, custom, answer(), answer (value: 7))
 ```
 
-The result is `(24, 70, 42, 7)`. In the declaration, `(factor: int = 2)` gives the parameter a type and a default. In the call, `(factor: 5, offset: 10)` supplies values for those parameters. Both `scale 3 4 (offset: 10, factor: 5)` and `custom` evaluate to `70`.
+The result is `(24, 70, 42, 7)`. In the declaration, `(factor: int = 2)` gives the parameter a type and a default. In the call, `(factor: 5) (offset: 10)` supplies values for those parameters. Both `scale 3 4 (offset: 10) (factor: 5)` and `custom` evaluate to `70`.
 
 Only required parameters participate in currying. Once you supply them, any omitted optional parameters take their defaults. When all parameters are optional, `()` uses their defaults. An optional `int` parameter is still an `int` inside the function. Use `int option` when absence is part of the data.
 
-- Put positional arguments before one final parenthesized group. Each entry uses `name: expression`. Separate entries with commas or [line breaks](indentation-and-layout.md#multiline-named-arguments). You can also name required arguments, as in `scale (y: 4, x: 3)`. Supply every required argument exactly once.
-- Names are case-sensitive. Values run once in written order. Optional overrides must be named. A second group or trailing positional argument is an error.
+Put positional arguments first. Give each named argument its own parentheses. Write them on one line or [indent them under the function](indentation-and-layout.md#multiline-named-arguments).
+
+A pipe supplies the next positional argument. In the example below, `3` supplies `x` and the piped `4` supplies `y`. The input evaluates first, then the explicit arguments run in written order.
+
+```fsharp
+let result = 4 |> scale 3 (factor: 5) (offset: 10)  // 70
+```
+
+- You can also name required arguments, as in `scale (y: 4) (x: 3)`. Supply every required argument exactly once.
+- Names are case-sensitive. Values run once in written order. Optional overrides must be named. A named call must be complete, so `scale 3 (factor: 5)` is missing `y`.
 - Names belong to a declaration. A function value passed through another function, or a partial application like `timesThree`, has only its ordinary arrow type.
 - Defaults are checked at declaration. Supported constants include numeric, Boolean and string literals, unit, `None` and imported enum constants.
 

@@ -25,7 +25,7 @@ This page indexes the script syntax. Start with the [Language Tour](../learn/lan
 | `let name: Type = expr` | Check a top-level or local value against its annotation |
 | `use reader = IO.StringReader text` | [Dispose the resource](../language/resources.md) at normal scope exit |
 | `let add x (step: int = 1) = x + step` | Declare an optional parameter |
-| `add 2 (step: 3)` | Supply [named arguments](../language/functions.md#named-and-optional-arguments) in a single final group |
+| `scale 3 4 (factor: 5) (offset: 10)` | Give each [named argument](../language/functions.md#named-and-optional-arguments) its own parentheses |
 | `let name = expr` | Bind an immutable value |
 | `let f x y = expr` | Declare a curried function |
 | `let inMetres (Distance x) = x` | Bind the payload of a [single-case union](../language/type-declarations#single-case-union-parameters) in a function or lambda |

@@ -68,7 +68,7 @@ let label: Bcl.Lazy<string> = Bcl.Lazy<string> "scores"
 let pair = Bcl.Tuple<string,int> label.Value 42
 let encoding: Text.Encoding = Text.Encoding.UTF8
 let provider = Culture.CultureInfo.InvariantCulture
-let date = Bcl.DateTime.ParseExact "20261225" (provider: provider, format: "yyyyMMdd")
+let date = Bcl.DateTime.ParseExact "20261225" (provider: provider) (format: "yyyyMMdd")
 (pair.Item1, pair.Item2, encoding.GetBytes "A", date.Year)
 ```
 

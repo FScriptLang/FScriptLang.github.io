@@ -42,14 +42,17 @@ let formatAddress (address: {| City: string; Zip: int |})
 
 ### Multiline named arguments
 
-Keep `(` with the first [named argument](functions.md#named-and-optional-arguments) and `)` with the last. Align the names as you would align map entries. A line break can replace a comma.
+Put each [named argument](functions.md#named-and-optional-arguments) in its own parentheses. On longer calls, indent the arguments under the function and align the opening parentheses.
 
 ```fsharp
-let scale x y (factor: int = 2) (offset: int = 0) = x * y * factor + offset
-let custom =
-    scale 3 4 (factor: 5
-               offset: 10)
+let greet name (prefix: string = "Hello") = $"{prefix} {name}"
+let greeting =
+    greet
+        (prefix: "Bonjour")
+        (name: "Ada")
 ```
+
+This reads the same as `greet (prefix: "Bonjour") (name: "Ada")` and returns `"Bonjour Ada"`.
 
 ## 3) Pipeline with multiline lambda
 

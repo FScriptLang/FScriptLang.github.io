@@ -42,13 +42,13 @@ This returns `("Ada", "[  Ada  ]", false)`. The first call uses `System.String.T
 
 ## Named and optional arguments
 
-Use the [same final group as FScript functions](../language/functions.md#named-and-optional-arguments). Write each argument as `name: expression`. CLR names are case-sensitive. Omit optional inputs or override them by name. Do not include the receiver or output parameters.
+Use the [same syntax as FScript functions](../language/functions.md#named-and-optional-arguments). Give each named argument its own parentheses. For example, `3.0 |> Bcl.Math.Pow (y: 2.0)` passes `3.0` as `x` and returns `9.0`. CLR names are case-sensitive. Omit optional inputs or override them by name. Do not include the receiver or output parameters.
 
 ```fsharp
 import dotnet::System as Bcl
 import dotnet::System.Text.Json as Json
 
-let date = Bcl.DateTime (day: 25, year: 2026, month: 12)
+let date = Bcl.DateTime (day: 25) (year: 2026) (month: 12)
 let tomorrow = date.AddDays (value: 1.0)
 let a = Json.JsonElement.Parse "42"
 let b = Json.JsonElement.Parse "7" (options: Json.JsonDocumentOptions())
