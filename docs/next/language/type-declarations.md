@@ -62,6 +62,39 @@ type Project = { Name: string; Version: int }
 
 Declared ordinary records still participate in structural compatibility; their names document intent rather than impose CLR class identity.
 
+## Nested record updates
+
+See [Nested Records](./nested-records.md) for a complete example that reads, matches and updates the same field.
+
+Use a dotted field path inside `with` to change a value several levels deep. You can update siblings and outer fields together.
+
+```fsharp
+type Address = { City: string; Zip: int }
+type Person = { Name: string; Address: Address }
+let original: Person = { Name = "Ada"; Address = { City = "Lyon"; Zip = 69000 } }
+let moved = { original with
+                Address.City = "Paris"
+                Address.Zip = 75000
+                Name = "Marie" }
+(original.Address.City, moved.Address.City, moved.Address.Zip, moved.Name)
+```
+
+This returns `("Lyon", "Paris", 75000, "Marie")`. The update copies the person and address. The original bindings and unmentioned fields keep their values. You can also write `{ original with Address.City = "Paris"; Address.Zip = 75000 }` on one line.
+
+The base expression runs once. Updates run in source order and preserve previous changes. Right-hand expressions still see the original bindings. Paths may share a prefix. Repeating `Address.City` or supplying both `Address` and `Address.City` in the same update is an error. Each field on the path must be visible and the replacement must have the expected type.
+
+A structural update can also add a field at the outer level.
+
+```fsharp
+let row = {| Stats = {| Count = 2 |} |}
+let next = {| row with Stats.Count = 9; Active = true |}
+(row.Stats.Count, next.Stats.Count, next.Active)
+```
+
+The result is `(2, 9, true)`. Only `next` has an `Active` field.
+
+Copying a record does not clone objects stored in it. [CLR property updates](../interop/objects.md#what-with-changes) use the same syntax. A class changes in place and a struct is copied.
+
 ## Union type
 
 ```fsharp

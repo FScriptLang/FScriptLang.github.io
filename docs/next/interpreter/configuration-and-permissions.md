@@ -41,7 +41,7 @@ default-externs = true
 | `IO` | Built-in filesystem operations, console output, and `Guid.new`. |
 | `Interactive` | Terminal input; `Console.readLine` also needs `IO`. |
 | `Threading` | `Task.*`, `Mailbox.*`, and `FScript.exec`. |
-| `Native` | External provider loading and SDK/FFI calls, plus child programs through `Process.exec`. |
+| `Native` | Direct .NET imports, external provider loading, SDK/FFI calls and child programs through `Process.exec`. |
 | `Network` | Outbound HTTP and HTTPS through [Http](../stdlib/http). Use `Network,Threading` to send and await requests. |
 | `All` | Every permission; use only when you intend to trust all these operations. |
 
@@ -54,6 +54,8 @@ Without an explicit root, file execution uses the entry script's directory; stdi
 `Native` grants trust in arbitrary .NET/native code and child processes. Their operations are not confined by interpreter filesystem or threading checks. An automatically discovered manifest is trusted CLI configuration and can select `Native`; review it alongside an unfamiliar script. Permissions do not impose CPU, memory, or wall-clock limits.
 
 ## Add .NET libraries
+
+For a framework API use [`dotnet::`](../interop/overview.md). To call a regular [NuGet library](../interop/packages.md), set `mode = "library"` and import a namespace with `nuget::`. The following instructions cover FScript providers.
 
 Configure NuGet providers or local assemblies when scripts need typed external APIs:
 

@@ -6,6 +6,8 @@ slug: /embedding/overview
 
 Embed FScript when scripting is part of your application: pricing rules, customer workflows, configurable policies, or user-authored logic. Your .NET or JavaScript host loads source, inspects exported function types, and invokes exports through an API. Scripts can change without rebuilding the application; the host decides when to validate and activate an update.
 
+To allow trusted scripts to import .NET namespaces, [opt into CLR resolution](../interop/tools.md#embedded-net-hosts).
+
 This is interpreted, in-process execution. The [Interpreter CLI](../interpreter/overview.md) is useful for learning and standalone automation; [Compiler](../compiler/compilation.md) produces optimized standalone programs. Embedding is the choice when the application needs to control the script's environment and lifecycle.
 
 ## Choose the boundary

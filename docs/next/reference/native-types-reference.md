@@ -6,6 +6,8 @@ slug: /reference/native-types
 
 This page describes the built-in data shapes that are part of the language itself rather than stdlib modules.
 
+See [CLR type conversions](../interop/types.md) for integer widths, nullability and collection snapshots, and [bitwise operations](./syntax-reference.md#bitwise-operations) for flag enums.
+
 ## Tasks
 
 Type form: `'a task`

@@ -1,37 +1,151 @@
 ---
 id: extending-fscript
-title: Extend FScript with Host APIs
+title: Reserve Seats with an FFI Function
 slug: /advanced/extending-fscript
 ---
 
-Extend FScript when a script needs an operation the language and standard library do not provide: a database query, a numerical library, an application service, or a graphics resource. The script calls a typed function; trusted host code implements it. This boundary is often called FFI (foreign-function interface).
+Ada wants twelve of the fourteen seats. Bo wants three. We can calculate both prices as often as we like, but accepting Ada changes what we can promise Bo.
 
-You do not need a provider to write functions, records, unions, or multi-file FScript programs. Those are language features. An extension adds operations and types to an execution environment.
+A **foreign function interface (FFI)** lets a script call code implemented in another language. In FScript, the host can register a typed function, also called an **extern**, under a name like `Booking.tryHold`. The script sees an ordinary function. Its implementation can use private application state, a database transaction or an API that [direct .NET imports](../interop/limitations.md) cannot express.
+
+If a suitable public method already exists and the script can own its dependencies, [call it directly](./overview.md). Here we want a single operation that owns the availability check and the update. We’ll build it in F# and make it available to the CLI through a **provider**, a .NET assembly that registers functions with FScript.
+
+## 1. Design the call from the script
+
+Keep `prices.fss` from the [previous lesson](./overview.md). Save **reserve.fss** beside it.
+
+```fsharp
+import "prices.fss" as Prices
+
+let reserve text =
+    match Prices.trySeats text with
+    | None -> "Invalid request"
+    | Some n when Booking.tryHold n -> $"Held {n} for {Prices.quote n}"
+    | Some _ -> "Waitlist"
+
+["12"; "bad"; "3"; "2"] |> List.map reserve
+```
+
+The contract is `Booking.tryHold : int -> bool`. Pass a positive count. A result of `true` means the provider has **already reserved** the whole group. A result of `false` means nothing changed.
+
+1. `None` filters out bad requests before they reach the host.
+2. `Some n when ...` calls the function once for a valid request. If it succeeds, the branch computes the price.
+3. When the guard fails, the final `Some _` puts the group on the waitlist. Calling `tryHold` a second time to check the result would attempt another reservation.
+
+There is no `import` for `Booking`. The selected environment supplies the name and signature before type checking. If you run the script now, FScript cannot resolve that name. Let’s supply it.
+
+## 2. Build the provider
+
+Install the .NET 11 SDK. From `workshop`, create a directory named `BookingProvider`. Save these two files inside it.
+
+**BookingProvider/BookingProvider.fsproj**
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Provider.fs" />
+    <PackageReference Include="MagnusOpera.FScript.Extensibility" Version="3.0.1" />
+  </ItemGroup>
+</Project>
+```
+
+**BookingProvider/Provider.fs** is F# code. The mutable binding, assignment and lock live entirely in this project.
+
+```fsharp
+namespace Workshops
+
+open FScript.Extensibility
+
+type BookingProvider =
+    [<FScriptExternProvider>]
+    static member Provide() : ExtensionRegistration =
+        let gate = obj()
+        let mutable available = 14L
+
+        let tryHold (count: int64) =
+            lock gate (fun () ->
+                if count <= 0L || count > available then false
+                else
+                    available <- available - count
+                    true)
+
+        let hold = HostFunctions.create HostInterop.empty "Booking.tryHold" tryHold
+        { HostInterop.empty with Functions = [hold] }
+```
+
+Read the provider from the outside in.
+
+- The loader finds the static method marked `[<FScriptExternProvider>]`. It calls `Provide` to discover what this assembly offers. Registration can happen during tooling or compilation, so keep real bookings inside `tryHold`.
+- `available` starts at fourteen for each registration. The returned function keeps that binding and the lock alive between calls. Holding the same lock through the check and subtraction prevents two callers sharing this registration from claiming the same seats.
+- `HostFunctions.create` derives the FScript signature from the F# function. F# `int64` corresponds to FScript `int`. The result is a Boolean. `"Booking.tryHold"` gives the function its qualified script name.
+- The returned registration starts from `HostInterop.empty` and adds just this function. The loader handles the standard functions separately.
+
+Run from **workshop**, one directory above the project. The first build restores the SDK package.
+
+```sh
+dotnet build BookingProvider -c Release
+```
+
+## 3. Connect the CLI and check every decision
+
+Save **fscript.toml** next to **reserve.fss**. The CLI discovers this filename automatically. The assembly path is relative to the manifest.
+
+```toml
+[runtime]
+permissions = ["Native"]
+extern-assemblies = ["./BookingProvider/bin/Release/net11.0/BookingProvider.dll"]
+```
+
+**Review the script and provider before granting `Native`.** Loading the provider executes .NET code with process privileges. A short list of registered functions makes the API easier to use, but `Native` also allows direct imports. Interpreter file and network checks cannot confine arbitrary .NET code.
+
+Run `fscript reserve.fss`. Follow the balance as `List.map` processes the requests in order.
+
+| Request | Result | Seats left |
+| --- | --- | ---: |
+| `"12"` | `Held 12 for 228` | 2 |
+| `"bad"` | `Invalid request` | 2 |
+| `"3"` | `Waitlist` | 2 |
+| `"2"` | `Held 2 for 58` | 0 |
+
+The final group proves the failed request for three left the last two seats available. Try swapping the first and third requests. Which group now goes on the waitlist? Restore the original order before compiling.
+
+Every fresh CLI run starts with fourteen seats. **This example stores inventory in memory.** A real service needs a shared, durable transaction across processes. Give each request a stable identifier so a retry after a lost reply can retrieve the first result without charging or reserving twice.
+
+## 4. Compile the same script
+
+```sh
+fscript compile reserve.fss --target dotnet --output out/holds
+dotnet out/holds/reserve.dll
+```
+
+With the original request order, both execution modes produce the same result.
+
+```text
+["Held 12 for 228";"Invalid request";"Waitlist";"Held 2 for 58"]
+```
+
+The interpreter reads script edits on the next run. Rebuild the provider after editing F# and recompile the application to update compiled output. Compiled programs run with OS privileges. For trimming and Native AOT, review [typed FFI bindings](../compiler/compile-to-dotnet.md#prunable-typed-ffi-bindings).
+
+If the assembly is missing, check the Release build and the target framework in its path. If `Booking` is unknown, check that the CLI selected this manifest and that the registered name matches exactly. `--no-config` skips automatic discovery. For editor diagnostics, [select the same environment in VS Code](./extension-environments.md).
 
 ## Choose the integration boundary
 
-| Environment | How to extend it |
+| Situation | How the function reaches the script |
 | --- | --- |
-| Interpreted CLI scripts | Configure a .NET assembly provider or NuGet provider in `fscript.toml`; grant `Native` for loading and calls. |
-| Compiled .NET programs | Select .NET providers during compilation; typed CLR mappings support direct calls and compatible AOT publishing. |
-| Embedded .NET application | Register typed functions and host-managed values directly, or inspect and load configured providers under the host's explicit grants. |
-| JavaScript application | Supply typed JavaScript externs through the npm host API; the .NET provider catalog is not included. |
+| The CLI loads a local provider | `extern-assemblies` points to the built DLL, as above. |
+| Several projects share a packaged provider | Use a runtime package in `provider` mode. Use [library mode](../interop/packages.md) for ordinary CLR imports. |
+| Your .NET application owns the booking service | [Register a function directly](../embedding/register-externs.md) that captures the existing service. The host chooses the functions and permissions. |
+| Your browser or Node application owns the service | Supply [JavaScript externs](../embedding/fable-javascript.md) through the npm host API. |
 
-## Add functions before resources
+Direction matters. An extern lets the script call the host. `[<export>]` lets the host discover a [script binding](../language/modules-imports-exports.md). A [source resolver](../embedding/resolver-and-includes.md) controls where the script finds other source files.
 
-Start with a small operation over ordinary script values: records, strings, numbers, or lists. Its declared type gives FScript enough information to check calls and gives the editor completion and hover information.
+## When the host has more work to do
 
-1. Follow [Register Extern Functions](../embedding/register-externs.md) for .NET function contracts, assembly providers, and typed CLR bindings.
-2. Use [Create Async Libraries](../embedding/async-libraries.md) when a library exposes asynchronous I/O. Script-side task coordination is a separate concern.
-3. Use [Host-Provided Types](../embedding/host-managed-types.md) for values that carry opaque resources or private application state. The host owns their lifetime and synchronization.
-4. Set up [Extension Environments in VS Code](./extension-environments.md) so editor diagnostics use the same configured APIs.
+- **Authenticated services.** Keep credentials, connection pools and retry rules in the application. Expose one [asynchronous operation](../embedding/async-libraries.md) that returns a booking result. Include a reason when callers must distinguish a full workshop from a service outage.
+- **Long-lived resources.** If the application owns a session, expose a [host-managed type](../embedding/host-managed-types.md) and operations on it. Specify who closes the session and which thread may use it.
+- **Graphics and native libraries.** A host can convert script lists to buffers, keep callbacks alive and release GPU objects on the rendering thread. The [teapot example](../examples/ffi-graphics.md) shows how a script describes geometry while the provider manages OpenGL.
 
-For JavaScript externs, follow [Fable and JavaScript Hosts](../embedding/fable-javascript.md). For compiler-specific integration, follow [Compile to .NET](../compiler/compile-to-dotnet.md#existing-ffi-providers).
-
-## Treat providers as trusted code
-
-`Native` is trust in executable code with host/OS access. Interpreter filesystem checks do not confine arbitrary provider code. Declare a narrow script-facing API, inspect configuration before loading providers, and use [Permissions and Safety](./permissions-and-safety.md) to understand each mode's boundary.
-
-Host-controlled source loading is a separate extension point. Use [Resolver and Includes](../embedding/resolver-and-includes.md) when source comes from memory, a database, or another application-owned location.
-
-**Try it:** the [FFI graphics walkthrough](../examples/ffi-graphics.md) combines ordinary script records, opaque resources, and typed .NET calls in a complete application.
+Next, [run independent quotes concurrently](../language/tasks-and-concurrency.md) and see why a lock alone cannot promise first-come, first-served ordering.

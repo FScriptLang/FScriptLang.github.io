@@ -4,6 +4,8 @@ title: Quickstart
 slug: /learn/quickstart
 ---
 
+Ada wants twelve places at your workshop. A seat costs 29, but groups of ten or more pay 19 for every seat. In this quickstart you’ll write the rule, check the price and inspect the calculation in the debugger.
+
 Start with a text editor and a terminal. VS Code is optional. If you have the .NET 11 SDK, install the released command-line tool and check the version.
 
 ```sh
@@ -28,6 +30,22 @@ quote 12
 Run `fscript pricing.fss` from that folder. You should see `228`. Change `12` to `3` and you'll see `87`. The interpreter displays the final expression, so this example needs no console permissions.
 
 **Running from source?** From the [FScript repository](https://github.com/FScriptLang/FScript) root, use `dotnet run --project src/FScript -- samples/batch-pricing.fss` with the .NET 11 SDK. The sample prices three valid orders for a total of `505`.
+
+## Run Next examples from source
+
+You can finish the [language tour](./language-tour.md) with the released CLI. The [booking report](../language/booking-report.md) and [direct .NET imports](../advanced/overview.md) use features under development. If your installed version lacks them, check out the matching [FScript source revision](https://github.com/FScriptLang/FScript) and build it with the .NET 11 SDK from the repository root.
+
+```sh
+dotnet build src/FScript/FScript.fsproj -c Release
+```
+
+Keep the installed CLI for released scripts. From your workshop folder, replace `fscript` in the lessons with `dotnet` and the absolute path to the built DLL. For example, if the checkout is at `/work/FScript`, run the two-file program like this.
+
+```sh
+dotnet /work/FScript/src/FScript/bin/Release/net11.0/fscript.dll main.fss
+```
+
+This keeps the working directory where you saved the examples, which matters for test discovery and relative paths.
 
 ## Continue at your own pace
 

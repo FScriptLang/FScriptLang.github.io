@@ -6,6 +6,8 @@ slug: /advanced/debugging
 
 After [debugging your first script](../learn/debugging.md), use this guide for launch configuration, callbacks, tasks, and inspection limits.
 
+See [debugging .NET calls](../interop/tools.md) for callback stepping, watches and why some properties display `<getter not evaluated>`.
+
 Use the FScript VS Code extension and a recent CLI (`fscript` on PATH, or
 `fscript.cli.path` pointing to an executable or `fscript.dll`) to debug a
 saved `.fss` file. Debugging requires a trusted workspace and .NET execution;
@@ -68,6 +70,8 @@ step through the extension's .NET implementation. Pausing a graphics callback
 also pauses its native caller, so its window may stop responding until you resume.
 
 ## Inspect values safely
+
+In [reserve.fss](./extending-fscript.md), pause before the match and inspect `text`. Then step through the guard and observe which branch was selected. Avoid repeating `Booking.tryHold` to find out what it returned. Every successful call consumes seats, even if you discard its result.
 
 Call Stack shows FScript functions and logical tasks. Variables exposes
 parameters, locals, captures, and expandable collections. Host-managed values

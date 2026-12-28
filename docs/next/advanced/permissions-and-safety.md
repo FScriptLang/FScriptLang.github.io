@@ -13,9 +13,21 @@ Choose the policy for the environment that actually runs your code. The language
 | Embedded .NET | The application grants capabilities on registrations and owns resource policy. | A manifest may narrow the explicit host ceiling, never raise it. |
 | Embedded JavaScript | The application exposes externs in its browser or Node environment. | The .NET runtime extern catalog and filesystem policy are not provided by the npm host. |
 
+## Run the workshop with different grants
+
+In the [workshop directory](./overview.md), try `fscript --no-config deadline.fss`. The interpreter rejects the CLR import. The date calculation itself is harmless, but granting `Native` would allow the script to call other .NET APIs too.
+
+```sh
+fscript --no-config intake.fss
+fscript --no-config --permissions Native deadline.fss
+fscript --no-config --permissions Threading parallel.fss
+```
+
+The first command decodes JSON using only built-ins. The second explicitly trusts a script that imports .NET. The third runs [independent quotes](../language/tasks-and-concurrency.md) without loading a provider. Compare this with `fscript reserve.fss`, which discovers [the provider manifest](./extending-fscript.md) and its `Native` grant. Review that file before running other scripts beside it.
+
 ## Start with the operations you need
 
-Pure calculations require no permission grants. Console output and built-in filesystem operations need `IO`; terminal input also needs `Interactive`. Task operations need `Threading`. External provider loading, SDK/FFI calls, and child programs need `Native`. Outbound [HTTP requests](../stdlib/http) need `Network`.
+Pure calculations require no permission grants. Console output and built-in filesystem operations need `IO`; terminal input also needs `Interactive`. Task operations need `Threading`. External provider loading, SDK/FFI calls, direct .NET imports and child programs need `Native`. The standard [HTTP module](../stdlib/http) requires `Network`. That check does not restrict a CLR client. Grant [direct .NET access](../interop/overview.md) only to trusted scripts.
 
 The [Interpreter configuration guide](../interpreter/configuration-and-permissions.md) explains command-line and manifest selection. [Host Permissions](../embedding/host-permissions.md) gives the precise checks and registration APIs for .NET embedders. Compilation rejects the execution-only `--permissions` flag and ignores valid `runtime.permissions`.
 

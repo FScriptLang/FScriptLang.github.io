@@ -6,6 +6,10 @@ slug: /language/imports-exports
 
 Use imports to split script code into files. Use exports to define the entry points an embedding application may call. These solve different problems: imported bindings do not need an export modifier.
 
+## Import a .NET namespace
+
+`import dotnet::System.IO as IO` selects a framework namespace. `import nuget::NodaTime as Time` selects a namespace from a [configured library](../interop/packages.md). Use one alias per namespace and import each subnamespace separately. These aliases share the same scope as file aliases. See [.NET Interop](../interop/overview.md) for permissions and available APIs.
+
 ## Put helpers in another file
 
 Create `shared/math.fss`:

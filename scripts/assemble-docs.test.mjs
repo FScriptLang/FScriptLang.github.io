@@ -168,7 +168,7 @@ test('Actual manuals assemble the newcomer progression for Stable and Next', asy
   const read = (file) => readFileSync(path.join(directory, file), 'utf8');
   const next = JSON.parse(read('.generated/sidebars.json')).docs;
   assert.deepEqual(next.filter((item) => typeof item !== 'string').map(({label}) => label),
-    ['Quickstart', 'Language Tour', 'Interpreter', 'Compiler', 'Embedded', 'Advanced', 'Samples', 'Standard Library', 'Reference']);
+    ['Quickstart', 'Language Tour', 'Interpreter', 'Compiler', 'Embedded', '.NET Interop', 'Advanced', 'Samples', 'Standard Library', 'Reference']);
   const ids = [];
   const collect = (items) => {
     for (const item of items) {
@@ -184,6 +184,18 @@ test('Actual manuals assemble the newcomer progression for Stable and Next', asy
   const quickstart = next.find(({label}) => label === 'Quickstart');
   assert.deepEqual(quickstart.items, ['learn/editor-setup', 'learn/first-script', 'learn/debugging']);
   const tour = next.find(({label}) => label === 'Language Tour');
+  assert.ok(tour.items.includes('language/resources'));
+  assert.ok(tour.items.includes('language/nested-records'));
+  assert.ok(tour.items.includes('language/booking-report'));
+  const interop = next.find(({label}) => label === '.NET Interop');
+  assert.equal(interop.link.id, 'interop/overview');
+  assert.deepEqual(interop.items, [
+    'interop/packages', 'interop/calls', 'interop/types', 'interop/objects',
+    'interop/async', 'interop/tools', 'interop/limitations',
+  ]);
+  for (const id of [interop.link.id, ...interop.items, 'language/resources', 'language/nested-records', 'language/booking-report']) {
+    assert.equal(read('.generated/next/' + id + '.md'), read('docs/next/' + id + '.md'));
+  }
   assert.ok(tour.items.every((id) => id.startsWith('language/') && id !== 'language/tasks-and-concurrency'));
   const advanced = next.find(({label}) => label === 'Advanced');
   const advancedIds = [];

@@ -13,7 +13,8 @@ The CLI parses and type-checks source before evaluating it. You get the same lan
 Save `pricing.fss`:
 
 ```fsharp
-let quote seats = 29 * seats
+let rate seats = if seats >= 10 then 19 else 29
+let quote seats = seats * rate seats
 quote 12
 ```
 
@@ -21,7 +22,7 @@ quote 12
 fscript pricing.fss
 ```
 
-The CLI prints `348`, the final expression value. This calculation needs no permissions. `fscript <file>` is file execution; there is no `exec` CLI subcommand. Follow [Quickstart](../learn/quickstart.md) for installation and a longer example.
+The CLI prints `228`, the final expression value. This calculation needs no permissions. `fscript <file>` is file execution; there is no `exec` CLI subcommand. Follow [Quickstart](../learn/quickstart.md) for installation and a longer example.
 
 ## Choose how to work
 

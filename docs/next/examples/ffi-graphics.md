@@ -6,29 +6,18 @@ slug: /examples/ffi-graphics
 
 This example uses FScript to generate a Utah teapot and animate it in an OpenGL window. The script supplies vertices, normals, triangle indices, camera, lighting, and material. A .NET host exposes typed functions to upload and draw the geometry.
 
-Start here after [imports and exports](./guided-examples.md#5-imports--exports-multi-file). You will see how script-created data records and opaque host resources work together through the same FFI bridge.
+The [reservation tutorial](../advanced/extending-fscript.md) hides a seat count behind one function. Here the provider has a bigger job. It keeps graphics resources alive across frames and lets FScript refer to them without manipulating OpenGL handles directly.
 
 ## Run the sample
 
-Run the sample from the repository root with the FScript CLI:
-
-```sh
-fscript samples/ffi/main.fss
-```
-
-The CLI finds `samples/ffi/fscript.toml` beside `main.fss` automatically.
-
-Execution starts in `main.fss`, which loads the scene and starts rendering through the graphics provider.
-
-### One-time provider setup
-
-Check out the [FScript repository](https://github.com/FScriptLang/FScript) and build the provider library with the .NET 11 SDK before the first run:
+Check out the [FScript repository](https://github.com/FScriptLang/FScript). From its root, build the trusted provider with the .NET 11 SDK, then run the script.
 
 ```sh
 dotnet build samples/ffi/Provider/FfiSample.fsproj -c Release
+fscript samples/ffi/main.fss
 ```
 
-This compiles the FFI library used by `fscript`. Rebuild it when changing provider code; script edits only require running the `fscript` command again.
+The CLI finds `samples/ffi/fscript.toml` beside `main.fss`. The entry script loads the scene and starts rendering through the graphics provider. Repeat the build after changing provider code. For script edits, just rerun the second command.
 
 ### Window and headless execution
 

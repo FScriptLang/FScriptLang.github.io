@@ -24,8 +24,11 @@ const sidebars: SidebarsConfig = {
         'language/pattern-matching',
         'language/type-system',
         'language/structural-vs-named-annotations',
+        'language/nested-records',
         'language/modules-imports-exports',
         'language/visibility',
+        'language/booking-report',
+        'language/resources',
       ],
     },
     {
@@ -48,12 +51,26 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '.NET Interop',
+      link: {type: 'doc', id: 'interop/overview'},
+      items: [
+        'interop/packages',
+        'interop/calls',
+        'interop/types',
+        'interop/objects',
+        'interop/async',
+        'interop/tools',
+        'interop/limitations',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Advanced',
       link: {type: 'doc', id: 'advanced/overview'},
       items: [
         {
           type: 'category',
-          label: 'Extend FScript',
+          label: 'FFI and Host Functions',
           link: {type: 'doc', id: 'advanced/extending-fscript'},
           items: [
             'embedding/register-externs',

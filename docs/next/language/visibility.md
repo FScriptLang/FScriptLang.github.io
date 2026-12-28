@@ -81,4 +81,4 @@ Printing or interpolating `renamed` shows `{ Name = "Ada Lovelace" }`. Automatic
 
 Other scripts can use public bindings through an import alias without an attribute. Use `[<export>]` to mark an entry point for an embedding application. A private binding cannot be exported. See [Imports and Exports](./imports-exports#export-an-application-contract).
 
-Continue to the [Interpreter](../interpreter/overview.md) to run scripts.
+Now [finish the booking report](./booking-report.md) and test the public rules without relying on private helpers.
