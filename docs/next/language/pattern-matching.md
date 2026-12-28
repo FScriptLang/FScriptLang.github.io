@@ -78,7 +78,7 @@ Try [rerouting an order](./nested-records.md#reroute-an-order) to see a guard an
 Use `=` to match a value or bind it to a name. Use `:` inside `{| ... |}` to check a [structural type](./structural-vs-named-annotations.md#nested-fields) without introducing a binding.
 
 ```fsharp
-let person = {| Name = "Ada"; Address = {| City = "Paris"; Zip = 75000 |} |}
+let person = {| Name = "J. Chen"; Address = {| City = "Paris"; Zip = 75000 |} |}
 let city (p: {| Address.City: string |}) = p.Address.City
 let label =
     match person with

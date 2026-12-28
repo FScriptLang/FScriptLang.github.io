@@ -37,8 +37,8 @@ test('The published runtime evaluates the shared tour examples and the two-file 
     '[(9, 261, 261);(10, 190, 290);(11, 209, 319);(12, 228, 228)]',
     '[12;3;10]',
     '([228;87;190], 505)',
-    '("Ada: Choose a positive count", "Ada owes 228")',
-    '(Some "Ada", Some 228, None)',
+    '("A17: Seat count must be positive", "A17: total 228")',
+    '(Some "A17", Some 228, None)',
   ];
   assert.equal(snippets.length, expected.length + 2);
   for (const [index, value] of expected.entries()) {
@@ -91,8 +91,8 @@ test('String interpolation examples produce the documented messages', () => {
   assert.deepEqual(messages, [
     '12 seats at 19 each cost 228.',
     'Plan: team. Total: 228.',
-    'Replace {name} with "Ada".',
-    'Guests (3): Ada, Lin, Sam',
+    'Replace {name} with "report.csv".',
+    'Files (3): input.csv, report.csv, errors.log',
   ]);
 });
 

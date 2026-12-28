@@ -17,7 +17,7 @@ type Order = { Id: int; Buyer: Customer }
 
 let order: Order =
     { Id = 17
-      Buyer = { Name = "Ada"; Address = { City = "Lyon"; Zip = 69000 } } }
+      Buyer = { Name = "Account A"; Address = { City = "Lyon"; Zip = 69000 } } }
 
 let destination (o: {| Buyer.Address.City: string |}) =
     o.Buyer.Address.City
@@ -66,13 +66,13 @@ type Customer = { Name: string; Address: Address }
 let label (c: { Address.City: string; Name: string; Address.Zip: int }) =
     $"{c.Name} in {c.Address.City}"
 
-let ada: Customer = { Name = "Ada"; Address = { City = "Paris"; Zip = 75001 } }
-match ada with
-| { Name: string; Address.City: string; Address.Zip: int } -> label ada
+let customer: Customer = { Name = "Account A"; Address = { City = "Paris"; Zip = 75001 } }
+match customer with
+| { Name: string; Address.City: string; Address.Zip: int } -> label customer
 | _ -> "Unknown customer"
 ```
 
-The result is `"Ada in Paris"`. FScript resolves `City` and `Zip` together to identify `Address`, even though `Name` appears between them in the annotation. It then uses `Name` and the resolved `Address` to identify `Customer`.
+The result is `"Account A in Paris"`. FScript resolves `City` and `Zip` together to identify `Address`, even though `Name` appears between them in the annotation. It then uses `Name` and the resolved `Address` to identify `Customer`.
 
 - **Use a name** such as `(c: Customer)` when you already know the domain type.
 - **Use a declared shape** when you want the fields to select a unique declaration. Omitting `Address.Zip` above gives a type error because no declared record contains just `City`. If two types have identical address fields, write `Address: Address` to select one explicitly.
@@ -93,9 +93,9 @@ let cityOrDefault (customer: Customer) =
     | { Address = Some { City = city } } -> city
     | { Address = None } -> "No address"
 
-let ada: Customer = { Address = Some { City = "Lyon"; Zip = 69000 } }
-let bob: Customer = { Address = None }
-(cityOrDefault ada, cityOrDefault bob)
+let customer: Customer = { Address = Some { City = "Lyon"; Zip = 69000 } }
+let withoutAddress: Customer = { Address = None }
+(cityOrDefault customer, cityOrDefault withoutAddress)
 ```
 
 This returns `("Lyon", "No address")`. The `Customer` annotation tells the compiler what `None` can contain. With an unannotated structural record such as `{| Address = None |}`, a generic helper can run in the interpreter but fail to compile with an open type. Give the record a concrete type as shown above.

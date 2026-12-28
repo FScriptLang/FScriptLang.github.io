@@ -4,9 +4,13 @@ title: Advanced
 slug: /advanced/overview
 ---
 
-Ada wants twelve places at the workshop. The quote is 228, but the reply still needs a deadline, a start time the mailing service can convert for each attendee and a guarantee that twelve seats are available. Which parts should the script handle itself?
+The [language tour](../learn/language-tour.md) used FScript functions to validate input and calculate prices. The next step is deciding where to implement operations that need external data, libraries or shared state.
 
-Use the [Next .NET CLI](../learn/quickstart.md#run-next-examples-from-source) in a fresh `workshop` directory. Copy `prices.fss` from the [language tour](../learn/language-tour.md#8-give-the-pricing-rule-a-home) into it. Save each new script beside that file and run the commands from this directory. The examples are independent so you can change one without affecting the others.
+Start with the standard library. If a framework API already does the work, import its .NET namespace. For a third-party library, add a NuGet package. When an application needs to control how an operation runs, expose a typed function through the foreign function interface (FFI).
+
+The examples reuse the pricing module and show how to grant permissions and manage resource lifetimes.
+
+Use the [Next .NET CLI](../learn/quickstart.md#run-next-examples-from-source) in a fresh `interop` directory. Copy `prices.fss` from the [language tour](../learn/language-tour.md#8-split-a-program-into-modules) into it. Save each new script beside that file and run the commands from this directory. The examples are independent so you can change one without affecting the others.
 
 <details>
 <summary>Starting here? Save this as prices.fss</summary>
@@ -24,14 +28,14 @@ let trySeats text =
 
 </details>
 
-## 1. Read the signup with the standard library
+## 1. Decode and validate JSON with the standard library
 
-The form sends JSON. A text box can contain `"12"` or `"twelve"`, so keep `Seats` as a string until the pricing module validates it. Save `intake.fss`.
+Decoding and validation answer different questions. Does the JSON have the expected fields? Does the value in each field satisfy the application’s rules? A form can send `"12"` or `"twelve"`, so decode `Seats` as a string and use `Prices.trySeats` to validate it. Save `intake.fss`.
 
 ```fsharp
 import "prices.fss" as Prices
 
-type Signup = { Name: string; Seats: string }
+type Signup = { Reference: string; Seats: string }
 
 let estimate json =
     match Json.deserialize<Signup> json with
@@ -39,27 +43,27 @@ let estimate json =
     | Some form ->
         match Prices.trySeats form.Seats with
         | None -> "Invalid seat count"
-        | Some n -> $"{form.Name} owes {Prices.quote n}"
+        | Some n -> $"{form.Reference}: total {Prices.quote n}"
 
-let valid = "{\"Name\":\"Ada\",\"Seats\":\"12\"}"
-(estimate valid, estimate "{}", estimate "{\"Name\":\"Bo\",\"Seats\":\"0\"}")
+let valid = "{\"Reference\":\"A17\",\"Seats\":\"12\"}"
+(estimate valid, estimate "{}", estimate "{\"Reference\":\"B23\",\"Seats\":\"0\"}")
 ```
 
-Run `fscript intake.fss`. You should see `("Ada owes 228", "Unreadable request", "Invalid seat count")`.
+Run `fscript intake.fss`. You should see `("A17: total 228", "Unreadable request", "Invalid seat count")`.
 
-Read the two matches from the outside in. `Json.deserialize<Signup>` asks the [JSON library](../stdlib/json.md) for a particular record shape. The empty object lacks the required fields, so the first match returns the unreadable message. Bo’s form has both fields. It reaches the second match, where `Prices.trySeats` rejects zero. Only the innermost `Some` has a count we can price.
+`Json.deserialize<Signup>` uses the [JSON library](../stdlib/json.md) to decode a record. The outer `match` handles the empty object, which lacks the required fields. The last input has both fields, so it reaches the inner `match`. There `Prices.trySeats` rejects zero. Only the innermost `Some` contains a valid count.
 
 Try replacing the digits `12` in `valid` with the letters `ten`, keeping the escaped quotes. Predict which message you’ll get before running again. No external library or extra permission is needed here.
 
-## 2. Calculate the deadline with .NET
+## 2. Import a .NET namespace and call an instance method
 
-The workshop starts on March 3, 2027. Registration closes a week earlier, across a month boundary. Let the framework handle month lengths and leap years. Save `deadline.fss`.
+Date arithmetic is a useful first example of a direct import. To calculate a deadline seven days before March 3, 2027, use `System.DateOnly`. Its `AddDays` method accounts for month lengths and leap years. Save `deadline.fss`.
 
 ```fsharp
 import dotnet::System as Bcl
 
-let workshop = Bcl.DateOnly 2027 3 3
-let deadline = workshop.AddDays (0 - 7)
+let startDate = Bcl.DateOnly 2027 3 3
+let deadline = startDate.AddDays (0 - 7)
 (deadline.Year, deadline.Month, deadline.Day)
 ```
 
@@ -73,14 +77,14 @@ The result is `(2027, 2, 24)`. Try changing the year to 2028. The deadline moves
 
 - `import dotnet::System as Bcl` gives the framework namespace a local name. There is no source file to copy or provider to build.
 - `Bcl.DateOnly 2027 3 3` calls a constructor. Spaces separate its three arguments. FScript checks the conversions from its `int` to the narrower .NET integers.
-- `workshop.AddDays (0 - 7)` calls an instance method. Parentheses keep the subtraction together as one argument. Use `()` for a method with no arguments.
+- `startDate.AddDays (0 - 7)` calls an instance method. Parentheses keep the subtraction together as one argument. Use `()` for a method with no arguments.
 - `deadline.Year` reads a property. The commas in the last line build one FScript tuple.
 
 When several signatures share a name, FScript uses the argument types to select an overload before execution. See [call resolution](../interop/calls.md) for ambiguous calls and [type conversions](../interop/types.md) for the values that can cross this boundary.
 
-## 3. Read one line and release the reader
+## 3. Manage a disposable object with `use`
 
-Suppose an integration delivers counts one per line. We can practice with a .NET `StringReader` over a string, without opening a file. Save `read.fss`.
+`DateOnly` is a value you can keep or discard. Other APIs return objects that need to be closed. A .NET `StringReader` demonstrates this lifetime without requiring a file. The function below reads and prices the first line of its input. Save `read.fss`.
 
 ```fsharp
 import "prices.fss" as Prices
@@ -99,9 +103,9 @@ Run `fscript --permissions Native read.fss` to get `(Some 228, None)`. The first
 
 `use` binds the reader like `let` and calls `Dispose()` on normal exit from `firstQuote`, including the `None` branch. Return the computed price while the reader is still in scope. Use `let` when the caller owns the object or you need to call `Dispose()` explicitly. See [resource lifetimes](../language/resources.md) for failure and asynchronous work.
 
-## 4. Publish a start time with a NuGet library
+## 4. Import a NuGet library
 
-The workshop starts at 09:00 in Paris. Our mailing service expects UTC. We want a time-zone database so a summer date will work too. Use Noda Time to turn a local date and a zone into an instant.
+A date alone cannot identify an instant. Converting 09:00 in Paris to UTC also requires the time-zone rules for that date. This example uses Noda Time and its time-zone database to demonstrate how a NuGet dependency enters a script.
 
 Save **calendar.toml**. Giving this file its own name keeps the package and its permissions specific to this exercise.
 
@@ -137,11 +141,11 @@ Here the package ID and imported namespace happen to share the name `NodaTime`. 
 
 Read [NuGet imports](../interop/packages.md) for package resolution and [objects and indexers](../interop/objects.md) for member access.
 
-## 5. Decide who can promise a seat
+## 5. Encapsulate a shared operation in the host
 
-Imagine two people both see fourteen free seats. Ada asks for twelve and Bo asks for three. Both requests look valid in isolation. If each caller checks availability and then records a booking separately, the workshop could sell fifteen seats.
+A direct import works well when the library already exposes the operation the script needs. With shared state, the application may need to define that operation itself.
 
-One operation needs to check **and** reserve the seats together. In the [next lesson](./extending-fscript.md) we’ll give FScript a typed function called `Booking.tryHold`. The host will own the inventory.
+For example, consider two concurrent requests for twelve and three seats when fourteen remain. If both read availability before either records a reservation, both checks succeed. The application must check availability and reserve seats in a single atomic operation. The [FFI tutorial](./extending-fscript.md) implements that operation as `Booking.tryHold`.
 
 | What the script needs | Where to put it |
 | --- | --- |

@@ -33,29 +33,29 @@ Placeholders run from left to right when the string is built.
 Double a brace to include it in the text. In the text outside a placeholder, use `\"` for a double quote and `\\` for a backslash.
 
 ```fsharp
-let name = "Ada"
+let name = "report.csv"
 $"Replace {{name}} with \"{name}\"."
 ```
 
-The doubled braces stay literal, and the escaped quotes surround Ada.
+The doubled braces preserve the literal placeholder. The escaped quotes surround the file name.
 
 ```text
-Replace {name} with "Ada".
+Replace {name} with "report.csv".
 ```
 
-The doubled braces preserve the word `{name}` as written. The single braces insert `Ada`. You can also use `\n` for a line break and `\t` for a tab. In a plain string such as `"Hello {name}"` the braces are already literal.
+The single braces evaluate `name` and insert its value. You can also use `\n` for a line break and `\t` for a tab. In a plain string such as `"Hello {name}"` the braces are already literal.
 
 ## Formatting a collection
 
 Interpolation inserts a string's contents directly and uses a display representation for other values. Use [`String.concat`](../stdlib/string.md) to choose the separator for a list of strings.
 
 ```fsharp
-let names = ["Ada"; "Lin"; "Sam"]
-let guests = String.concat ", " names
-$"Guests ({List.length names}): {guests}"
+let files = ["input.csv"; "report.csv"; "errors.log"]
+let listing = String.concat ", " files
+$"Files ({List.length files}): {listing}"
 ```
 
-The result is `"Guests (3): Ada, Lin, Sam"`. To print a message from a script, pass it to [`Console.writeLine`](../stdlib/console.md) and grant `IO` in the interpreter. Constructing the string itself needs no permissions.
+The result is `"Files (3): input.csv, report.csv, errors.log"`. To print a message from a script, pass it to [`Console.writeLine`](../stdlib/console.md) and grant `IO` in the interpreter. Constructing the string itself needs no permissions.
 
 ## Common mistakes
 

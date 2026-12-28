@@ -51,12 +51,12 @@ Save this as `main.fss` in the same directory.
 import "people.fss" as People
 
 let getName person = person.Name
-let ada = People.create "Ada" 42
-let renamed = { ada with Name = "Ada Lovelace" }
+let person = People.create "J. Chen" 42
+let renamed = { person with Name = "Jordan Chen" }
 (getName renamed, People.isEligible renamed)
 ```
 
-Run `fscript main.fss`. The result is `("Ada Lovelace", true)`. The copy retains the original age. The structural helper `getName` works because it requires only the public field `Name`.
+Run `fscript main.fss`. The result is `("Jordan Chen", true)`. The copy retains the original age. The structural helper `getName` works because it requires only the public field `Name`.
 
 ### What the compiler rejects
 
@@ -65,15 +65,15 @@ Each expression below would fail in `main.fss`.
 | Expression | Reason |
 | --- | --- |
 | `People.minimumAge` | The constant is private to `people.fss`. |
-| `ada.Age` | Only the declaring module can read or pattern match on `Age`. |
-| `{ ada with Age = 21 }` | A copy can change only public fields. |
-| `{ Name = "Ada"; Age = 42 }` | Only the declaring module can construct a `Person` directly. |
+| `person.Age` | Only the declaring module can read or pattern match on `Age`. |
+| `{ person with Age = 21 }` | A copy can change only public fields. |
+| `{ Name = "J. Chen"; Age = 42 }` | Only the declaring module can construct a `Person` directly. |
 
-A helper that reads `person.Age` also fails when applied to `ada` outside the module. A different record with matching fields cannot stand in for a `Person`.
+A helper that reads `person.Age` also fails when applied to `person` outside the module. A different record with matching fields cannot stand in for a `Person`.
 
 ## Printing and serialization
 
-Printing or interpolating `renamed` shows `{ Name = "Ada Lovelace" }`. Automatic serialization omits private fields, even inside the declaring file and in nested records.
+Printing or interpolating `renamed` shows `{ Name = "Jordan Chen" }`. Automatic serialization omits private fields, even inside the declaring file and in nested records.
 
 `Json.deserialize<Person>` always returns `None`, even when the input contains every field. To load data, [decode a public input record](../stdlib/json) and pass its values to the module's creation function.
 

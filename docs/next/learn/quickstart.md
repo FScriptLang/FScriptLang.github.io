@@ -4,7 +4,9 @@ title: Quickstart
 slug: /learn/quickstart
 ---
 
-Ada wants twelve places at your workshop. A seat costs 29, but groups of ten or more pay 19 for every seat. In this quickstart you’ll write the rule, check the price and inspect the calculation in the debugger.
+An FScript file can contain a function and a single expression that calls it. This quickstart shows how to run the file, change an input and inspect the result in a debugger.
+
+The example calculates a group price. Each seat costs 29 for groups of fewer than ten. At ten seats, the rate drops to 19 for **every** seat. This makes the boundary easy to test.
 
 Start with a text editor and a terminal. VS Code is optional. If you have the .NET 11 SDK, install the released command-line tool and check the version.
 
@@ -39,7 +41,7 @@ You can finish the [language tour](./language-tour.md) with the released CLI. Th
 dotnet build src/FScript/FScript.fsproj -c Release
 ```
 
-Keep the installed CLI for released scripts. From your workshop folder, replace `fscript` in the lessons with `dotnet` and the absolute path to the built DLL. For example, if the checkout is at `/work/FScript`, run the two-file program like this.
+Keep the installed CLI for released scripts. From the folder containing your scripts, replace `fscript` in the lessons with `dotnet` and the absolute path to the built DLL. For example, if the checkout is at `/work/FScript`, run the two-file program like this.
 
 ```sh
 dotnet /work/FScript/src/FScript/bin/Release/net11.0/fscript.dll main.fss

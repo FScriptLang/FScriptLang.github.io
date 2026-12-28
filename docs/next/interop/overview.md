@@ -8,7 +8,7 @@ Use a direct import when a trusted script needs a .NET API. You can construct ob
 
 This experimental feature requires a matching Next build of the .NET CLI. The browser playground and JavaScript package have no CLR resolver.
 
-For a guided project, [calculate the workshop deadline](../advanced/overview.md), read a signup with `use` and convert the start time with a NuGet package. When an application needs to own an operation such as reserving seats, [register an FFI function](../advanced/extending-fscript.md).
+For a step-by-step introduction, [start with a framework type](../advanced/overview.md), manage a disposable object with `use` and load a NuGet library. For operations that need application-owned state, see [FFI and host functions](../advanced/extending-fscript.md).
 
 ## Your first call
 

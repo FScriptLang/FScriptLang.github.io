@@ -1,16 +1,16 @@
 ---
 id: extending-fscript
-title: Reserve Seats with an FFI Function
+title: Expose a Host Function through FFI
 slug: /advanced/extending-fscript
 ---
 
-Ada wants twelve of the fourteen seats. Bo wants three. We can calculate both prices as often as we like, but accepting Ada changes what we can promise Bo.
+A pricing function can be evaluated repeatedly with the same input and return the same result. A reservation changes what subsequent calls can do. This distinction determines which part of the application should own the state.
 
 A **foreign function interface (FFI)** lets a script call code implemented in another language. In FScript, the host can register a typed function, also called an **extern**, under a name like `Booking.tryHold`. The script sees an ordinary function. Its implementation can use private application state, a database transaction or an API that [direct .NET imports](../interop/limitations.md) cannot express.
 
-If a suitable public method already exists and the script can own its dependencies, [call it directly](./overview.md). Here we want a single operation that owns the availability check and the update. We’ll build it in F# and make it available to the CLI through a **provider**, a .NET assembly that registers functions with FScript.
+When an existing .NET method already provides the right contract, [import it directly](./overview.md). A custom function is useful when several lower-level calls must act as one operation or when the script should work with an application service through a small, stable API. Here the host checks availability and updates inventory under one lock.
 
-## 1. Design the call from the script
+## 1. Define the script-facing contract
 
 Keep `prices.fss` from the [previous lesson](./overview.md). Save **reserve.fss** beside it.
 
@@ -34,9 +34,11 @@ The contract is `Booking.tryHold : int -> bool`. Pass a positive count. A result
 
 There is no `import` for `Booking`. The selected environment supplies the name and signature before type checking. If you run the script now, FScript cannot resolve that name. Let’s supply it.
 
-## 2. Build the provider
+## 2. Register the function in an F# provider
 
-Install the .NET 11 SDK. From `workshop`, create a directory named `BookingProvider`. Save these two files inside it.
+A **provider** is a .NET assembly that registers functions with FScript. The CLI loads the assembly when the selected environment requests it.
+
+Install the .NET 11 SDK. From `interop`, create a directory named `BookingProvider`. Save these two files inside it.
 
 **BookingProvider/BookingProvider.fsproj**
 
@@ -83,13 +85,13 @@ Read the provider from the outside in.
 - `HostFunctions.create` derives the FScript signature from the F# function. F# `int64` corresponds to FScript `int`. The result is a Boolean. `"Booking.tryHold"` gives the function its qualified script name.
 - The returned registration starts from `HostInterop.empty` and adds just this function. The loader handles the standard functions separately.
 
-Run from **workshop**, one directory above the project. The first build restores the SDK package.
+Run from **interop**, one directory above the project. The first build restores the SDK package.
 
 ```sh
 dotnet build BookingProvider -c Release
 ```
 
-## 3. Connect the CLI and check every decision
+## 3. Configure the CLI and verify state changes
 
 Save **fscript.toml** next to **reserve.fss**. The CLI discovers this filename automatically. The assembly path is relative to the manifest.
 
@@ -144,7 +146,7 @@ Direction matters. An extern lets the script call the host. `[<export>]` lets th
 
 ## When the host has more work to do
 
-- **Authenticated services.** Keep credentials, connection pools and retry rules in the application. Expose one [asynchronous operation](../embedding/async-libraries.md) that returns a booking result. Include a reason when callers must distinguish a full workshop from a service outage.
+- **Authenticated services.** Keep credentials, connection pools and retry rules in the application. Expose one [asynchronous operation](../embedding/async-libraries.md) that returns a booking result. Include a reason when callers must distinguish insufficient capacity from a service outage.
 - **Long-lived resources.** If the application owns a session, expose a [host-managed type](../embedding/host-managed-types.md) and operations on it. Specify who closes the session and which thread may use it.
 - **Graphics and native libraries.** A host can convert script lists to buffers, keep callbacks alive and release GPU objects on the rendering thread. The [teapot example](../examples/ffi-graphics.md) shows how a script describes geometry while the provider manages OpenGL.
 

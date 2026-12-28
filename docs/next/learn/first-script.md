@@ -4,7 +4,7 @@ title: Run Your First Script
 slug: /learn/first-script
 ---
 
-Use the `fscript-start` folder from [installation](./editor-setup.md). Ada needs a price for twelve workshop seats. Start from the quickstart rule and give its result a name so you can inspect it. Then let the type checker catch a mistake.
+The [quickstart](./quickstart.md) called `quote` directly. Here you’ll bind its result to a name, inspect the inferred type and see what happens when an argument has the wrong type. Use the `fscript-start` folder from [installation](./editor-setup.md).
 
 ## Write a function
 
@@ -19,7 +19,7 @@ let total = quote 12
 total
 ```
 
-`let` gives a value or function a name. Indentation puts `pricePerSeat` and the multiplication inside `quote`. The `if` expression chooses a value; the function returns its last expression. The final `total` makes the script's result visible.
+`let` gives a value or function a name. Indentation puts `pricePerSeat` and the multiplication inside `quote`. The `if` expression selects a rate. The function returns the value of its last expression. The final `total` makes the script's result visible.
 
 ## Run it
 

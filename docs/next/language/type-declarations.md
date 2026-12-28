@@ -71,7 +71,7 @@ Use a dotted field path inside `with` to change a value several levels deep. You
 ```fsharp
 type Address = { City: string; Zip: int }
 type Person = { Name: string; Address: Address }
-let original: Person = { Name = "Ada"; Address = { City = "Lyon"; Zip = 69000 } }
+let original: Person = { Name = "J. Chen"; Address = { City = "Lyon"; Zip = 69000 } }
 let moved = { original with
                 Address.City = "Paris"
                 Address.Zip = 75000

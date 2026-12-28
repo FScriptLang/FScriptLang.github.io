@@ -23,7 +23,7 @@ A dotted path describes the fields you need at each level. The following helper 
 
 ```fsharp
 let city (p: {| Address.City: string |}) = p.Address.City
-let person = {| Name = "Ada"; Address = {| City = "Paris"; Zip = 75000 |} |}
+let person = {| Name = "J. Chen"; Address = {| City = "Paris"; Zip = 75000 |} |}
 city person
 ```
 
@@ -64,7 +64,7 @@ Dotted fields also work in `{ ... }` annotations and type patterns. FScript reso
 ```fsharp
 type Address = { City: string; Zip: int }
 type Person = { Name: string; Address: Address }
-let person: Person = { Name = "Ada"; Address = { City = "Paris"; Zip = 75000 } }
+let person: Person = { Name = "J. Chen"; Address = { City = "Paris"; Zip = 75000 } }
 let city (p: { Address.City: string; Name: string; Address.Zip: int }) = p.Address.City
 match person with
 | { Address.City: string; Name: string; Address.Zip: int } -> city person

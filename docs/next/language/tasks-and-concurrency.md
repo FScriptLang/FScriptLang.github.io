@@ -14,7 +14,7 @@ The CLI enables the `Task` functions by default. An embedding host can choose wh
 
 ## Quote two sessions independently
 
-Save `parallel.fss` beside [prices.fss](../learn/language-tour.md#8-give-the-pricing-rule-a-home). The morning and afternoon groups use the same pricing rule. Neither group needs the other’s result.
+Save `parallel.fss` beside [prices.fss](../learn/language-tour.md#8-split-a-program-into-modules). The morning and afternoon groups use the same pricing rule. Neither group needs the other’s result.
 
 ```fsharp
 import "prices.fss" as Prices

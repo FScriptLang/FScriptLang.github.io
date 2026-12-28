@@ -13,9 +13,9 @@ Choose the policy for the environment that actually runs your code. The language
 | Embedded .NET | The application grants capabilities on registrations and owns resource policy. | A manifest may narrow the explicit host ceiling, never raise it. |
 | Embedded JavaScript | The application exposes externs in its browser or Node environment. | The .NET runtime extern catalog and filesystem policy are not provided by the npm host. |
 
-## Run the workshop with different grants
+## Compare permission grants
 
-In the [workshop directory](./overview.md), try `fscript --no-config deadline.fss`. The interpreter rejects the CLR import. The date calculation itself is harmless, but granting `Native` would allow the script to call other .NET APIs too.
+In the [example directory](./overview.md), try `fscript --no-config deadline.fss`. The interpreter rejects the CLR import. The date calculation itself is harmless, but granting `Native` would allow the script to call other .NET APIs too.
 
 ```sh
 fscript --no-config intake.fss

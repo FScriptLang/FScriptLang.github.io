@@ -69,7 +69,7 @@ let label value =
 
 ```fsharp
 type Person = { Name: string; Age: int }
-let person = { Name = "Ada"; Age = 37 }
+let person = { Name = "J. Chen"; Age = 37 }
 let ports = { ["http"] = 80; ["https"] = 443 }
 ```
 
@@ -80,7 +80,7 @@ Closing `}` stays on the line of the last field/entry.
 
 ```fsharp
 type Person = { Name: string; Age: int }
-let person = { Name = "Ada"
+let person = { Name = "J. Chen"
                Age = 37 }
 
 let ports = { ["http"] = 80

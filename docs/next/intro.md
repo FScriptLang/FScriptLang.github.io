@@ -8,7 +8,9 @@ FScript is a functional scripting language for automation, standalone programs, 
 
 **Reading Next?** This manual includes changes under development. The CLI you install and the [playground](/sandbox) can lag behind it. Use the version selector for the released manual.
 
-Follow one workshop from [a twelve-seat quote](./learn/quickstart.md) to [a batch of signups](./learn/language-tour.md) and [a tested report](./language/booking-report.md). In [Advanced](./advanced/overview.md), the organizer needs a deadline, a local start time and a way to reserve seats without overbooking.
+Start with the [Quickstart](./learn/quickstart.md) to run a function and inspect its result. The [Language Tour](./learn/language-tour.md) develops that function into a module that validates input and processes a batch of requests. Then [test the module and generate a report](./language/booking-report.md).
+
+[Advanced](./advanced/overview.md) explains how to choose between the standard library, direct .NET and NuGet imports, and functions supplied by a host application.
 
 ## A small language for useful programs
 
