@@ -57,7 +57,7 @@ let render (request: Request) (currency: string = "EUR") =
 let original: Request =
     { Reference = "A17"; Buyer = { Email = "old@example.org" }; Seats = 0 }
 let fixed = { original with Buyer.Email = "billing@example.org"; Seats = 12 }
-(render original, render fixed, render fixed (currency => "euros"))
+(render original, render fixed, render fixed (currency: "euros"))
 ```
 
 Run `fscript report.fss`. You should see the original rejection and two ways to word the corrected offer.
@@ -68,7 +68,7 @@ Run `fscript report.fss`. You should see the original rejection and two ways to 
 
 - **Read only what you need.** `contact` requires a string at `Buyer.Email`. Its [structural annotation](./structural-vs-named-annotations.md) lets another record type with the same path use the function.
 - **Keep the old value.** The [nested update](./nested-records.md) copies the affected records. The original still has zero seats. The correction changes both fields in one expression.
-- **Keep presentation separate.** In `(currency: string = "EUR")` the equals sign specifies a default. In `(currency => "euros")` the arrow supplies a named argument. This changes the label only. Put all overrides in [one final group](./functions.md#named-and-optional-arguments).
+- **Keep presentation separate.** In `(currency: string = "EUR")` the equals sign specifies a default. In `(currency: "euros")` the colon separates an argument name from its value. This changes the label only. Put all overrides in [one final group](./functions.md#named-and-optional-arguments).
 
 ## Use an extension function in a loop
 

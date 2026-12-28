@@ -42,20 +42,20 @@ This returns `("Ada", "[  Ada  ]", false)`. The first call uses `System.String.T
 
 ## Named and optional arguments
 
-Use the [same final group as FScript functions](../language/functions.md#named-and-optional-arguments). CLR names are case-sensitive. Omit optional inputs or override them by name. Do not include the receiver or output parameters.
+Use the [same final group as FScript functions](../language/functions.md#named-and-optional-arguments). Write each argument as `name: expression`. CLR names are case-sensitive. Omit optional inputs or override them by name. Do not include the receiver or output parameters.
 
 ```fsharp
 import dotnet::System as Bcl
 import dotnet::System.Text.Json as Json
 
-let date = Bcl.DateTime (day => 25, year => 2026, month => 12)
-let tomorrow = date.AddDays (value => 1.0)
+let date = Bcl.DateTime (day: 25, year: 2026, month: 12)
+let tomorrow = date.AddDays (value: 1.0)
 let a = Json.JsonElement.Parse "42"
-let b = Json.JsonElement.Parse "7" (options => Json.JsonDocumentOptions())
+let b = Json.JsonElement.Parse "7" (options: Json.JsonDocumentOptions())
 (tomorrow.Day, a.GetInt32(), b.GetInt32())
 ```
 
-This returns `(26, 42, 7)`. A positional argument in an optional slot can instead select a different overload. For example, `text.Split "," 2` supplies a count. Write `text.Split "," (options => Bcl.StringSplitOptions.TrimEntries)` to trim the results.
+This returns `(26, 42, 7)`. A positional argument in an optional slot can instead select a different overload. For example, `text.Split "," 2` supplies a count. Write `text.Split "," (options: Bcl.StringSplitOptions.TrimEntries)` to trim the results.
 
 Supported defaults include scalar and enum constants, null for option inputs and zero-initialized projected structs without an explicit parameterless constructor. Supply a named value if a metadata default cannot be represented.
 

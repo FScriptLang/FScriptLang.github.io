@@ -40,6 +40,17 @@ let formatAddress (address: {| City: string; Zip: int |})
   $"{address.City} ({name})"
 ```
 
+### Multiline named arguments
+
+Keep `(` with the first [named argument](functions.md#named-and-optional-arguments) and `)` with the last. Align the names as you would align map entries. A line break can replace a comma.
+
+```fsharp
+let scale x y (factor: int = 2) (offset: int = 0) = x * y * factor + offset
+let custom =
+    scale 3 4 (factor: 5
+               offset: 10)
+```
+
 ## 3) Pipeline with multiline lambda
 
 A lambda body can be placed on the next indented line inside call arguments.
