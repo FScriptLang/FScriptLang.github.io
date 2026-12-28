@@ -15,7 +15,6 @@ const sidebars: SidebarsConfig = {
       link: {type: 'doc', id: 'learn/language-tour'},
       items: [
         'language/values-and-bindings',
-        'language/resources',
         'language/string-interpolation',
         'language/functions',
         'language/indentation-and-layout',
@@ -28,6 +27,8 @@ const sidebars: SidebarsConfig = {
         'language/nested-records',
         'language/modules-imports-exports',
         'language/visibility',
+        'language/booking-report',
+        'language/resources',
       ],
     },
     {
@@ -69,7 +70,7 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: 'category',
-          label: 'Extend FScript',
+          label: 'FFI and Host Functions',
           link: {type: 'doc', id: 'advanced/extending-fscript'},
           items: [
             'embedding/register-externs',

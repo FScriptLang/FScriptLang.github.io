@@ -8,7 +8,7 @@ FScript is a functional scripting language for automation, standalone programs, 
 
 **Reading Next?** This manual includes changes under development. The CLI you install and the [playground](/sandbox) can lag behind it. Use the version selector for the released manual.
 
-For a first session, [run a script](./learn/quickstart.md), [learn the syntax](./learn/language-tour.md), then [choose a library function](./stdlib/overview.md).
+Follow one workshop from [a twelve-seat quote](./learn/quickstart.md) to [a batch of signups](./learn/language-tour.md) and [a tested report](./language/booking-report.md). In [Advanced](./advanced/overview.md), the organizer needs a deadline, a local start time and a way to reserve seats without overbooking.
 
 ## A small language for useful programs
 
@@ -44,7 +44,7 @@ Start with the interpreter. Later, choose compilation when performance or distri
 | [Language Tour](./learn/language-tour.md) | Write functions, model data, transform collections, and organize source files. |
 | [Interpreter](./interpreter/overview.md), [Compiler](./compiler/compilation.md), [Embedded](./embedding/overview.md) | Choose an execution mode and configure it for your project. |
 | [.NET Interop](./interop/overview.md) | Call framework and NuGet APIs, resolve overloads and manage disposable objects. |
-| [Advanced](./advanced/overview.md) | Extend FScript with typed APIs, coordinate concurrent work, and control permissions. |
+| [Advanced](./advanced/overview.md) | Decide when to use the standard library, a .NET import or a foreign function. Build a working reservation provider. |
 | [Samples](./examples/overview.md) | Practice with complete programs and progressively richer integrations. |
 
 The Standard Library and Reference sections are lookup material whenever you need an exact function signature, option, or syntax rule.

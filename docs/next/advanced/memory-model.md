@@ -36,6 +36,8 @@ own memory and execution limits. Script permissions do not impose a memory quota
 
 ## Immutable data can contain shared state
 
+In the [booking report](../language/booking-report.md), updating `Buyer.Email` leaves the original request intact. Now imagine reserving seats twice using the counts from two copies of a valid request. Both calls to the [booking provider](./extending-fscript.md) reach the same inventory. Copying a request neither snapshots the provider nor reverses an earlier hold. The lifetime of that state depends on the host that registered the function.
+
 A `let` binding cannot be reassigned. Ordinary records, lists, maps, tuples, and
 unions have immutable value semantics: an update produces another value and
 leaves the original unchanged. Implementations may share unchanged storage.

@@ -186,13 +186,14 @@ test('Actual manuals assemble the newcomer progression for Stable and Next', asy
   const tour = next.find(({label}) => label === 'Language Tour');
   assert.ok(tour.items.includes('language/resources'));
   assert.ok(tour.items.includes('language/nested-records'));
+  assert.ok(tour.items.includes('language/booking-report'));
   const interop = next.find(({label}) => label === '.NET Interop');
   assert.equal(interop.link.id, 'interop/overview');
   assert.deepEqual(interop.items, [
     'interop/packages', 'interop/calls', 'interop/types', 'interop/objects',
     'interop/async', 'interop/tools', 'interop/limitations',
   ]);
-  for (const id of [interop.link.id, ...interop.items, 'language/resources', 'language/nested-records']) {
+  for (const id of [interop.link.id, ...interop.items, 'language/resources', 'language/nested-records', 'language/booking-report']) {
     assert.equal(read('.generated/next/' + id + '.md'), read('docs/next/' + id + '.md'));
   }
   assert.ok(tour.items.every((id) => id.startsWith('language/') && id !== 'language/tasks-and-concurrency'));

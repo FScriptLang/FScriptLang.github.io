@@ -4,7 +4,7 @@ title: Run Your First Script
 slug: /learn/first-script
 ---
 
-Use the `fscript-start` folder from [installation](./editor-setup.md). You will write a small pricing calculation, run it, and let the type checker catch a mistake.
+Use the `fscript-start` folder from [installation](./editor-setup.md). Ada needs a price for twelve workshop seats. Start from the quickstart rule and give its result a name so you can inspect it. Then let the type checker catch a mistake.
 
 ## Write a function
 
@@ -39,7 +39,7 @@ The interpreter checks the source's types before running it and prints the final
 
 ## Change an input
 
-Change `quote 12` to `quote 3`, save, and run the same command. The result is `87` because three seats cost `29` each. Change it back to `quote 12` for the debugger walkthrough.
+Change `quote 12` to `quote 3`, save, and run the same command. The result is `87` because three seats cost `29` each. Now try `quote 9` and `quote 10`. Nine seats cost 261 and ten cost 190. The discount applies to the whole group. Change it back to `quote 12` for the debugger walkthrough.
 
 Try changing the discount threshold from `10` to `20`. Predict the result before running it, then restore the threshold to `10`.
 

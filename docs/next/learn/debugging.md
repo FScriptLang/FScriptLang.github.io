@@ -40,4 +40,4 @@ This pure example needs no permission grants or launch configuration. Custom lau
 
 **Checkpoint:** you can stop a script, inspect its inputs, and explain its result.
 
-**Next:** [Language Tour](./language-tour.md). Learn the building blocks that let you write larger scripts.
+Next, [compare two pricing policies and handle a whole signup form](./language-tour.md).

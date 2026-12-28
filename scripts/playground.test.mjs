@@ -31,13 +31,28 @@ test('The newcomer script runs as documented and catches the suggested type mist
 test('The published runtime evaluates the shared tour examples and the two-file program', () => {
   const tutorial = readFileSync(new URL('../docs/next/learn/language-tour.md', import.meta.url), 'utf8');
   const snippets = [...tutorial.matchAll(/```fsharp\n([\s\S]*?)\n```/g)].map((match) => match[1]);
-  const expected = ['"Total: 228"', '[7;9;11]', '"Answer: 4"', '(20, "team", 12, Some 19)', '"Total: 228"', '(Some 42, "Ada")'];
-  assert.equal(snippets.length, 8, 'Six single-file examples and a two-file program are present');
+  const expected = [
+    '"12 seats at 19 each cost 228."',
+    '[261;190;228]',
+    '[(9, 261, 261);(10, 190, 290);(11, 209, 319);(12, 228, 228)]',
+    '[12;3;10]',
+    '([228;87;190], 505)',
+    '("Ada: Choose a positive count", "Ada owes 228")',
+    '(Some "Ada", Some 228, None)',
+  ];
+  assert.equal(snippets.length, expected.length + 2);
   for (const [index, value] of expected.entries()) {
     assert.equal(fscript.formatValue(fscript.run(snippets[index])), value, `Tour example ${index + 1}`);
   }
-  const options = {rootDirectory: '/', entryFile: '/main.fss', sources: {'/prices.fss': snippets[6]}};
-  assert.equal(fscript.formatValue(fscript.run(snippets[7], options)), '228');
+  const [prices, main] = snippets.slice(-2);
+  const advanced = readFileSync(new URL('../docs/next/advanced/overview.md', import.meta.url), 'utf8');
+  assert.equal(advanced.match(/```fsharp\n([\s\S]*?)\n```/)[1], prices);
+  const options = {rootDirectory: '/', entryFile: '/main.fss', sources: {'/prices.fss': prices}};
+  const run = (source) => fscript.formatValue(fscript.run(source, options));
+  const requests = '["12"; "bad"; "3"; "0"; "10"]';
+  assert.equal(run(main), '([12;3;10], [228;87;190], 505)');
+  assert.equal(run(main.replace(requests, '["9"; "10"]')), '([9;10], [261;190], 451)');
+  assert.equal(run(main.replace(requests, '["bad"; "0"]')), '([], [], 0)');
 });
 
 test('The released interpreter inspects static export metadata without execution', () => {

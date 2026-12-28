@@ -71,6 +71,8 @@ also pauses its native caller, so its window may stop responding until you resum
 
 ## Inspect values safely
 
+In [reserve.fss](./extending-fscript.md), pause before the match and inspect `text`. Then step through the guard and observe which branch was selected. Avoid repeating `Booking.tryHold` to find out what it returned. Every successful call consumes seats, even if you discard its result.
+
 Call Stack shows FScript functions and logical tasks. Variables exposes
 parameters, locals, captures, and expandable collections. Host-managed values
 show their visible fields; hidden state is inaccessible.

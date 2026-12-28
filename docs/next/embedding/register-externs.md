@@ -6,6 +6,8 @@ slug: /embedding/register-externs
 
 Externs are host functions exposed to scripts. For concrete, synchronous F# handlers, use `HostFunctions.create` to derive the type scheme, arity, and value conversion from the handler's CLR signature.
 
+For a first project with a complete build and script, [reserve seats with an FFI function](../advanced/extending-fscript.md). Continue here to change the function signature, register it in an application or provide a compiled binding.
+
 ## Declare a typed handler
 
 ```fsharp
@@ -185,13 +187,14 @@ Providers accept either no parameters or one `HostContext` and return either `Ex
 Load an assembly explicitly:
 
 ```bash
-fscript --extern-assembly ./extensions/AppExterns.dll script.fss
+fscript --permissions Native --extern-assembly ./extensions/AppExterns.dll script.fss
 ```
 
 Or list it in a shared `fscript.toml`:
 
 ```toml
 [runtime]
+permissions = ["Native"]
 extern-assemblies = ["./extensions/AppExterns.dll"]
 ```
 
