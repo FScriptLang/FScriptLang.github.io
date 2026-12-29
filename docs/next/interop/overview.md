@@ -8,7 +8,7 @@ Use a direct import when a trusted script needs a .NET API. You can construct ob
 
 This experimental feature requires a matching Next build of the .NET CLI. The browser playground and JavaScript package have no CLR resolver.
 
-For a step-by-step introduction, [start with a framework type](../advanced/overview.md), manage a disposable object with `use` and load a NuGet library. For operations that need application-owned state, see [FFI and host functions](../advanced/extending-fscript.md).
+For a step-by-step introduction, [start with a framework type](../advanced/overview.md), close a reader explicitly and load a NuGet library. For operations that need application-owned state, see [FFI and host functions](../advanced/extending-fscript.md).
 
 ## Your first call
 
@@ -18,8 +18,9 @@ Save this as `scores.fss`.
 import dotnet::System.Text.Json as Json
 import dotnet::System.Linq as Linq
 
-use document = Json.JsonDocument.Parse "[41,42,43]"
+let document = Json.JsonDocument.Parse "[41,42,43]"
 let scores = [0;1;2] |> List.map (fun i -> document.RootElement[i].GetInt32())
+document.Dispose()
 Linq.Enumerable.Sum scores
 ```
 
@@ -29,7 +30,7 @@ Run it from the script directory.
 fscript --permissions Native scores.fss
 ```
 
-The result is `126`. The first import gives `System.Text.Json` a short, file-local name. `Parse` creates a document. The indexer reads one JSON element at a time, and `GetInt32()` returns an FScript `int`. LINQ accepts the resulting `int list`. The top-level [`use` binding](../language/resources.md) disposes the document after the result is computed.
+The result is `126`. The first import gives `System.Text.Json` a short, file-local name. `Parse` creates a document. The indexer reads one JSON element at a time, and `GetInt32()` returns an FScript `int`. LINQ accepts the resulting `int list`. Once `scores` contains independent integers, [close the document](../language/resources.md) before summing them.
 
 :::warning Only grant Native to trusted code
 Direct calls can read outside the script root, contact the network, start processes or terminate the host. Standard library filesystem and network checks do not constrain them. Review the script, imported files, manifest and packages first. Even a direct call to `Math.Abs` requires `Native` in the interpreter.

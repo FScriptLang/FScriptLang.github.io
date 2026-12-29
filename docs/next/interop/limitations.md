@@ -22,7 +22,7 @@ A visible type can have both supported and unsupported overloads. Check the exac
 | An overload remains ambiguous | Inspect the projected signatures. Two CLR integer widths can both appear as `int`. Choose a different API or a wrapper with a unique signature. |
 | A call returns an option | Match the result. A nullable input can also change the result type. |
 | A JSON lookup fails | `JsonElement` takes an integer array index. Use `element.GetProperty "name"` for an object property. |
-| A resource is already closed | Read the result inside the [`use` scope](../language/resources.md). Await dependent work before leaving. |
+| A resource is already closed | Read the result and await dependent work before [calling `Dispose()`](../language/resources.md). |
 | A method works in a script but fails in a published app | Check package assets, trimming and Native AOT compatibility on the deployment platform. |
 
 ## Boundaries to plan for

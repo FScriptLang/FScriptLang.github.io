@@ -183,7 +183,7 @@ shared host state, including refs, but adds no locks and is not a proof of safet
 
 An immutable binding can point to a mutable object. If two names refer to the same CLR class instance, both observe property changes made with `with`. Struct updates copy the value, but references inside the copy still point to the same objects. [Nested record updates](../language/type-declarations.md#nested-record-updates) rebuild the record path and leave unrelated fields shared. A record copy does not isolate a mutable class stored inside it.
 
-[Projected lists and maps](../interop/types.md) are snapshots. A snapshot of object references still shares the objects. FScript adds no synchronization to a shared CLR instance. Finish any tasks using it before leaving its [`use` scope](../language/resources.md). Disposal releases resources independently of garbage collection. Other aliases can still refer to the disposed instance.
+[Projected lists and maps](../interop/types.md) are snapshots. A snapshot of object references still shares the objects. FScript adds no synchronization to a shared CLR instance. Finish any tasks using it before [disposing it](../language/resources.md). Disposal releases resources independently of garbage collection. Other aliases can still refer to the disposed instance.
 
 ## FFI values and their .NET payloads
 
@@ -209,8 +209,7 @@ A .NET object remaining reachable does not guarantee that its file, socket,
 window, or native buffer is still usable. The provider must document ownership,
 explicit close/dispose operations, behavior after closing, and whether handles
 may be shared across tasks or used only on a particular thread. Ordinary `let` bindings schedule no disposal. For opaque handles, call the
-provider's cleanup API or keep ownership in the host. Scoped [`use`](../language/resources.md)
-requires a directly imported disposable CLR object.
+provider's cleanup API or keep ownership in the host.
 The .NET guidance on [unmanaged resource cleanup](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/unmanaged)
 explains why garbage collection alone is insufficient. Native allocation,
 pinning, and pointer validity remain the provider's responsibility.

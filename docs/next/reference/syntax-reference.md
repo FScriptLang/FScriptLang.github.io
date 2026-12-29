@@ -23,7 +23,7 @@ This page indexes the script syntax. Start with the [Language Tour](../learn/lan
 | `type Outcome<'a, 'err> = \| Found of 'a \| Failed of 'err` | Declare a generic union |
 | `type rec Name = ...` | Permit self-references in a record or union declaration |
 | `let name: Type = expr` | Check a top-level or local value against its annotation |
-| `use reader = IO.StringReader text` | [Dispose the resource](../language/resources.md) at normal scope exit |
+| `reader.Dispose()` | [Release a resource](../language/resources.md) after its last use |
 | `let add x (step: int = 1) = x + step` | Declare an optional parameter |
 | `scale 3 4 (factor: 5) (offset: 10)` | Give each [named argument](../language/functions.md#named-and-optional-arguments) its own parentheses |
 | `let name = expr` | Bind an immutable value |

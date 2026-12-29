@@ -55,7 +55,7 @@ let moved = { point with X = 10 }
 
 The receiver runs once. Each right-hand side runs just before its assignment in source order. A later expression can observe earlier writes through an alias. Earlier writes remain if a later setter fails. Only public writable instance properties qualify. Static, indexed, init-only and read-only assignments are rejected. Struct methods need readonly metadata.
 
-For disposable objects choose [`use` or explicit disposal](../language/resources.md). Avoid sharing mutable objects across tasks without a thread-safety guarantee from the library.
+For disposable objects plan [explicit cleanup](../language/resources.md). Avoid sharing mutable objects across tasks without a thread-safety guarantee from the library.
 
 ## Closed types and interfaces
 
@@ -76,14 +76,33 @@ Give a generic class or interface all its type arguments. Arguments can be suppo
 
 An interface or abstract class can be the declared type of a result. Its members dispatch to the implementation. Construct a concrete class or use a factory such as `Encoding.UTF8`. In the example, `CultureInfo` satisfies `IFormatProvider` at the imported call. This preserves object identity. FScript function parameters and annotations still require exact types. There is no general downcast or implicit boxing.
 
+## Explicit interface members
+
+A library can expose a member only through a public interface. FScript discovers supported methods, properties and indexers on the concrete object, including these explicit implementations. A visible FScript extension takes priority, followed by applicable public members on the concrete type.
+
+If two interfaces offer the same call, the error lists their names. Select the contract directly by putting the receiver first. For example, the following call selects `IDisposable` even if a script defines a `Dispose` extension.
+
+```fsharp
+import dotnet::System as Bcl
+import dotnet::System.IO as IO
+
+let stream = IO.MemoryStream()
+Bcl.IDisposable.Dispose stream
+stream.CanRead  // false
+```
+
+For a method with inputs, pass them after the receiver, as in `Lib.IPrinter.Print printer "hello"`. This also works for reading a property with `Lib.IPrinter.Name printer`. For indexers use brackets on a receiver of the intended interface type.
+
 ## Reading an indexer
 
 ```fsharp
 import dotnet::System.Text.Json as Json
 
-use document = Json.JsonDocument.Parse "{\"scores\":[41,42]}"
+let document = Json.JsonDocument.Parse "{\"scores\":[41,42]}"
 let scores = document.RootElement.GetProperty "scores"
-scores[1].GetInt32()
+let score = scores[1].GetInt32()
+document.Dispose()
+score
 ```
 
 This returns `42`. `GetProperty` finds the array by name. The integer index then selects a public, single-argument getter on its default indexed property. The getter determines the result type. Both a missing JSON property and an out-of-range position cause the script to fail. [FScript list and map lookups](../language/collections.md) still return options. Index assignment, multiple keys in a single bracket and explicit accessor calls are unsupported.

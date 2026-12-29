@@ -82,7 +82,7 @@ The result is `(2027, 2, 24)`. Try changing the year to 2028. The deadline moves
 
 When several signatures share a name, FScript uses the argument types to select an overload before execution. See [call resolution](../interop/calls.md) for ambiguous calls and [type conversions](../interop/types.md) for the values that can cross this boundary.
 
-## 3. Manage a disposable object with `use`
+## 3. Close a reader after extracting the line
 
 `DateOnly` is a value you can keep or discard. Other APIs return objects that need to be closed. A .NET `StringReader` demonstrates this lifetime without requiring a file. The function below reads and prices the first line of its input. Save `read.fss`.
 
@@ -91,8 +91,10 @@ import "prices.fss" as Prices
 import dotnet::System.IO as IO
 
 let firstQuote text =
-    use reader = IO.StringReader text
-    match reader.ReadLine() with
+    let reader = IO.StringReader text
+    let line = reader.ReadLine()
+    reader.Dispose()
+    match line with
     | None -> None
     | Some line -> Prices.trySeats line |> Option.map Prices.quote
 
@@ -101,7 +103,7 @@ let firstQuote text =
 
 Run `fscript --permissions Native read.fss` to get `(Some 228, None)`. The first call reads only `12`. The second reaches the end immediately. `ReadLine()` can return .NET `null`, which arrives here as `None`. A blank line would be `Some ""` and fail later in `trySeats`.
 
-`use` binds the reader like `let` and calls `Dispose()` on normal exit from `firstQuote`, including the `None` branch. Return the computed price while the reader is still in scope. Use `let` when the caller owns the object or you need to call `Dispose()` explicitly. See [resource lifetimes](../language/resources.md) for failure and asynchronous work.
+The function owns the reader and closes it before matching the result. Both branches use only the saved line. See [resource lifetimes](../language/resources.md) for a reusable helper and guidance on failures and asynchronous work.
 
 ## 4. Import a NuGet library
 

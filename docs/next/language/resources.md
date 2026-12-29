@@ -1,12 +1,12 @@
 ---
 id: resources
-title: Managing resources with use
+title: Managing resources
 slug: /language/resources
 ---
 
-Use `use` when a block owns a disposable .NET object. Choose `let` when cleanup belongs to the caller or when you need to close the object at a particular point. Both bindings are immutable.
+A `let` binding gives a resource a name. The owner decides when to close it. When you create a disposable .NET object, call `Dispose()` after the last operation that needs it. If a function returns the open object, document that its caller owns it.
 
-## Keep the resource inside the block
+## Read the result before closing
 
 Save this as `read.fss` and run `fscript --permissions Native read.fss` with a trusted [direct .NET import](../interop/overview.md).
 
@@ -14,33 +14,33 @@ Save this as `read.fss` and run `fscript --permissions Native read.fss` with a t
 import dotnet::System.IO as IO
 
 let firstLine (text: string) =
-    use reader: IO.StringReader = IO.StringReader text
-    reader.ReadLine()
+    let reader = IO.StringReader text
+    let line = reader.ReadLine()
+    reader.Dispose()
+    line
 
 (firstLine "red\nblue", firstLine "")
 ```
 
-This returns `(Some "red", None)`. Each call creates one reader, evaluates the final expression, saves the result, calls `IDisposable.Dispose()` and then returns the saved result. The string remains valid after disposal.
+This returns `(Some "red", None)`. Both results are independent of the reader. A JSON element backed by a document still needs its document, so extract the data before closing the document.
 
-A local `use` covers the remaining statements of its indented block. End the block with an expression, using `()` for a unit result. A top-level `use` lasts through the file's final expression. Write `use name = expression`, add a type annotation as above, or use `use _ = expression` when only the lifetime matters. The initializer can be an indented block.
+## Share a pattern with a function
 
-## Close dependent resources first
+If several operations need the same setup and cleanup, pass the work as a function. The helper owns the reader. The callback borrows it for the duration of the call.
 
 ```fsharp
 import dotnet::System.IO as IO
 
-let write (data: IO.MemoryStream) =
-    use stream = data
-    use writer = IO.StreamWriter stream
-    writer.Write "ok"
-    stream.Length
+let withReader (text: string) action =
+    let reader = IO.StringReader text
+    let result = action reader
+    reader.Dispose()
+    result
 
-let data = IO.MemoryStream()
-let during = write data
-(during, data.CanRead, data.ToArray())
+withReader "red\nblue" (fun (reader: IO.StringReader) -> reader.ReadLine())
 ```
 
-This returns `(0, false, [111;107])`. The length was read while the writer still buffered the text. Cleanup runs in reverse order, so the writer flushes before the stream's scheduled disposal. The caller's `data` refers to that same stream. The function took responsibility for closing it.
+This returns `Some "red"`. Keep dependent work inside the callback, including any [awaits](../interop/async.md). Returning a closure that reads from `reader` would leave it pointing at a closed object.
 
 ## Control the lifetime explicitly
 
@@ -54,11 +54,11 @@ stream.Dispose()
 (before, alias.CanRead)
 ```
 
-This returns `(true, false)`. A `let` binding schedules no cleanup. Calling `Dispose()` manually inside a `use` scope still leaves the automatic call scheduled. Shadowing the name or defining a `Dispose` extension also leaves the original cleanup in place.
+This returns `(true, false)`. Both names refer to the same object. Assigning another name, copying a containing record or passing the object to a function does not give it a separate lifetime.
 
-## Lifetime limits
+## Know who closes what
 
-- The static type must implement `IDisposable`. Match an option or await a task first. Objects implementing both disposal interfaces use synchronous disposal. Async-only disposal is unsupported.
-- Returning an alias, a closure or a JSON element backed by a document does not keep the resource open. Extract independent values inside the block.
-- Await work that depends on the resource before leaving its scope. See [async calls](../interop/async.md).
-- Cleanup runs on normal completion. FScript is fail-fast. If acquisition, evaluation or disposal fails, pending cleanup is not guaranteed. Keep ownership in the host when failure-time cleanup is essential.
+- Check whether a wrapper owns the underlying resource. For example, disposing a default `StreamWriter` flushes the buffer and closes its stream.
+- When a .NET class implements `IDisposable` explicitly, `stream.Dispose()` still works. To select the interface directly, import `System` as `Bcl` and call `Bcl.IDisposable.Dispose stream`. See [interface members](../interop/objects.md#explicit-interface-members).
+- FScript does not track ownership or prevent repeated disposal. Async-only disposal is unsupported.
+- Execution stops on failure. A later `Dispose()` call may never run, even inside a helper. Keep ownership in the host or an [FFI function](../advanced/extending-fscript.md) when cleanup must run on failure.

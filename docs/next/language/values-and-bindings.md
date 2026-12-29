@@ -8,7 +8,7 @@ A script computes values and gives them names with `let`. This chapter introduce
 
 Use `let private` to keep a top-level name inside its file. See [Visibility](./visibility).
 
-For a disposable .NET object, [`use`](./resources.md) schedules cleanup at the end of the block. An ordinary `let` leaves the lifetime to you.
+For a disposable .NET object, [call `Dispose()`](./resources.md) when the owner is finished with it.
 
 ## Primitive values
 
