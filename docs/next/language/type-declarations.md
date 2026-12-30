@@ -158,6 +158,70 @@ type rec Tree =
 
 A recursive generic type refers to itself with its declared parameters in order, as in `type rec Chain<'item> = { Value: 'item; Next: Chain<'item> option }`.
 
+## Mutually recursive types
+
+Suppose you want to represent `sum(6, 7)` and nested calls such as
+`sum(product(6, 7), 1)`. An expression can be a function call, and a call
+contains a list of expressions. Neither type can be described on its own.
+
+Start with `type rec`, then introduce the second type with `and` aligned
+with `type`. Both names are available throughout the group.
+
+```fsharp
+type rec Expr =
+    | Number of int
+    | Call of Invocation
+and Invocation =
+    { Name: string
+      Arguments: Expr list }
+
+let product = Call { Name = "product"; Arguments = [Number 6; Number 7] }
+let expression = Call { Name = "sum"; Arguments = [product; Number 1] }
+
+let rec countNumbers (expr: Expr) =
+    match expr with
+    | Number _ -> 1
+    | Call invocation ->
+        invocation.Arguments
+        |> List.fold (fun total item -> total + countNumbers item) 0
+
+countNumbers expression
+```
+
+The result is `3`. The two numbers in the product and the final `1` each
+count once. A `Number` ends a branch, so the value is finite even though
+the type definitions refer back to each other.
+
+Add more `and` declarations to mix records and unions in the same group.
+Two separate `type rec` declarations cannot refer back to each other.
+To keep the whole group local to a file, start with `type rec private`.
+
+The usual [JSON rules](../stdlib/json.md) still apply. Mutually recursive
+records can round-trip through JSON when their fields are supported. A union
+value such as `Call` makes `Json.serialize` return `None`.
+
+### Generic groups
+
+Each type declares its own parameters. Pass them unchanged and in the
+same order along a recursive path.
+
+```fsharp
+type rec Tree<'a> = | Leaf of 'a | Branch of BranchData<'a>
+and BranchData<'item> = { Label: string; Children: Tree<'item> list }
+
+let tree: Tree<int> =
+    Branch { Label = "scores"; Children = [Leaf 21; Leaf 42] }
+
+match tree with
+| Branch { Children = Leaf n :: _ } -> n
+| _ -> 0
+```
+
+This returns `21`. The parameter names can differ. The children of a
+`Tree<int>` are themselves trees of integers. Writing `Tree<'item list>`
+inside `BranchData` would change the element type at every level and is
+rejected.
+
 ## Using declared types
 
 ```fsharp
