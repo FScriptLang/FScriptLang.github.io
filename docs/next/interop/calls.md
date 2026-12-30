@@ -27,6 +27,35 @@ The result is `("daily.json", 8, [2;0;3])`. `Pow` still needs its exponent. The 
 4. **Compare like signatures.** For identical projected inputs, fewer collection adaptations win first, then fewer numeric conversions, then fewer nullable lifts. This favors an array over a generic list when both accept the same script list. Next come fewer inserted defaults, a method without output parameters, then a non-generic method.
 5. **Resolve or report ambiguity.** A partial call can prefer the shorter matching prefix if the extra parameters are unconstrained. If equally good candidates remain, add type information or select another API. Runtime values and reflection order never break a tie. A failed conversion does not retry another overload.
 
+## Read-only span overloads
+
+Some libraries offer two ways to read the same input. One overload takes an
+array or string. Another takes a `ReadOnlySpan<T>`, a temporary view of the data.
+Pass an ordinary list or string in FScript.
+
+```fsharp
+import dotnet::System.IO as IO
+
+let parts = ["archive"; "daily.json"]
+let path = IO.Path.Combine parts
+IO.Path.IsPathFullyQualified path
+```
+
+The result is `false`. FScript first resolves the call using the ordinary
+overloads. If exactly one matching overload replaces one or more `T[]` inputs
+with `ReadOnlySpan<T>`, or `string` with `ReadOnlySpan<char>`, FScript selects it.
+The other types, names, order, defaults, return type and generic constraints
+must agree. Nullable and optional inputs keep their original representation.
+
+This rule also applies to NuGet libraries. If the overloads behave differently,
+you get the span overload's behavior in both interpreted and compiled scripts.
+Compiled code can reuse list storage when the element representation matches.
+For example, an `int list` can supply a span of `Int64` directly. A span of
+`Byte` still requires a checked conversion.
+
+A method that **only** accepts a span is unavailable. You cannot store, return
+or mutate a span in FScript.
+
 ## When an extension shares a CLR name
 
 ```fsharp

@@ -27,7 +27,7 @@ A visible type can have both supported and unsupported overloads. Check the exac
 
 ## Boundaries to plan for
 
-- **Types.** General-purpose generic structs, open types, arbitrary nested types, `System.Object` boxing, `Char`, `Decimal`, spans, pointers and byref-like types have no general projection. Nested public enums are supported. FScript cannot derive a CLR class or implement an interface.
+- **Types.** General-purpose generic structs, open types, arbitrary nested types, `System.Object` boxing, `Char`, `Decimal`, spans, pointers and byref-like types have no general projection. [Paired read-only span overloads](./calls.md#read-only-span-overloads) can receive ordinary lists and strings. Nested public enums are supported. FScript cannot derive a CLR class or implement an interface.
 - **Parameters.** Only pure output references on methods become results. `ref`, explicit `in` references, by-reference returns and by-reference constructor parameters are excluded. Pass an explicit list for a parameter array.
 - **State.** There is no index assignment, event subscription, arbitrary field access or automatic lifetime extension. Some struct methods lack the readonly metadata required for safe calls.
 - **Collections.** Use finite sequences. Multidimensional arrays, conflicting enumerable element types, recursive collection shapes and arbitrary dictionary key types are unsupported.
