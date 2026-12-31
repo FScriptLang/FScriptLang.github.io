@@ -6,9 +6,30 @@ slug: /language/tasks-and-concurrency
 
 Use tasks after you are comfortable with functions and your execution mode. Tasks let independent operations run concurrently and let you coordinate their results.
 
+To await [imported .NET APIs](../interop/async.md) in the interpreter, grant both `Native` and `Threading`. Await work that depends on a [scoped resource](./resources.md) before the scope ends.
+
 For interpreted CLI examples, grant `Threading`: `fscript --permissions Threading work.fss`. Examples that also call `Console.writeLine` need `IO,Threading`. An embedded .NET host must expose the task APIs and grant the same capabilities. Compiled programs use OS permissions. See [Permissions and Safety](../advanced/permissions-and-safety.md).
 
 The CLI enables the `Task` functions by default. An embedding host can choose which functions to expose.
+
+## Quote two sessions independently
+
+Save `parallel.fss` beside [prices.fss](../learn/language-tour.md#8-split-a-program-into-modules). The morning and afternoon groups use the same pricing rule. Neither group needs the other’s result.
+
+```fsharp
+import "prices.fss" as Prices
+
+let total seats =
+    seats |> List.map Prices.quote |> List.fold (fun acc price -> acc + price) 0
+
+let morning = Task.spawn (fun () -> total [12;3])
+let afternoon = Task.spawn (fun () -> total [10])
+Task.await morning + Task.await afternoon
+```
+
+Run `fscript --no-config --permissions Threading parallel.fss`. Both tasks are started before we wait for either. The morning total is `315` and the afternoon total is `190`. Adding them gives `505` whichever finishes first. `--no-config` keeps the [reservation provider](../advanced/extending-fscript.md) out of this run.
+
+These sums are small enough that scheduling work can cost more than doing it directly. The useful question is whether the work can finish in any order. If two people compete for the last seats, the provider’s lock prevents overbooking, but either caller might get the lock first. Process holds in arrival order when that order matters. See [task sharing analysis](../learn/task-sharing-analysis.md) for what a task captures.
 
 ## Task type
 

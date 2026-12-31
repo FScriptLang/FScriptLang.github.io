@@ -1,18 +1,16 @@
 ---
 id: stdlib-fscript
-title: FScript Module
+title: FScript
 slug: /stdlib/fscript
 ---
 
 `FScript.exec` runs a `.fss` file asynchronously in a fresh interpreter environment and returns an `FScriptResult task`. The caller requires **Threading**. Loading the child source and its imports does **not** require IO: execution itself authorizes these source reads within the sandbox.
 
+Save `"done"` as the entire contents of `jobs/child.fss` and the following code as `parent.fss` alongside the `jobs` directory. Run `fscript --permissions Threading,IO parent.fss`. The parent uses `IO` for console output. The child needs no grants.
+
 ```fscript
-let options = {
-  FScript.defaults with
-    rootDirectory = Some "jobs"
-    permissions = Some []
-    timeoutMilliseconds = Some 5000
-}
+let options =
+  { FScript.defaults with rootDirectory = Some "jobs"; permissions = Some []; timeoutMilliseconds = Some 5000 }
 match FScript.exec "jobs/child.fss" ["argument"] options |> Task.await with
 | FScriptResult.Completed result -> Console.writeLine result.value
 | FScriptResult.Failed error -> Console.writeLine error.message
@@ -20,12 +18,13 @@ match FScript.exec "jobs/child.fss" ["argument"] options |> Task.await with
 
 ## API
 
-```fscript
-type FScriptOptions = {
-  rootDirectory: string option
-  permissions: string list option
-  timeoutMilliseconds: int option
-}
+These types are supplied by the runtime. Use their existing names in scripts.
+
+```text
+type FScriptOptions =
+  { rootDirectory: string option
+    permissions: string list option
+    timeoutMilliseconds: int option }
 type FScriptResult =
   | Completed of { value: string; exitCode: int }
   | Failed of { message: string }

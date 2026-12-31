@@ -24,7 +24,7 @@ Defaults below are shipped by the extension. Resource settings resolve in the ow
 
 `fscript.server.logLevel` accepts `error`, `warn`, `info`, or `debug`. `fscript.config` is a manifest path, not an executable. A nonempty setting overrides persisted UI selection; clear it to use the selection command again.
 
-Workspace trust is required for REPL execution and configured providers. Workspace-defined CLI/server/REPL settings are restricted in untrusted workspaces. Default static analysis remains available. The REPL commands do not forward the selected manifest; execute the CLI with `--config` to use that environment.
+Workspace trust is required for REPL execution and configured providers. Workspace-defined CLI/server/REPL settings are restricted in untrusted workspaces. Default static analysis remains available. For [direct .NET imports](../interop/tools.md), use matching versions of the extension, server and CLI.
 
 ## Commands
 
@@ -56,7 +56,9 @@ Server installation happens on the extension host, including remote development 
 
 ## Run a script with its selected environment
 
-**FScript: Run Current Script** saves the active file and starts a fresh CLI process using that document's workspace-folder configuration selection (including explicit none, setting overrides, and missing selected paths). It requires workspace trust and a saved file. The command uses `fscript.cli.path` when configured, otherwise `fscript` from PATH. Arguments are passed directly without shell interpolation. Imports resolve through normal CLI file loading; CLI root defaults apply. With no selected editor environment, the command passes `--no-config` so CLI discovery cannot override the editor’s default or explicit-none choice. REPL execution commands remain separate and do not forward configuration. Automatic REPL launch passes `--no-config` to preserve its default environment; custom REPL commands execute exactly as configured.
+**FScript: Run Current Script** saves the active file and starts a fresh CLI process using that document's workspace-folder configuration selection (including explicit none, setting overrides, and missing selected paths). It requires workspace trust and a saved file. The command uses `fscript.cli.path` when configured, otherwise `fscript` from PATH. Arguments are passed directly without shell interpolation. Imports resolve through normal CLI file loading; CLI root defaults apply. With no selected editor environment, the command passes `--no-config` so CLI discovery cannot override the editor’s default or explicit-none choice.
+
+Open the automatic REPL from a script to use its selected environment. Each working directory, CLI and manifest combination gets its own terminal. Close it to reload changes to the manifest. Custom REPL commands execute exactly as configured.
 
 ## Debugger
 

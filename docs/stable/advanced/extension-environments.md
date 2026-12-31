@@ -6,6 +6,8 @@ slug: /advanced/extension-environments
 
 Use this guide after [extending FScript](./extending-fscript.md) when the editor must understand functions and types provided by your .NET libraries. Ordinary scripts need only the [basic editor setup](../learn/editor-setup.md).
 
+For a regular .NET package, follow [NuGet libraries](../interop/packages.md). Select the same manifest for [completion, debugging and the REPL](../interop/tools.md).
+
 ## Configure providers
 
 For functions supplied by a .NET assembly, add a workspace environment manifest:

@@ -6,9 +6,15 @@ slug: /
 
 FScript is a functional scripting language for automation, standalone programs, and application rules. It is statically typed and supports type inference. You can usually omit type annotations, and FScript checks your code before it runs.
 
+This manual covers FScript 0.99.0. See [What’s New](./whats-new.md) for the release notes.
+
+Start with the [Quickstart](./learn/quickstart.md) to run a function and inspect its result. The [Language Tour](./learn/language-tour.md) develops that function into a module that validates input and processes a batch of requests. Then [test the module and generate a report](./language/booking-report.md).
+
+[Advanced](./advanced/overview.md) explains how to choose between the standard library, direct .NET and NuGet imports, and functions supplied by a host application.
+
 ## A small language for useful programs
 
-FScript programs are built from expressions, immutable values, and functions. Records describe data, unions model alternatives, and pattern matching makes each case explicit. Lists, maps, and options help you transform collections and handle missing values.
+FScript programs are built from expressions and functions. Bindings are immutable. Records describe data, unions model alternatives, and pattern matching makes each case explicit. Lists, maps, and options help you transform collections and handle missing values.
 
 ```fsharp
 let quote seats =
@@ -39,7 +45,8 @@ Start with the interpreter. Later, choose compilation when performance or distri
 | [Quickstart](./learn/quickstart.md) | Install FScript and VS Code, run a script, set a breakpoint, and inspect values. |
 | [Language Tour](./learn/language-tour.md) | Write functions, model data, transform collections, and organize source files. |
 | [Interpreter](./interpreter/overview.md), [Compiler](./compiler/compilation.md), [Embedded](./embedding/overview.md) | Choose an execution mode and configure it for your project. |
-| [Advanced](./advanced/overview.md) | Extend FScript with typed APIs, coordinate concurrent work, and control permissions. |
+| [.NET Interop](./interop/overview.md) | Call framework and NuGet APIs, resolve overloads and manage disposable objects. |
+| [Advanced](./advanced/overview.md) | Decide when to use the standard library, a .NET import or a foreign function. Build a working reservation provider. |
 | [Samples](./examples/overview.md) | Practice with complete programs and progressively richer integrations. |
 
 The Standard Library and Reference sections are lookup material whenever you need an exact function signature, option, or syntax rule.

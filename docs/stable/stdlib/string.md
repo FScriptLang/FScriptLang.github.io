@@ -1,10 +1,14 @@
 ---
 id: stdlib-string
-title: String Module
+title: String
 slug: /stdlib/string
 ---
 
-**Hosted interpreter permissions:** Every function and value on this page requires no host permissions. Higher-order functions still enforce the requirements of their callbacks. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+These operations need no grants. Callbacks still require their own permissions in the CLI and embedded interpreters. See [Host permissions](../embedding/host-permissions).
+
+To put values into a message, see [String Interpolation](../language/string-interpolation.md). Use `String.concat` to join a list of strings with a separator.
 
 ## `String.replace : string -> string -> string -> string`
 

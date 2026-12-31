@@ -6,6 +6,10 @@ slug: /language/imports-exports
 
 Use imports to split script code into files. Use exports to define the entry points an embedding application may call. These solve different problems: imported bindings do not need an export modifier.
 
+## Import a .NET namespace
+
+`import dotnet::System.IO as IO` selects a framework namespace. `import nuget::NodaTime as Time` selects a namespace from a [configured library](../interop/packages.md). Use one alias per namespace and import each subnamespace separately. These aliases share the same scope as file aliases. See [.NET Interop](../interop/overview.md) for permissions and available APIs.
+
 ## Put helpers in another file
 
 Create `shared/math.fss`:
@@ -34,6 +38,10 @@ Run `fscript main.fss`. The alias is explicit: `Math.double` is available, while
 - Diagnostics include the imported source's filename and location.
 
 The CLI supports imports in file mode. Stdin and REPL submissions do not resolve file imports. Embedding hosts can provide a resolver for memory, database, or file-backed sources; see [Resolver and Includes](../embedding/resolver-and-includes).
+
+## Keep details private
+
+Top-level declarations are public by default. Use `let private` for helpers, `type private` for internal types, or `private` on individual record fields. See [Visibility](./visibility) for the rules and a two-file example.
 
 ## Export an application contract
 
@@ -70,6 +78,4 @@ let export = 42
 
 .NET hosts read `loaded.Exports`, or inspect metadata without executing the script with `ScriptHost.inspectSourceWithRegistration`. See [Embedding](../embedding/overview.md).
 
-**Checkpoint:** you can organize a typed, multi-file script. This completes the core language chapters.
-
-**Next:** [Interpreter](../interpreter/overview.md) for everyday execution, then Compiler and Embedded for other ways to run your code. Runtime concurrency and custom APIs are covered afterward in [Advanced](../advanced/overview.md).
+Continue to [Visibility](./visibility) to control which parts of a module callers can use.

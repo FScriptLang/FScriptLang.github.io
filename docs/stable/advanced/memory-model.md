@@ -5,7 +5,7 @@ slug: /advanced/memory-model
 ---
 
 FScript bindings and ordinary data are immutable, but a program can still share
-mutable state through `Ref` and foreign-function interfaces (FFI). This page
+mutable state through `Ref`, imported .NET objects and foreign-function interfaces (FFI). This page
 explains what stays alive, what is shared, and what to expect when tasks or .NET
 libraries use the same values.
 
@@ -35,6 +35,8 @@ Long-running hosts should manage retained script/session state and apply their
 own memory and execution limits. Script permissions do not impose a memory quota.
 
 ## Immutable data can contain shared state
+
+In the [booking report](../language/booking-report.md), updating `Buyer.Email` leaves the original request intact. Now imagine reserving seats twice using the counts from two copies of a valid request. Both calls to the [booking provider](./extending-fscript.md) reach the same inventory. Copying a request neither snapshots the provider nor reverses an earlier hold. The lifetime of that state depends on the host that registered the function.
 
 A `let` binding cannot be reassigned. Ordinary records, lists, maps, tuples, and
 unions have immutable value semantics: an update produces another value and
@@ -98,7 +100,41 @@ Use a [Mailbox](../stdlib/mailbox.md) to serialize state changes, or a provider 
 that implements and documents suitable locking or atomic operations. See the
 [Ref reference](../stdlib/ref.md) for availability and signatures.
 
+### Capturing a reference in a closure
+
+Each call to `makeCounter` creates a fresh reference. The returned function keeps it alive. In the .NET CLI, run this script without any additional permissions.
+
+```fsharp
+let makeCounter () =
+  let n = Ref.create 0
+  fun () ->
+    Ref.set (Ref.get n + 1) n
+    Ref.get n
+
+let next = makeCounter ()
+let again = next
+let other = makeCounter ()
+let first = next ()
+let second = again ()
+(first, second, other ()) // (1, 2, 1)
+```
+
+`again` and `next` call the same closure. On the same thread a later read observes the latest write to that cell. `other` closes over its own cell.
+
 ## Tasks share values, not copies
+
+When possible, return a result from each worker and combine the results after waiting. Run this example with `fscript --permissions Threading example.fss`.
+
+```fsharp
+let subtotal values = List.fold (fun total n -> total + n) 0 values
+let left = Task.spawn (fun () -> subtotal [1; 2])
+let right = Task.spawn (fun () -> subtotal [3; 4])
+let a = Task.await left
+let b = Task.await right
+a + b // 10
+```
+
+Each worker computes an independent subtotal. The caller adds the two results without sharing a counter.
 
 `Task.spawn` executes a closure concurrently on the .NET thread pool. Captured
 values are not isolated snapshots: captured references and opaque host resources
@@ -143,6 +179,12 @@ operations; it does not certify thread safety. Optional
 [task-sharing analysis](../learn/task-sharing-analysis.md) warns about potentially
 shared host state, including refs, but adds no locks and is not a proof of safety.
 
+## Imported .NET objects and disposal
+
+An immutable binding can point to a mutable object. If two names refer to the same CLR class instance, both observe property changes made with `with`. Struct updates copy the value, but references inside the copy still point to the same objects. [Nested record updates](../language/type-declarations.md#nested-record-updates) rebuild the record path and leave unrelated fields shared. A record copy does not isolate a mutable class stored inside it.
+
+[Projected lists and maps](../interop/types.md) are snapshots. A snapshot of object references still shares the objects. FScript adds no synchronization to a shared CLR instance. Finish any tasks using it before [disposing it](../language/resources.md). Disposal releases resources independently of garbage collection. Other aliases can still refer to the disposed instance.
+
 ## FFI values and their .NET payloads
 
 FFI is an explicit typed bridge, not unrestricted access to arbitrary CLR objects
@@ -166,10 +208,8 @@ test for whether two handles own the same external resource. See
 A .NET object remaining reachable does not guarantee that its file, socket,
 window, or native buffer is still usable. The provider must document ownership,
 explicit close/dispose operations, behavior after closing, and whether handles
-may be shared across tasks or used only on a particular thread. FScript does not
-automatically call `IDisposable.Dispose` when a binding leaves scope and has no
-general script-level disposal protocol. For timely cleanup, use the provider's
-API or keep resource ownership in the host, with cleanup that also runs on errors.
+may be shared across tasks or used only on a particular thread. Ordinary `let` bindings schedule no disposal. For opaque handles, call the
+provider's cleanup API or keep ownership in the host.
 The .NET guidance on [unmanaged resource cleanup](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/unmanaged)
 explains why garbage collection alone is insufficient. Native allocation,
 pinning, and pointer validity remain the provider's responsibility.

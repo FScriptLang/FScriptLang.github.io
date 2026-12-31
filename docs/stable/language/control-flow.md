@@ -44,7 +44,7 @@ Cases are tested in order. A `when` guard can refine a pattern. The type checker
 
 ## Conditional evaluation
 
-Use `if` when an expression must run only in one branch. `&&` and `||` evaluate both operands; they are not short-circuit guards.
+`&&` stops when the left side is false. `||` stops when it is true. For example, `n > 0 && 100 / n > 1` skips the division when `n` is zero. [Bitwise operators](../reference/syntax-reference.md#operators) evaluate both operands.
 
 ```fsharp
 let divide numerator denominator =

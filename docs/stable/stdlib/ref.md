@@ -1,10 +1,10 @@
 ---
 id: stdlib-ref
-title: Ref Module
+title: Ref
 slug: /stdlib/ref
 ---
 
-`Ref<'t>` holds a value that can be replaced. Bindings remain immutable: several bindings can refer to the same reference, and all of them observe its current contents.
+`Ref<'t>` holds a value that can be replaced. Several bindings can refer to the same cell and observe its current contents. Use a cell when two functions need to share state. See the [memory model](../advanced/memory-model.md#ref-is-a-shared-cell).
 
 The CLI enables Ref by default for script execution and compilation to .NET and C#. Embedding hosts register it through `FScript.Runtime.Registry.registration`. All three functions require [no host permissions](../embedding/host-permissions). Ref is not available in the browser playground or the core JavaScript runtime.
 

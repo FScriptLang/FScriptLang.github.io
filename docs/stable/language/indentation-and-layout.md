@@ -40,6 +40,20 @@ let formatAddress (address: {| City: string; Zip: int |})
   $"{address.City} ({name})"
 ```
 
+### Multiline named arguments
+
+Put each [named argument](functions.md#named-and-optional-arguments) in its own parentheses. On longer calls, indent the arguments under the function and align the opening parentheses.
+
+```fsharp
+let greet name (prefix: string = "Hello") = $"{prefix} {name}"
+let greeting =
+    greet
+        (prefix: "Bonjour")
+        (name: "Ada")
+```
+
+This reads the same as `greet (prefix: "Bonjour") (name: "Ada")` and returns `"Bonjour Ada"`.
+
 ## 3) Pipeline with multiline lambda
 
 A lambda body can be placed on the next indented line inside call arguments.
@@ -69,7 +83,7 @@ let label value =
 
 ```fsharp
 type Person = { Name: string; Age: int }
-let person = { Name = "Ada"; Age = 37 }
+let person = { Name = "J. Chen"; Age = 37 }
 let ports = { ["http"] = 80; ["https"] = 443 }
 ```
 
@@ -80,7 +94,7 @@ Closing `}` stays on the line of the last field/entry.
 
 ```fsharp
 type Person = { Name: string; Age: int }
-let person = { Name = "Ada"
+let person = { Name = "J. Chen"
                Age = 37 }
 
 let ports = { ["http"] = 80

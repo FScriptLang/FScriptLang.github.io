@@ -4,7 +4,11 @@ title: Values and Bindings
 slug: /language/values-and-bindings
 ---
 
-A script computes values and gives them names with `let`. This chapter introduces the building blocks used by every later example. Run the examples with FScript 0.98.0 or later, or use the browser playground. Final expression values are enough to explore the language without console I/O.
+A script computes values and gives them names with `let`. This chapter introduces the building blocks used by every later example. Final expression values are enough to explore the language without console I/O.
+
+Use `let private` to keep a top-level name inside its file. See [Visibility](./visibility).
+
+For a disposable .NET object, [call `Dispose()`](./resources.md) when the owner is finished with it.
 
 ## Primitive values
 
@@ -49,14 +53,14 @@ $"total={total}"
 
 ## Immutable bindings
 
-Bindings cannot be assigned a new value. Name the next state instead:
+An ordinary binding keeps its original value. To retain both states, give each one a name.
 
 ```fsharp
 let original = 40
 let updated = original + 2
 ```
 
-This leaves `original` equal to `40`. Records and collections also use immutable updates; see [Collections](./collections).
+This leaves `original` equal to `40`. Lists and maps also use immutable updates.
 
 ## Unit and effects
 
@@ -68,4 +72,4 @@ This leaves `original` equal to `40`. Records and collections also use immutable
 
 The argument is evaluated before being discarded. Use a named binding when the result will be needed later.
 
-Next: [Functions](./functions).
+Continue with [String Interpolation](./string-interpolation.md).

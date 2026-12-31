@@ -4,7 +4,7 @@ title: Run Your First Script
 slug: /learn/first-script
 ---
 
-Use the `fscript-start` folder from [installation](./editor-setup.md). You will write a small pricing calculation, run it, and let the type checker catch a mistake.
+The [quickstart](./quickstart.md) called `quote` directly. Here you’ll bind its result to a name, inspect the inferred type and see what happens when an argument has the wrong type. Use the `fscript-start` folder from [installation](./editor-setup.md).
 
 ## Write a function
 
@@ -19,7 +19,7 @@ let total = quote 12
 total
 ```
 
-`let` gives a value or function a name. Indentation puts `pricePerSeat` and the multiplication inside `quote`. The `if` expression chooses a value; the function returns its last expression. The final `total` makes the script's result visible.
+`let` gives a value or function a name. Indentation puts `pricePerSeat` and the multiplication inside `quote`. The `if` expression selects a rate. The function returns the value of its last expression. The final `total` makes the script's result visible.
 
 ## Run it
 
@@ -39,7 +39,7 @@ The interpreter checks the source's types before running it and prints the final
 
 ## Change an input
 
-Change `quote 12` to `quote 3`, save, and run the same command. The result is `87`: three seats use the price of `29` each. Change it back to `quote 12` for the debugger walkthrough.
+Change `quote 12` to `quote 3`, save, and run the same command. The result is `87` because three seats cost `29` each. Now try `quote 9` and `quote 10`. Nine seats cost 261 and ten cost 190. The discount applies to the whole group. Change it back to `quote 12` for the debugger walkthrough.
 
 Try changing the discount threshold from `10` to `20`. Predict the result before running it, then restore the threshold to `10`.
 
@@ -55,4 +55,4 @@ The final value is enough for this first script. Later, a script that calls `Con
 
 **Checkpoint:** you can edit a source file, run it, and recognize a type error.
 
-**Next:** [Debug in VS Code](./debugging.md), using this same file.
+Continue with [debugging in VS Code](./debugging.md) using this file, or go straight to the [Language Tour](./language-tour.md).

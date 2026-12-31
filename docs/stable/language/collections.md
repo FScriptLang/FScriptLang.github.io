@@ -29,7 +29,7 @@ A tuple can combine different types. Destructure it instead of indexing it.
 ## Options
 
 ```fsharp
-let maybeName = Some "Ada"
+let maybeName = Some "J. Chen"
 let name = maybeName |> Option.defaultValue "unknown"
 ```
 
@@ -37,7 +37,7 @@ let name = maybeName |> Option.defaultValue "unknown"
 
 ```fsharp
 type Person = { Name: string; Age: int }
-let p = { Name = "Ada"; Age = 37 }
+let p = { Name = "J. Chen"; Age = 37 }
 let older = { p with Age = 38 }
 let age = older.Age
 ```

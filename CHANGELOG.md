@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Publish the v0.99.0 Stable manual and playground with .NET imports, recursive types and separate Int, Float and Bool guides.
 - Run Linux builds in disposable VirtualRunner VMs.
 - Expand the Next language tour with string interpolation and batch pricing, alphabetize the standard library and add practical collection recipes.
 

@@ -32,6 +32,8 @@ fscript version
 
 You should see the installed version. If the command is not found, reopen the terminal and check that the installation's executable directory is on `PATH`. For the global .NET tool, this is normally `$HOME/.dotnet/tools` on macOS/Linux or `%USERPROFILE%\.dotnet\tools` on Windows.
 
+> Run `fscript version` to check that your CLI matches this manual (0.99.0).
+
 ## Install VS Code and the FScript extension
 
 1. [Download and install VS Code](https://code.visualstudio.com/docs/getstarted/overview) for your operating system.

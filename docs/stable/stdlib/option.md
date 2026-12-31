@@ -1,10 +1,12 @@
 ---
 id: stdlib-option
-title: Option Module
+title: Option
 slug: /stdlib/option
 ---
 
-**Hosted interpreter permissions:** Every function and value on this page requires no host permissions. Higher-order functions still enforce the requirements of their callbacks. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+These operations need no grants. Callbacks still require their own permissions in the CLI and embedded interpreters. See [Host permissions](../embedding/host-permissions).
 
 `option` is a native type with two cases: `Some value` and `None`.
 

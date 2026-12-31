@@ -6,6 +6,8 @@ slug: /embedding/register-externs
 
 Externs are host functions exposed to scripts. For concrete, synchronous F# handlers, use `HostFunctions.create` to derive the type scheme, arity, and value conversion from the handler's CLR signature.
 
+For a first project with a complete build and script, [reserve seats with an FFI function](../advanced/extending-fscript.md). Continue here to change the function signature, register it in an application or provide a compiled binding.
+
 ## Declare a typed handler
 
 ```fsharp
@@ -149,7 +151,7 @@ Schemes remain authoritative at host-call boundaries. Arguments/results must hav
 
 ## Bounded integers at the host boundary
 
-FScript 0.98.1 checks a generic host result against the type inferred for the call, even if the script never uses the value. For example, suppose a provider declares `Host.read` with the signature `unit -> 'a`.
+FScript 0.99.0 checks a generic host result against the type inferred for the call, even if the script never uses the value. For example, suppose a provider declares `Host.read` with the signature `unit -> 'a`.
 
 ```fsharp
 type byte = 0..255
@@ -165,7 +167,7 @@ type byte = 0..255
 let offset = Int.tryConvert<byte> (Host.read ())
 ```
 
-This returns `Some` for values from 0 through 255 and `None` otherwise. Use [`Int.convert<byte>`](../stdlib/scalars#intconvert) when an out-of-range value should stop the script.
+This returns `Some` for values from 0 through 255 and `None` otherwise. Use [`Int.convert<byte>`](../stdlib/int#intconvert) when an out-of-range value should stop the script.
 
 ## Assembly providers for CLI and editor
 
@@ -185,13 +187,14 @@ Providers accept either no parameters or one `HostContext` and return either `Ex
 Load an assembly explicitly:
 
 ```bash
-fscript --extern-assembly ./extensions/AppExterns.dll script.fss
+fscript --permissions Native --extern-assembly ./extensions/AppExterns.dll script.fss
 ```
 
 Or list it in a shared `fscript.toml`:
 
 ```toml
 [runtime]
+permissions = ["Native"]
 extern-assemblies = ["./extensions/AppExterns.dll"]
 ```
 
@@ -201,7 +204,7 @@ Provider registration executes host code and may have side effects. The CLI trus
 
 ## SDK dependency and lifetime
 
-FScript 0.98 uses `MagnusOpera.FScript.Extensibility` 3.x. Extension projects reference only that SDK and open `FScript.Extensibility`. It targets `netstandard2.1` without an interpreter dependency. Its unsigned assembly identity is `3.0.0.0` for compatible 3.x releases. SDK 2 providers and hosts must rebuild; the previous context constructors and spawning/awaiting APIs are removed. See [Migration from SDK 2](./async-libraries#migration-from-sdk-2).
+FScript 0.99.0 targets `MagnusOpera.FScript.Extensibility` 3.x. Extension projects reference only that SDK and open `FScript.Extensibility`. It targets `netstandard2.1` without an interpreter dependency. Its unsigned assembly identity is `3.0.0.0` for compatible 3.x releases. SDK 2 providers and hosts must rebuild; the previous context constructors and spawning/awaiting APIs are removed. See [Migration from SDK 2](./async-libraries#migration-from-sdk-2).
 
 Embedders additionally reference Runtime. Convert an SDK registration using `ExtensionBridge.toLanguageRegistrationWithPermissions HostPermissions.Native` before passing it to native `ScriptHost` APIs. The shorter adapter grants none, so its provider functions remain unavailable until the host grants Native. Those APIs still use `FScript.Language.Value`; SDK values and interpreter values are distinct representations. Perform CLR conversion in SDK handlers, or inspect interpreter values explicitly at the embedding boundary.
 

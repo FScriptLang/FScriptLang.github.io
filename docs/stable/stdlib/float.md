@@ -1,193 +1,63 @@
 ---
-id: stdlib-scalars
-title: Int, Float, Bool Modules
-slug: /stdlib/scalars
+id: stdlib-float
+title: Float
+slug: /stdlib/float
 ---
 
-**Hosted interpreter permissions:** Every function and value on this page requires no host permissions. Higher-order functions still enforce the requirements of their callbacks. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+FScript uses IEEE 754 double precision. For a square root, use [`Float.sqrt`](#floatsqrt). Trigonometric functions use radians. The last bits of transcendental results can vary across platforms.
 
-## Int
+All members require [no host permissions](../embedding/host-permissions).
 
-Both conversion functions require an explicit destination type. The source and destination can each be `int`, a named [bounded integer](../language/type-declarations#bounded-integers), or an inline range. You can convert directly between two ranges in one call.
+## Parsing and formatting
 
-### `Int.convert`
+### `Float.tryParse`
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-`Int.convert<T> value` returns the value as `T`. An out-of-range value raises a runtime error. Use this function when a failed conversion should stop evaluation. Widening to `int` also requires an explicit conversion.
 
 ```fsharp
-type byte = 0..255
-let offset: byte = 42
-let index = Int.convert<int> offset
-let restored = Int.convert<byte> index
+Float.tryParse : string -> float option
 ```
 
-### `Int.tryConvert`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-`Int.tryConvert<T> value` returns `Some value` when the value fits in `T` and `None` otherwise. Use it to validate input before using it as a bounded integer.
+Parses an invariant floating-point string. Invalid text returns `None`.
 
 ```fsharp
-let selectBank n = Int.tryConvert<0..15> n
-(selectBank 15, selectBank 16) // (Some 15, None)
+Float.tryParse "3.14" // Some 3.14
 ```
 
-FScript evaluates the argument first. If `b` is a byte with value 255, `Int.tryConvert<int> (b + 1)` fails during the addition. To compute 256, write `Int.convert<int> b + 1`.
-
-### `Int.tryParse : string -> int option`
+### `Float.toString`
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-Parses an invariant integer string.
 
 ```fsharp
-let maybeN = Int.tryParse "42"
+Float.toString : float -> string
 ```
-
-### `Int.toString : int -> string`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-Formats an integer using invariant formatting.
-
-```fsharp
-let text = Int.toString 42
-```
-
-## Float
-
-### `Float.tryParse : string -> float option`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-Parses an invariant floating-point string.
-
-```fsharp
-let maybePi = Float.tryParse "3.14"
-```
-
-### `Float.toString : float -> string`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
 
 Formats a float using a round-trippable representation.
 
 ```fsharp
-let text = Float.toString 3.14
+Float.toString 3.5 // "3.5"
 ```
 
-## Bool
+## Conversions
 
-### `Bool.tryParse : string -> bool option`
+To convert in the other direction, use [`Int.toFloat`](./int#inttofloat).
 
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-Parses `true` or `false`.
-
-```fsharp
-let maybeFlag = Bool.tryParse "true"
-```
-
-### `Bool.toString : bool -> string`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-Formats a boolean as lowercase text.
-
-```fsharp
-let text = Bool.toString true
-```
-
-## Parsing pattern
-
-Use parsing helpers with options:
-
-```fsharp
-let port =
-  Int.tryParse "8080"
-  |> Option.defaultValue 80
-```
-
-## Pure support additions
-
-Scalar math uses signed 64-bit integers and IEEE-754 doubles. Transcendental functions follow the host math library; last-bit results may differ across platforms, so they are not a portable bitwise cache-key format. Invalid floating math domains generally produce NaN/infinity as specified below.
-
-### `Int.abs`
+### `Float.tryToInt`
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
 
 ```fsharp
-Int.abs : int -> int
+Float.tryToInt : float -> int option
 ```
 
-Returns the absolute value. The minimum signed 64-bit integer raises an error because its positive value is out of range.
+Truncates toward zero and returns `Some int`. NaN, infinity, or an input outside `[-2^63, 2^63)` returns `None`.
 
 ```fsharp
-Int.abs (0 - 3)
-// 3
+Float.tryToInt (0.0 - 2.9)
+// Some -2
 ```
 
-### `Int.sign`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-```fsharp
-Int.sign : int -> int
-```
-
-Returns `-1`, `0`, or `1`.
-
-```fsharp
-Int.sign (0 - 3)
-// -1
-```
-
-### `Int.min`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-```fsharp
-Int.min : int -> int -> int
-```
-
-Returns the smaller value.
-
-```fsharp
-Int.min 2 3
-// 2
-```
-
-### `Int.max`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-```fsharp
-Int.max : int -> int -> int
-```
-
-Returns the larger value.
-
-```fsharp
-Int.max 2 3
-// 3
-```
-
-### `Int.clamp`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-```fsharp
-Int.clamp : int -> int -> int -> int
-```
-
-Bounds the value inclusively. Reversed bounds raise an error.
-
-```fsharp
-Int.clamp 0 10 20
-// 10
-```
+## Sign and bounds
 
 ### `Float.abs`
 
@@ -264,6 +134,8 @@ Float.clamp 0.0 10.0 20.0
 // 10
 ```
 
+## Rounding
+
 ### `Float.floor`
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
@@ -324,6 +196,8 @@ Float.truncate (0.0 - 1.8)
 // -1
 ```
 
+## Powers, roots and logarithms
+
 ### `Float.sqrt`
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
@@ -337,6 +211,36 @@ Returns the square root. Negative inputs produce NaN.
 ```fsharp
 Float.sqrt 9.0
 // 3
+```
+
+### `Float.pow`
+
+<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
+
+```fsharp
+Float.pow : float -> float -> float
+```
+
+Raises the first argument to the power of the second.
+
+```fsharp
+Float.pow 2.0 3.0
+// 8
+```
+
+### `Float.exp`
+
+<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
+
+```fsharp
+Float.exp : float -> float
+```
+
+Returns the natural exponential. Overflow produces positive infinity.
+
+```fsharp
+Float.exp 0.0
+// 1
 ```
 
 ### `Float.log`
@@ -369,19 +273,21 @@ Float.log10 100.0
 // 2
 ```
 
-### `Float.exp`
+## Trigonometry and constants
+
+### `Float.pi`
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
 
 ```fsharp
-Float.exp : float -> float
+Float.pi : float
 ```
 
-Returns the natural exponential. Overflow produces positive infinity.
+The double-precision constant π. This is a value, not a function.
 
 ```fsharp
-Float.exp 0.0
-// 1
+Float.pi > 3.0 && Float.pi < 4.0
+// true
 ```
 
 ### `Float.sin`
@@ -474,21 +380,6 @@ Float.atan 0.0
 // 0
 ```
 
-### `Float.pow`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-```fsharp
-Float.pow : float -> float -> float
-```
-
-Raises the first argument to the power of the second.
-
-```fsharp
-Float.pow 2.0 3.0
-// 8
-```
-
 ### `Float.atan2`
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
@@ -503,6 +394,8 @@ Returns the angle in radians for coordinates `(y, x)`: the first argument is y, 
 Float.atan2 0.0 1.0
 // 0
 ```
+
+## Predicates
 
 ### `Float.isNaN`
 
@@ -547,49 +440,4 @@ Tests that the value is neither NaN nor infinity.
 ```fsharp
 Float.isFinite 1.0
 // true
-```
-
-### `Float.pi`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-```fsharp
-Float.pi : float
-```
-
-The double-precision constant π. This is a value, not a function.
-
-```fsharp
-Float.pi > 3.0 && Float.pi < 4.0
-// true
-```
-
-### `Int.toFloat`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-```fsharp
-Int.toFloat : int -> float
-```
-
-Converts an integer to a float. Values beyond the exact integer range of a double may lose precision.
-
-```fsharp
-Int.toFloat 3
-// 3
-```
-
-### `Float.tryToInt`
-
-<a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
-
-```fsharp
-Float.tryToInt : float -> int option
-```
-
-Truncates toward zero and returns `Some int`. NaN, infinity, or an input outside `[-2^63, 2^63)` returns `None`.
-
-```fsharp
-Float.tryToInt (0.0 - 2.9)
-// Some -2
 ```

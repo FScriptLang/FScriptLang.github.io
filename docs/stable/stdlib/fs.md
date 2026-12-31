@@ -1,10 +1,12 @@
 ---
 id: stdlib-fs
-title: Fs Module
+title: Fs
 slug: /stdlib/fs
 ---
 
-**Hosted interpreter permissions:** Filesystem reads, writes, inspection, and enumeration require `IO`. `Fs.combinePath`, `Fs.parentDirectory`, `Fs.extension`, and `Fs.fileNameWithoutExtension` require none. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+Filesystem reads, writes, inspection, and enumeration require `IO`. `Fs.combinePath`, `Fs.parentDirectory`, `Fs.extension`, and `Fs.fileNameWithoutExtension` require none. The CLI interpreter enforces these grants. Compiled programs run with OS permissions. See [Host permissions](../embedding/host-permissions).
 
 Paths used for I/O resolve against the host's `RootDirectory`, not the script's import alias or the current imported file. The CLI defaults to the entry script's directory; [environment configuration](../reference/environment-configuration) and `--root` can override it.
 

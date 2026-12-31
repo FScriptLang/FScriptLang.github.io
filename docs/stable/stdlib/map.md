@@ -1,10 +1,12 @@
 ---
 id: stdlib-map
-title: Map Module
+title: Map
 slug: /stdlib/map
 ---
 
-**Hosted interpreter permissions:** Every function and value on this page requires no host permissions. Higher-order functions still enforce the requirements of their callbacks. These checks do not apply to CLI execution or compilation. See [Host permissions](../embedding/host-permissions).
+**Interpreter permissions**
+
+These operations need no grants. Callbacks still require their own permissions in the CLI and embedded interpreters. See [Host permissions](../embedding/host-permissions).
 
 FScript maps support string, int, bounded integer, bool, and unions whose cases all have no payload.
 
@@ -180,10 +182,12 @@ Iterates entries for side effects.
 
 <a className="permission-tag permission-tag--none" href="../embedding/host-permissions#none" title="None permission definition">None</a>
 
-Removes a key.
+Returns a new map without the supplied key. If the key is absent the contents are unchanged. Use this function when the key is determined at runtime.
 
 ```fsharp
-let m = { ["x"] = 2 } |> Map.remove "x"
+let scores = { ["a"] = 1; ["b"] = 2 }
+let rest = scores |> Map.remove "b"
+(scores["b"], rest["b"], rest["a"]) // (Some 2, None, Some 1)
 ```
 
 ## Key restrictions

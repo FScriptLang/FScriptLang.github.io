@@ -4,7 +4,36 @@ title: Quickstart
 slug: /learn/quickstart
 ---
 
-Start with one small script and one familiar workflow: edit, run, inspect, change. By the end of this section, you will have FScript working in VS Code and will have stepped through a function in the debugger.
+An FScript file can contain a function and a single expression that calls it. This quickstart shows how to run the file, change an input and inspect the result in a debugger.
+
+The example calculates a group price. Each seat costs 29 for groups of fewer than ten. At ten seats, the rate drops to 19 for **every** seat. This makes the boundary easy to test.
+
+Start with a text editor and a terminal. VS Code is optional. If you have the .NET 11 SDK, install the released command-line tool and check the version.
+
+```sh
+dotnet tool install --global MagnusOpera.FScript
+fscript version
+```
+
+Already installed? Skip the install command. For Homebrew and VS Code, see [editor setup](./editor-setup.md).
+
+## From an empty file to a result
+
+Save this as `pricing.fss` in a new folder. The first line names the function and its input. The indented lines form its body. The last line calls it.
+
+```fsharp
+let quote seats =
+  let pricePerSeat = if seats >= 10 then 19 else 29
+  pricePerSeat * seats
+
+quote 12
+```
+
+Run `fscript pricing.fss` from that folder. You should see `228`. Change `12` to `3` and you'll see `87`. The interpreter displays the final expression, so this example needs no console permissions.
+
+**Running from source?** From the [FScript repository](https://github.com/FScriptLang/FScript) root, use `dotnet run --project src/FScript -- samples/batch-pricing.fss` with the .NET 11 SDK. The sample prices three valid orders for a total of `505`.
+
+## Continue at your own pace
 
 | Step | What you will do | Success looks like |
 | --- | --- | --- |
@@ -16,4 +45,4 @@ You do not need a project file, manifest, external library, or application host 
 
 > **Try the language before installing:** the [browser playground](/sandbox) lets you evaluate small examples immediately. Local VS Code debugging uses the installed CLI; it is the final step of this quickstart.
 
-**Start:** [Install FScript and VS Code](./editor-setup.md). After debugging your first script, continue with the [Language Tour](./language-tour.md).
+Already comfortable running a script? Continue with the [Language Tour](./language-tour.md) or try the [batch pricing exercise](../examples/batch-pricing.md).
